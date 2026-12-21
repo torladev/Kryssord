@@ -876,13 +876,13 @@ function size(){
   if(S.view==='cw'&&S.cw){
     const {rows,cols}=S.cw,mw=$('cw').clientWidth,W=(innerWidth>=1000?mw-386:mw)-8;
     const top=$('cwleft').getBoundingClientRect().top+scrollY,kbH=$('kb').offsetHeight;
-    const cs=Math.floor(Math.max(32,Math.min(66,(W-cols*1.5)/cols,(H-top-kbH-40-rows*1.5)/rows)));
+    const cs=Math.floor(Math.max(Math.min(32,(W-cols*1.5)/cols),Math.min(66,(W-cols*1.5)/cols,(H-top-kbH-40-rows*1.5)/rows)));
     root.setProperty('--cs',cs+'px');
   }
   if(S.view==='ws'&&S.ws){
     const rows=S.ws.grid.length,cols=S.ws.grid[0].length,mw=$('ws').clientWidth,W=(innerWidth>=1000?mw-386:mw)-8;
     const top=$('wsleft').getBoundingClientRect().top+scrollY;
-    const z=Math.floor(Math.max(34,Math.min(84,(W-(cols-1)*5)/cols,(H-top-30-(rows-1)*5)/rows)));
+    const z=Math.floor(Math.max(Math.min(34,(W-(cols-1)*5)/cols),Math.min(84,(W-(cols-1)*5)/cols,(H-top-30-(rows-1)*5)/rows)));
     root.setProperty('--ws',z+'px');
   }
 }
