@@ -57,7 +57,6 @@ h2{font-size:21px;margin:0 0 10px;line-height:1.2}
   .col{display:flex;flex-direction:column;gap:16px}
   .col+.col{height:calc(100dvh - 124px);min-height:520px}
   .col+.col .clues{flex:1;overflow-y:auto;align-content:start;overscroll-behavior:contain;padding-right:4px}
-  .col+.col .more{display:flex;justify-content:flex-end}
 }
 .now{display:flex;align-items:stretch;background:var(--paper);border:2px solid var(--line);border-left:10px solid var(--sel);border-radius:0 12px 12px 0}
 .nav{flex:none;width:44px;border:0;background:none;font-size:38px;font-weight:700;line-height:1}
@@ -82,6 +81,11 @@ h2{font-size:21px;margin:0 0 10px;line-height:1.2}
 .kb button:active{background:var(--sel);color:#14213d}
 .kb .wide{max-width:170px;flex:2.4 1 0;font-size:21px}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
+.more{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lvl{display:flex;align-items:center;gap:6px;width:100%}
+.lvl span{font-weight:700;font-size:18px;margin-right:4px}
+.lvl button{flex:1;min-height:48px;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-size:17px;padding:0 4px}
+.lvl button[aria-pressed=true]{background:var(--sel);color:#14213d;border-color:#14213d;font-weight:700}
 .icons{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
 .icons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:80px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.15}
 .icons button[hidden]{display:none}
@@ -112,7 +116,7 @@ main:has(#cw:not([hidden])){padding-bottom:14px}
 }
 .wside{display:flex;flex-direction:column;gap:14px}
 .wside h2{margin:0}
-.wside .more{display:flex;justify-content:flex-end;margin-top:auto}
+.wside .more{margin-top:auto}
 .wside #wmsg:empty{display:none}
 .wside .icons button{flex-direction:row;gap:12px;min-height:64px;font-size:18px}
 main:has(#ws:not([hidden])){padding-bottom:14px}
@@ -186,10 +190,6 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
       <em id="wsState">Start</em>
     </button>
   </div>
-  <div class="set">
-    <div><h2>Nivå</h2><div class="chips" id="levels"></div>
-      <p class="note">Lett: første bokstav er fylt ut. Middels: vanlige hint uten hjelpebokstaver. Vanskelig: korte hint som i kryssordbladene, flere ord og større ordjakt. Trykk «Enklere hint» hvis et hint blir for kort.</p></div>
-  </div>
 </section>
 
 <section id="cw" hidden>
@@ -215,7 +215,7 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
         <div><h2>Vannrett</h2><ol id="la"></ol></div>
         <div><h2>Loddrett</h2><ol id="ld"></ol></div>
       </div>
-      <div class="more"><button class="btn" id="newCw" type="button">Nytt kryssord</button></div>
+      <div class="more"><div class="lvl" id="lvCw" role="group" aria-label="Nivå"></div><button class="btn" id="newCw" type="button">Nytt kryssord</button></div>
     </div>
   </div>
 </section>
@@ -231,7 +231,7 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
         <button id="whint" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="var(--word)" stroke="currentColor" stroke-width="3.5"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>Hjelp meg å finne et ord</span></button>
       </div>
       <p id="wmsg" class="msg" aria-live="polite"></p>
-      <div class="more"><button class="btn" id="newWs" type="button">Ny ordjakt</button></div>
+      <div class="more"><div class="lvl" id="lvWs" role="group" aria-label="Nivå"></div><button class="btn" id="newWs" type="button">Ny ordjakt</button></div>
     </aside>
   </div>
 </section>
@@ -637,7 +637,7 @@ const rnd=n=>Math.floor(Math.random()*n);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pool=t=>t==='alt'?Object.values(BANK).flat():(BANK[t]||BANK.jul);
-const S={view:'home',theme:'jul',level:'lett',cw:null,ws:null};
+const S={view:'home',theme:'jul',level:'lett',lvCw:'mer',lvWs:'lett',cw:null,ws:null};
 let M=new Map(),drag=null,hintK=null,hintT=0,doneKind='cw';
 /* Temaene skifter automatisk: hver nye oppgave får neste tema i en stokket rekke */
 const ROT=THEMES.map(t=>t[0]).filter(t=>t!=='alt');
@@ -667,7 +667,7 @@ function fits(g,w,r0,c0,d,b,max){
   return x;
 }
 function genCw(theme){
-  const lv=S.level,hard=lv!=='lett',n={lett:8,mer:12,vansk:14}[lv]||8,max={lett:11,mer:13,vansk:13}[lv]||11;
+  const lv=S.lvCw,hard=lv!=='lett',n={lett:8,mer:12,vansk:14}[lv]||8,max={lett:11,mer:13,vansk:13}[lv]||11;
   const src=pool(theme).filter(e=>e.w.length>=3&&e.w.length<max);
   let best=null,bs=-Infinity;
   for(let t=0;t<60;t++){
@@ -811,7 +811,7 @@ function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();pa
 
 /* ---------- Ordjakt ---------- */
 function genWs(theme){
-  const lv=S.level,[cols,rows,cnt]={lett:[9,7,6],mer:[11,8,9],vansk:[13,9,12]}[lv]||[9,7,6];
+  const lv=S.lvWs,[cols,rows,cnt]={lett:[9,7,6],mer:[11,8,9],vansk:[13,9,12]}[lv]||[9,7,6];
   const dirs=lv==='vansk'?[[0,1],[1,0],[1,1],[-1,1]]:lv==='mer'?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
   const src=shuffle(pool(theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=cols));
   const G=Array.from({length:rows},()=>Array(cols).fill('')),words=[];
@@ -887,7 +887,6 @@ function size(){
   }
 }
 function paintHome(){
-  $('levels').innerHTML=LEVELS.map(([k,l])=>`<button type="button" class="chip" data-l="${k}" aria-pressed="${S.level===k}">${l}</button>`).join('');
   $('cwState').textContent=S.cw&&!S.cw.done&&Object.keys(S.cw.fill).length?'Fortsett der du slapp':'Start';
   $('wsState').textContent=S.ws&&!S.ws.done&&S.ws.cnt?'Fortsett der du slapp':'Start';
 }
@@ -901,6 +900,7 @@ function show(v){
   const g=v==='cw'?S.cw:v==='ws'?S.ws:null;
   $('tema').hidden=!g;if(g)$('tema').textContent='Tema: '+themeName(g.theme||S.theme);
   if(v==='home')paintHome();
+  paintLvl();
   size();save();scrollTo(0,0);
 }
 function showDone(kind){
@@ -914,7 +914,21 @@ function showDone(kind){
 $('goCw').onclick=()=>show('cw');
 $('goWs').onclick=()=>show('ws');
 $('back').onclick=()=>show('home');
-$('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==S.level){S.level=b.dataset.l;S.cw=S.ws=null;save();paintHome()}};
+/* Nivå velges inne i hvert spill. Er hun midt i en oppgave, gjelder det nye nivået fra neste. */
+function paintLvl(){
+  for(const [g,key] of [['Cw','lvCw'],['Ws','lvWs']])
+    $('lv'+g).innerHTML='<span>Nivå</span>'+LEVELS.map(([k,l])=>`<button type="button" data-l="${k}" aria-pressed="${S[key]===k}">${l}</button>`).join('');
+}
+function setLvl(g,e){
+  const b=e.target.closest('[data-l]');if(!b)return;
+  const key=g==='cw'?'lvCw':'lvWs';if(b.dataset.l===S[key])return;
+  S[key]=b.dataset.l;paintLvl();
+  const cur=S[g],busy=cur&&!cur.done&&(g==='cw'?Object.keys(cur.fill).length:cur.cnt);
+  if(busy){$(g==='cw'?'cmsg':'wmsg').textContent=`Neste ${g==='cw'?'kryssord':'ordjakt'} blir ${LEVELS.find(x=>x[0]===S[key])[1].toLowerCase()}.`;save()}
+  else{S[g]=null;hintK=null;show(g)}
+}
+$('lvCw').onclick=e=>setLvl('cw',e);
+$('lvWs').onclick=e=>setLvl('ws',e);
 $('kb').innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div class="kr">${[...r].map(ch=>`<button type="button" data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button type="button" class="wide" data-k="DEL" aria-label="Slett bokstav">Slett</button>':''}</div>`).join('');
 $('kb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.dataset.k==='DEL'?erase():typeCh(b.dataset.k)};
 $('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)selectCell(c.dataset.k)};
@@ -978,6 +992,9 @@ const start=d=>{
   if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(o)Object.assign(S,o);
   if(!THEMES.some(t=>t[0]===S.theme))S.theme='jul';
+  const ok=l=>LEVELS.some(x=>x[0]===l);
+  if(!ok(S.lvCw))S.lvCw=ok(S.level)?S.level:'mer';
+  if(!ok(S.lvWs))S.lvWs=ok(S.level)?S.level:'lett';
   try{show(S.view||'home')}catch(e){S.cw=S.ws=null;show('home')}
 };
 window.claude?.hot?.snapshot?.(()=>S);
