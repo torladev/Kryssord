@@ -89,7 +89,7 @@ h2{font-size:21px;margin:0 0 10px;line-height:1.2}
 .btn{min-height:54px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-size:19px;font-weight:700}
 .btn.pri{background:var(--sel);color:#14213d;border-color:#14213d}
 .msg{font-size:21px;min-height:1.5em;margin:0;font-weight:700}
-#wmsg{margin-top:14px;text-align:center}
+
 #cmsg:empty{display:none}
 main:has(#cw:not([hidden])){padding-bottom:14px}
 .clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 22px}
@@ -101,15 +101,24 @@ main:has(#cw:not([hidden])){padding-bottom:14px}
 .clues .ok button span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
 .clues .ok button::after{content:"✓";margin-left:auto;font-weight:700;padding-left:8px;color:var(--okInk)}
 
-.lead{font-size:21px;margin:0 0 18px;max-width:60ch}
+.lead{font-size:19px;margin:0;color:var(--muted);line-height:1.35}
 .wsmain{display:grid;gap:28px}
-@media(min-width:1000px){.wsmain{grid-template-columns:minmax(0,1fr) 340px;align-items:start}}
-.wsmain .tools{margin-top:18px}
+@media(min-width:1000px){
+  .wsmain{grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
+  .wside{height:calc(100dvh - 124px);min-height:480px}
+  .wside .wlist{flex:1;overflow-y:auto;align-content:flex-start}
+}
+.wside{display:flex;flex-direction:column;gap:14px}
+.wside h2{margin:0}
+.wside .more{display:flex;justify-content:flex-end;margin-top:auto}
+.wside #wmsg:empty{display:none}
+.wside .icons button{flex-direction:row;gap:12px;min-height:64px;font-size:18px}
+main:has(#ws:not([hidden])){padding-bottom:14px}
 .wsmain aside h2{border-bottom:2px solid var(--line);padding-bottom:4px}
 .wgrid{display:grid;gap:5px;justify-content:center;touch-action:none;margin:0 auto}
-.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:8px;background:var(--paper);border:1.5px solid var(--blank);font-weight:700;font-size:calc(var(--ws,52px)*.55);line-height:1;cursor:pointer}
+.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:8px;background:var(--paper);border:1.5px solid var(--blank);font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--ws,52px)*.6);line-height:1;cursor:pointer}
 .wlist{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}
-.wlist li{font-size:24px;font-weight:700;padding:4px 2px;letter-spacing:.03em}
+.wlist li{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-size:25px;font-weight:800;padding:2px 2px;letter-spacing:.03em}
 .wlist li.got{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
 .f0{background:light-dark(#ffd59e,#6e4310)}.f1{background:light-dark(#b9e4c9,#1f5233)}.f2{background:light-dark(#c9d8ff,#28386e)}
 .f3{background:light-dark(#ffc7d6,#6e2238)}.f4{background:light-dark(#e3d0ff,#46306e)}.f5{background:light-dark(#c6ecf2,#1a4f57)}
@@ -210,16 +219,17 @@ main:has(#cw:not([hidden])){padding-bottom:14px}
 </section>
 
 <section id="ws" hidden>
-  <p class="lead">Finn ordene i rutene. Trykk på første og siste bokstav i ordet, eller dra med fingeren over det.</p>
   <div class="wsmain">
-    <div id="wsleft"><div id="wgrid" class="wgrid"></div><p id="wmsg" class="msg" aria-live="polite"></p></div>
-    <aside>
+    <div id="wsleft"><div id="wgrid" class="wgrid"></div></div>
+    <aside class="wside">
+      <p class="lead">Trykk på første og siste bokstav i ordet, eller dra med fingeren over det.</p>
       <h2 id="wcount">Finn disse ordene</h2>
       <ul id="wlist" class="wlist"></ul>
-      <div class="tools left">
-        <button class="btn" id="whint" type="button">Hjelp meg</button>
-        <button class="btn" id="newWs" type="button">Ny ordjakt</button>
+      <div class="icons">
+        <button id="whint" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="var(--word)" stroke="currentColor" stroke-width="3.5"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>Hjelp meg å finne et ord</span></button>
       </div>
+      <p id="wmsg" class="msg" aria-live="polite"></p>
+      <div class="more"><button class="btn" id="newWs" type="button">Ny ordjakt</button></div>
     </aside>
   </div>
 </section>
@@ -787,25 +797,27 @@ function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();pa
 
 /* ---------- Ordjakt ---------- */
 function genWs(){
-  const lv=S.level,n={lett:8,mer:10,vansk:12}[lv]||8,cnt={lett:6,mer:9,vansk:12}[lv]||6;
+  const lv=S.level,[cols,rows,cnt]={lett:[9,7,6],mer:[11,8,9],vansk:[13,9,12]}[lv]||[9,7,6];
   const dirs=lv==='vansk'?[[0,1],[1,0],[1,1],[-1,1]]:lv==='mer'?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
-  const src=shuffle(pool(S.theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=n));
-  const G=Array.from({length:n},()=>Array(n).fill('')),words=[];
+  const src=shuffle(pool(S.theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=cols));
+  const G=Array.from({length:rows},()=>Array(cols).fill('')),words=[];
   for(const w of src){
     if(words.length>=cnt)break;
     if(words.some(x=>x.w.includes(w)||w.includes(x.w)))continue;
-    for(let t=0;t<200;t++){
-      const [dr,dc]=dirs[rnd(dirs.length)],r0=dr<0?w.length-1+rnd(n-w.length+1):rnd(n-dr*(w.length-1)),c0=rnd(n-dc*(w.length-1)),cells=[];
-      let ok=true;
-      for(let k=0;k<w.length;k++){const r=r0+dr*k,c=c0+dc*k;if(G[r][c]&&G[r][c]!==w[k]){ok=false;break}cells.push([r,c])}
-      if(!ok)continue;
+    const ok=dirs.filter(([dr])=>!dr||w.length<=rows);
+    for(let t=0;t<300;t++){
+      const [dr,dc]=ok[rnd(ok.length)],L=w.length;
+      const r0=dr<0?L-1+rnd(rows-L+1):rnd(rows-dr*(L-1)),c0=rnd(cols-dc*(L-1)),cells=[];
+      let fit=true;
+      for(let k=0;k<L;k++){const r=r0+dr*k,c=c0+dc*k;if(G[r][c]&&G[r][c]!==w[k]){fit=false;break}cells.push([r,c])}
+      if(!fit)continue;
       cells.forEach(([r,c],k)=>G[r][c]=w[k]);words.push({w,cells,f:0});break;
     }
   }
   const FILL='EEEEEENNNNRRRRTTTSSSAAAAIIILLLKKKOOODDGGMMVVUUPPBBHHFFJØÅY';
-  for(const row of G)for(let c=0;c<n;c++)if(!row[c])row[c]=FILL[rnd(FILL.length)];
+  for(const row of G)for(let c=0;c<cols;c++)if(!row[c])row[c]=FILL[rnd(FILL.length)];
   words.sort((a,b)=>a.w.localeCompare(b.w,'nb'));
-  return {n,grid:G,words,pend:null,cnt:0,done:0};
+  return {grid:G,words,pend:null,cnt:0,done:0};
 }
 function line(a,b){
   const dr=b[0]-a[0],dc=b[1]-a[1];
@@ -815,7 +827,7 @@ function line(a,b){
 }
 function drawWs(){
   const ws=S.ws,g=$('wgrid');
-  g.style.gridTemplateColumns=`repeat(${ws.n},var(--ws,52px))`;
+  g.style.gridTemplateColumns=`repeat(${ws.grid[0].length},var(--ws,52px))`;
   g.innerHTML=ws.grid.map((row,r)=>row.map((ch,c)=>`<div class="wc" data-k="${K(r,c)}">${esc(ch)}</div>`).join('')).join('');
   $('wmsg').textContent='';
   paintWs();
@@ -832,7 +844,7 @@ function paintWs(){
 }
 function tryLine(a,b){
   const ws=S.ws,cells=line(a,b);
-  if(!cells){$('wmsg').textContent='Ordene går rett bortover eller rett nedover. Prøv igjen.';return}
+  if(!cells){$('wmsg').textContent='Ordene står på en rett linje. Prøv igjen.';return}
   const s=cells.map(([r,c])=>ws.grid[r][c]).join(''),rs=[...s].reverse().join('');
   const w=ws.words.find(x=>!x.f&&(x.w===s||x.w===rs));
   if(w){
@@ -854,9 +866,9 @@ function size(){
     root.setProperty('--cs',cs+'px');
   }
   if(S.view==='ws'&&S.ws){
-    const W=$('wsleft').clientWidth,n=S.ws.n;
+    const rows=S.ws.grid.length,cols=S.ws.grid[0].length,mw=$('ws').clientWidth,W=(innerWidth>=1000?mw-386:mw)-8;
     const top=$('wsleft').getBoundingClientRect().top+scrollY;
-    const z=Math.floor(Math.max(34,Math.min(80,(W-(n-1)*5)/n,(H-top-80-(n-1)*5)/n)));
+    const z=Math.floor(Math.max(34,Math.min(84,(W-(cols-1)*5)/cols,(H-top-30-(rows-1)*5)/rows)));
     root.setProperty('--ws',z+'px');
   }
 }
