@@ -17,7 +17,10 @@
 --ok:light-dark(#ffffff,#16233a);--okInk:light-dark(#1e6b45,#8fe0b0);
 --giv:light-dark(#1d4e89,#9cc8ff);--bad:light-dark(#ffd2b3,#6a3512);
 --muted:light-dark(#4a5a72,#b3c1d4);
---blk1:light-dark(#14213d,#03070e);--blk2:light-dark(#3b4a68,#0c1424);
+--blk1:light-dark(#14213d,#03060c);--blk2:light-dark(#3b4a68,#101a2c);
+/* Rutene er lyse i både lyst og mørkt tema, så kontrasten mot de mørke feltene er alltid høy */
+--cellBg:light-dark(#ffffff,#eef2f7);--cellInk:#14213d;--cellOk:#1e6b45;--cellGiv:#1d4e89;--cellWord:#bfe0f5;--cellBad:#ffd2b3;
+--gridLine:light-dark(#14213d,#0b1220);--gridEdge:light-dark(#14213d,#eef2f7);
 --cell:var(--paper);--serif:"Source Serif 4",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -64,14 +67,14 @@ h2{font-size:21px;margin:0 0 10px;line-height:1.2}
 .clue{flex:1;padding:12px 6px;min-height:96px}
 .cdir{font-size:18px;font-weight:700}
 .ctext{font-family:var(--serif);font-size:clamp(25px,2.8vw,31px);line-height:1.2;font-weight:600;margin-top:2px}
-.grid{display:grid;gap:1.5px;justify-content:center;margin:0 auto;background:var(--line);border:4px solid var(--line);width:max-content}
-.cell{position:relative;width:var(--cs,46px);height:var(--cs,46px);background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.grid{display:grid;gap:1.5px;justify-content:center;margin:0 auto;background:var(--gridLine);border:4px solid var(--gridEdge);width:max-content}
+.cell{position:relative;width:var(--cs,46px);height:var(--cs,46px);background:var(--cellBg);color:var(--cellInk);display:grid;place-items:center;cursor:pointer}
 .cell i{position:absolute;top:1px;left:3px;font-style:normal;font-size:clamp(11px,calc(var(--cs,46px)*.25),15px);font-weight:700;line-height:1.1}
 .cell b{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--cs,46px)*.64);line-height:1}
-.cell.ok{color:var(--okInk)}
-.cell.word{background:var(--word)}
-.cell.bad{background:var(--bad)}
-.cell.giv b{color:var(--giv)}
+.cell.ok{color:var(--cellOk)}
+.cell.word{background:var(--cellWord)}
+.cell.bad{background:var(--cellBad)}
+.cell.giv b{color:var(--cellGiv)}
 .cell.sel{background:var(--sel);color:#14213d;box-shadow:inset 0 0 0 3px #14213d}
 .cell.sel b{color:#14213d}
 .blk{width:var(--cs,46px);height:var(--cs,46px);background:repeating-linear-gradient(135deg,var(--blk1) 0 3px,var(--blk2) 3px 9px)}
@@ -122,13 +125,14 @@ main:has(#cw:not([hidden])){padding-bottom:14px}
 main:has(#ws:not([hidden])){padding-bottom:14px}
 .wsmain aside h2{border-bottom:2px solid var(--line);padding-bottom:4px}
 .wgrid{display:grid;gap:5px;justify-content:center;touch-action:none;margin:0 auto}
-.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:8px;background:var(--paper);border:1.5px solid var(--blank);font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--ws,52px)*.6);line-height:1;cursor:pointer}
+.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:8px;background:var(--cellBg);color:var(--cellInk);border:1.5px solid light-dark(#d8dfe8,#eef2f7);font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--ws,52px)*.6);line-height:1;cursor:pointer}
 .wlist{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}
 .wlist li{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-size:25px;font-weight:800;padding:2px 2px;letter-spacing:.03em}
 .wlist li.got{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
-.f0{background:light-dark(#ffd59e,#6e4310)}.f1{background:light-dark(#b9e4c9,#1f5233)}.f2{background:light-dark(#c9d8ff,#28386e)}
-.f3{background:light-dark(#ffc7d6,#6e2238)}.f4{background:light-dark(#e3d0ff,#46306e)}.f5{background:light-dark(#c6ecf2,#1a4f57)}
-.f6{background:light-dark(#ffcfb8,#6a3320)}.f7{background:light-dark(#d9e8a8,#45521a)}.f8{background:light-dark(#f0c8f0,#5c2a5c)}
+.f0{background:#ffd59e}.f1{background:#b9e4c9}.f2{background:#c9d8ff}
+.f3{background:#ffc7d6}.f4{background:#e3d0ff}.f5{background:#c6ecf2}
+.f6{background:#ffcfb8}.f7{background:#d9e8a8}.f8{background:#f0c8f0}
+.wlist li.got{color:#4a5a72;padding:2px 8px;border-radius:6px}
 .wc[class*=" f"]{border-color:transparent}
 .wc.pv{background:var(--sel);color:#14213d;border-color:#14213d}
 .wc.hint{box-shadow:0 0 0 5px var(--sel);animation:pulse 1s ease-in-out infinite}
@@ -798,7 +802,7 @@ function reveal(all){
 function check(){
   const cw=S.cw;let n=0;
   for(const [k,o] of M)if(!cw.given[k]&&cw.fill[k]&&cw.fill[k]!==o.ch){cw.bad[k]=1;n++}
-  $('cmsg').textContent=n?'Noen ruter er markert med oransje. Prøv en gang til, eller trykk «Vis en bokstav».':'Alt du har skrevet stemmer!';
+  $('cmsg').textContent=n?'Ruter med oransje stemmer ikke helt. Prøv igjen, eller trykk «En bokstav».':'Alt du har skrevet stemmer!';
   save();paintCw();
 }
 function selectCell(k){
