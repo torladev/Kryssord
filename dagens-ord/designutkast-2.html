@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designutkast 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8a949e;font-family:'Atkinson Hyperlegible',sans-serif;padding:40px 0;display:flex;flex-direction:column;align-items:center;gap:40px}
+.cap{color:#fff;font-size:26px;font-weight:700;width:1180px;margin-bottom:-26px}
+.frame{--bg:#f6f8fb;--paper:#fff;--ink:#14213d;--word:#bfe0f5;--sel:#ffd23f;--ok:#1e6b45;--muted:#4a5a72;
+  width:1180px;height:820px;overflow:hidden;border-radius:28px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+button{font:inherit;border:0;background:none;color:inherit}
+header{display:flex;align-items:center;gap:24px;padding:12px 32px;border-bottom:3px solid var(--ink);flex:none}
+header .back{font-size:21px;font-weight:700;padding:0 20px;height:52px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+header h1{font-family:'Source Serif 4',serif;font-weight:700;font-size:38px}
+header .date{margin-left:auto;font-family:'Source Serif 4',serif;font-style:italic;font-size:22px}
+
+/* felles rutenett */
+.grid{display:grid;width:max-content}
+.g{width:var(--cs);height:var(--cs);position:relative;display:grid;place-items:center;font-weight:700;font-size:calc(var(--cs)*.6);background:var(--paper)}
+.g i{position:absolute;left:4px;top:2px;font-style:normal;font-size:15px;line-height:1}
+.g.word{background:var(--word)}.g.sel{background:var(--sel);box-shadow:inset 0 0 0 4px var(--ink)}
+.g.ok{color:var(--ok)}
+
+/* felles hint og knapper */
+.now{background:#fff;border:2px solid var(--ink);border-left:10px solid var(--sel);border-radius:0 12px 12px 0;padding:12px 16px}
+.now small{font-size:18px;font-weight:700;display:block}
+.now p{font-family:'Source Serif 4',serif;font-size:29px;line-height:1.2;font-weight:600;margin-top:4px}
+.now .nav{display:flex;justify-content:space-between;margin-top:10px}
+.now .nav button{font-size:19px;font-weight:700;padding:8px 14px;border:2px solid var(--ink);border-radius:8px}
+.tools{display:flex;flex-direction:column;gap:10px}
+.tools button{border:2px solid var(--ink);border-radius:10px;height:54px;font-size:19px;font-weight:700;background:#fff}
+.list h2{font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:3px;margin:6px 0 4px}
+.list li{list-style:none;font-family:'Source Serif 4',serif;font-size:18px;line-height:1.25;padding:4px 6px;border-radius:6px;display:flex;gap:8px}
+.list li b{font-family:'Atkinson Hyperlegible';min-width:16px}
+.list li.on{background:var(--word)}.list li.done span{text-decoration:line-through;color:var(--muted)}
+.kb{display:flex;flex-direction:column;gap:9px}
+.kb div{display:flex;gap:8px;justify-content:center}
+.kb span{flex:1;max-width:var(--kw);height:var(--kh);display:grid;place-items:center;font-size:30px;font-weight:700;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.kb span.w{max-width:calc(var(--kw)*2.4);flex:2.4;font-size:22px}
+
+/* ---------- 1: Svarte felt ---------- */
+.v1 main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:28px;padding:20px 32px}
+.v1 .left{display:flex;flex-direction:column;gap:22px;align-items:center}
+.v1 .grid{--cs:62px;gap:2px;background:var(--ink);border:4px solid var(--ink)}
+.v1 .g.x{background:var(--ink)}
+.v1 .kb{--kw:66px;--kh:66px;width:100%}
+.v1 .right{display:flex;flex-direction:column;gap:14px}
+
+/* ---------- 2: Bare skrivefeltene ---------- */
+.v2 main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:28px;padding:20px 32px}
+.v2 .left{display:flex;flex-direction:column;gap:22px;align-items:center}
+.v2 .grid{--cs:64px;gap:0}
+.v2 .g{border:3px solid var(--ink);margin:-1.5px}
+.v2 .g.x{background:none;border-color:transparent}
+.v2 .g.sel{z-index:1}
+.v2 .kb{--kw:66px;--kh:66px;width:100%}
+.v2 .right{display:flex;flex-direction:column;gap:14px}
+
+/* ---------- 3: Tastatur i full bredde ---------- */
+.v3 main{flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:16px 32px;padding:16px 32px 18px}
+.v3 .grid{--cs:56px;gap:2px;background:var(--ink);border:4px solid var(--ink);align-self:start}
+.v3 .g.x{background:repeating-linear-gradient(135deg,#14213d 0 3px,#3b4a68 3px 9px)}
+.v3 .right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr;gap:12px 20px;align-content:start}
+.v3 .now{grid-column:1/-1}
+.v3 .tools{grid-column:1/-1;flex-direction:row;align-self:end}
+.v3 .tools button{flex:1}
+.v3 .kb{grid-column:1/-1;--kw:96px;--kh:68px;background:#fff;border-top:3px solid var(--ink);margin:0 -32px -18px;padding:14px 32px 16px}
+</style>
+</head>
+<body>
+
+<p class="cap">1 – Svarte felt</p>
+<section class="frame v1">
+  <header><button class="back">‹ Til start</button><h1>Kryssord</h1><span class="date">Mandag 21. desember</span></header>
+  <main>
+    <div class="left"><div class="grid" data-grid></div><div class="kb" data-kb></div></div>
+    <div class="right">
+      <div class="now"><small>3 loddrett, 5 bokstaver</small><p>Der mange går på julaften</p>
+        <div class="nav"><button>‹ Forrige</button><button>Neste ›</button></div></div>
+      <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button><button>Sjekk</button></div>
+      <div class="list" data-list="compact"></div>
+    </div>
+  </main>
+</section>
+
+<p class="cap">2 – Bare skrivefeltene</p>
+<section class="frame v2">
+  <header><button class="back">‹ Til start</button><h1>Kryssord</h1><span class="date">Mandag 21. desember</span></header>
+  <main>
+    <div class="left"><div class="grid" data-grid></div><div class="kb" data-kb></div></div>
+    <div class="right">
+      <div class="now"><small>3 loddrett, 5 bokstaver</small><p>Der mange går på julaften</p>
+        <div class="nav"><button>‹ Forrige</button><button>Neste ›</button></div></div>
+      <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button><button>Sjekk</button></div>
+      <div class="list" data-list="compact"></div>
+    </div>
+  </main>
+</section>
+
+<p class="cap">3 – Tastatur i full bredde</p>
+<section class="frame v3">
+  <header><button class="back">‹ Til start</button><h1>Kryssord</h1><span class="date">Mandag 21. desember</span></header>
+  <main>
+    <div class="grid" data-grid></div>
+    <div class="right">
+      <div class="now"><small>3 loddrett, 5 bokstaver</small><p>Der mange går på julaften</p></div>
+      <div class="list" data-list="a"></div><div class="list" data-list="d"></div>
+      <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button><button>Sjekk</button></div>
+    </div>
+    <div class="kb" data-kb></div>
+  </main>
+</section>
+
+<script>
+const CW={"rows":7,"cols":8,"words":[{"w":"REIN","c":"Dyret som trekker nissens slede","r":0,"col":2,"d":"a","n":1},{"w":"SNØ","c":"Hvitt og kaldt, faller fra himmelen","r":3,"col":5,"d":"a","n":5},{"w":"KJELKE","c":"Akes på i bakken","r":4,"col":0,"d":"a","n":6},{"w":"SVOR","c":"Den sprø skorpen på ribba","r":6,"col":3,"d":"a","n":8},{"w":"RIBBE","c":"Julemiddag med sprø svor","r":0,"col":2,"d":"d","n":1},{"w":"NISSE","c":"Liten kar med rød lue som bor på låven","r":0,"col":5,"d":"d","n":2},{"w":"KIRKE","c":"Der mange går på julaften","r":1,"col":0,"d":"d","n":3},{"w":"GLØGG","c":"Varm, krydret drikk i desember","r":1,"col":7,"d":"d","n":4},{"w":"LYS","c":"Tennes i adventsstaken","r":4,"col":3,"d":"d","n":7}]};
+const cells=w=>[...w.w].map((ch,k)=>[w.d==='d'?w.r+k:w.r,w.d==='a'?w.col+k:w.col,ch]);
+const ans={},num={},fill={},word=new Set(),ok=new Set();
+CW.words.forEach(w=>{num[w.r+','+w.col]=w.n;cells(w).forEach(([r,c,ch])=>ans[r+','+c]=ch)});
+const done=['REIN','SNØ'],cur=CW.words.find(w=>w.w==='KIRKE');
+CW.words.filter(w=>done.includes(w.w)).forEach(w=>cells(w).forEach(([r,c,ch])=>{fill[r+','+c]=ch;ok.add(r+','+c)}));
+cells(cur).forEach(([r,c,ch],k)=>{word.add(r+','+c);if(k<2)fill[r+','+c]=ch});
+const sel=(cur.r+2)+','+cur.col;
+document.querySelectorAll('[data-grid]').forEach(g=>{let h='';
+  g.style.gridTemplateColumns=`repeat(${CW.cols},var(--cs))`;
+  for(let r=0;r<CW.rows;r++)for(let c=0;c<CW.cols;c++){const k=r+','+c;
+    if(!ans[k]){h+='<div class="g x"></div>';continue}
+    const cls=['g',ok.has(k)?'ok':'',word.has(k)?'word':'',k===sel?'sel':''].join(' ');
+    h+=`<div class="${cls}">${num[k]?`<i>${num[k]}</i>`:''}${fill[k]||''}</div>`}
+  g.innerHTML=h});
+const li=w=>`<li class="${w===cur?'on':''} ${done.includes(w.w)?'done':''}"><b>${w.n}</b><span>${w.c}</span></li>`;
+document.querySelectorAll('[data-list]').forEach(o=>{const m=o.dataset.list;
+  o.innerHTML=m==='compact'
+   ?`<h2>Vannrett</h2><ol>${CW.words.filter(w=>w.d==='a').map(li).join('')}</ol><h2>Loddrett</h2><ol>${CW.words.filter(w=>w.d==='d').map(li).join('')}</ol>`
+   :`<h2>${m==='a'?'Vannrett':'Loddrett'}</h2><ol>${CW.words.filter(w=>w.d===m).map(li).join('')}</ol>`});
+document.querySelectorAll('[data-kb]').forEach(k=>k.innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(ch=>`<span>${ch}</span>`).join('')}${i===2?'<span class="w">Slett</span>':''}</div>`).join(''));
+</script>
+</body>
+</html>
