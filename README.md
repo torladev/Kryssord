@@ -6,6 +6,8 @@
 - **Kryssord** med store ruter, norsk tastatur på skjermen og hint («Vis en bokstav», «Vis hele ordet», «Sjekk»).
 - **Ordjakt** der man trykker på første og siste bokstav, eller drar med fingeren.
 
-Ingen tidsfrist eller poeng. Temaer: jul, mat og kjøkken, dyr og natur, hjemme, blandet. Nivå «Lett» fyller ut første bokstav i hvert ord. Fremdriften lagres i nettleseren.
+Ingen tidsfrist eller poeng. Ni temaer med rundt 370 ord: jul, mat og kjøkken, dyr og natur, hjemme, på gården, Norge rundt, hage og blomster, klær og håndarbeid, før i tiden – pluss blandet. Tre nivåer: «Lett» fyller ut første bokstav, «Middels» har vanlige hint, og «Vanskelig» har korte hint som i kryssordbladene (med knappen «Enklere hint»), flere ord og ordjakt også på skrå.
+
+Ordene står i `RAW` i `index.html` som `ORD|vanlig hint|kort hint`. Fremdriften lagres i nettleseren.
 
 Åpne filen i Safari og velg «Legg til på Hjem-skjerm» for å bruke den som en app.

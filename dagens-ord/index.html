@@ -151,7 +151,7 @@ h2{font-size:22px;margin:0 0 10px;line-height:1.2}
   <div class="set">
     <div><h2>Tema</h2><div class="chips" id="themes"></div></div>
     <div><h2>Nivå</h2><div class="chips" id="levels"></div>
-      <p class="note">Lett: første bokstav i hvert ord er fylt ut, og ordjakten går bare bortover og nedover.</p></div>
+      <p class="note">Lett: første bokstav er fylt ut. Middels: vanlige hint uten hjelpebokstaver. Vanskelig: korte hint som i kryssordbladene, flere ord og større ordjakt. Trykk «Enklere hint» hvis et hint blir for kort.</p></div>
   </div>
 </section>
 
@@ -166,6 +166,7 @@ h2{font-size:22px;margin:0 0 10px;line-height:1.2}
       <div id="grid" class="grid"></div>
       <div id="kb" class="kb"></div>
       <div class="tools">
+        <button class="btn" id="hintE" type="button" hidden>Enklere hint</button>
         <button class="btn" id="hintL" type="button">Vis en bokstav</button>
         <button class="btn" id="hintW" type="button">Vis hele ordet</button>
         <button class="btn" id="check" type="button">Sjekk</button>
@@ -218,102 +219,376 @@ h2{font-size:22px;margin:0 0 10px;line-height:1.2}
 <script>
 {
 const RAW={
-jul:`NISSE|Liten kar med rød lue som bor på låven
-JULETRE|Det pyntes og står i stua i desember
-STJERNE|Den sitter på toppen av juletreet
-SNØ|Hvitt og kaldt, faller fra himmelen
-RIBBE|Julemiddag med sprø svor
-GAVE|Den pakkes inn i fint papir
-LYS|Tennes i adventsstaken
-KIRKE|Der mange går på julaften
-GRØT|Spises med smør, sukker og kanel
-MANDEL|Den som finner den i grøten, får premie
-ENGEL|Har vinger og hvit kjole
-SLEDE|Trekkes av reinsdyr
-REIN|Dyret som trekker nissens slede
-ADVENT|Tiden med fire lys før jul
-KRANS|Pynt av grener som henges på døra
-MARSIPAN|Søtt av mandler, ofte formet som en gris
-BJELLE|Den klinger lyst og fint
-JULEKORT|Sendes i posten med en julehilsen
-VINTER|Årstiden med snø og kulde
-KAKER|Sju slag skal det være til jul
-GLØGG|Varm, krydret drikk i desember
-KALENDER|Den har 24 luker i desember`,
-mat:`BRØD|Bakes i ovnen og skjæres i skiver
-OST|Gul eller brun, på brødskiva
-MELK|Hvit drikk fra kua
-SMØR|Det smøres på brødet
-KAFFE|Svart og varm drikk om morgenen
-EGG|Høna legger det
-EPLE|Rød eller grønn frukt
-VAFLER|Stekes i et jern med hjerter
-BOLLE|Rund og søt bakst, gjerne med rosiner
-SUKKER|Gjør kaffen søt
-GRYTE|Står på komfyren med lokk på
-SKJE|Den bruker du til suppe
-GAFFEL|Ligger til venstre for tallerkenen
-KOPP|Kaffen drikkes av den
-FISK|Svømmer i havet
-POTET|Kokes og spises til middag
-SALT|Drysses på maten for smakens skyld
-TORSK|Vanlig hvit fisk i Norge
-KANEL|Brunt krydder på grøten
-SUPPE|Varm mat som spises med skje
-OVN|Der kaka stekes
-DEIG|Mel, vann og gjær blir til dette
-MEL|Hvitt pulver som brukes til baking
-LEFSE|Tynn bakst som stekes på takke`,
-natur:`KATT|Husdyr som maler
-HUND|Bjeffer og logrer med halen
-HEST|Dyr man kan ri på
-SAU|Gir oss ull
-GRIS|Rosa dyr som sier nøff
-HØNE|Legger egg
-ELG|Stort dyr i skogen med svære horn
-SOL|Varmer om sommeren
-MÅNE|Lyser på himmelen om natten
-HAV|Stort og salt vann
-FJELL|Høyt, ofte med snø på toppen
-SKOG|Mange trær sammen
-ROSE|Vakker blomst med torner
-BJØRK|Tre med hvit stamme
-ELV|Vann som renner mot havet
-FUGL|Har fjær og vinger
-MÅKE|Hvit fugl ved sjøen
-REGN|Vann som faller fra skyene
-SOMMER|Den varmeste årstiden
-BLÅBÆR|Små blå bær i skogen
-TULIPAN|Vårblomst i mange farger
-REV|Rødt dyr med busket hale
-SKY|Hvit og myk på himmelen`,
-hjem:`STOL|Den sitter du på
-BORD|Her står maten når vi spiser
-SENG|Der sover du om natten
-DØR|Den åpnes når noen kommer på besøk
-VINDU|Gjennom det ser du ut
-LAMPE|Den gir lys i stua
-KLOKKE|Den viser hva tiden er
-SOFA|Myk og god å sitte i
-TEPPE|Varmt å ha over knærne
-GARN|Det strikkes med
-STRIKKE|Lage genser med pinner og garn
-BREV|Kommer i postkassa
-AVIS|Leses gjerne til frokosten
-RADIO|Den spiller musikk og nyheter
-BILDE|Henger på veggen i en ramme
-NØKKEL|Den låser opp døra
-SPEIL|Der ser du deg selv
-PUTE|Myk å legge hodet på
-GENSER|Varmt plagg som strikkes
-TELEFON|Den ringer
-STUE|Rommet med sofa og bord
-KJØKKEN|Rommet der maten lages
-HAGE|Der blomstene vokser rundt huset`};
+jul:`NISSE|Liten kar med rød lue som bor på låven|Fjøsvokter
+JULETRE|Det pyntes og står i stua i desember|Gran i stua
+STJERNE|Den sitter på toppen av juletreet|Lyser i toppen
+SNØ|Hvitt og kaldt, faller fra himmelen|Vinterdekke
+RIBBE|Julemiddag med sprø svor|Svinesteik
+GAVE|Den pakkes inn i fint papir|Presang
+LYS|Tennes i adventsstaken|Stearin
+KIRKE|Der mange går på julaften|Gudshus
+GRØT|Spises med smør, sukker og kanel|Risrett
+MANDEL|Den som finner den i grøten, får premie|Gjemt i grøten
+ENGEL|Har vinger og hvit kjole|Himmelsk vesen
+SLEDE|Trekkes av reinsdyr|Har meier
+REIN|Dyret som trekker nissens slede|Hjortedyr
+ADVENT|Tiden med fire lys før jul|Førjulstid
+KRANS|Pynt av grener som henges på døra|Dørpynt
+MARSIPAN|Søtt av mandler, ofte formet som en gris|Mandelmasse
+BJELLE|Den klinger lyst og fint|Klinger
+JULEKORT|Sendes i posten med en julehilsen|Hilsen i posten
+VINTER|Årstiden med snø og kulde|Kald årstid
+KAKER|Sju slag skal det være til jul|Bakst
+GLØGG|Varm, krydret drikk i desember|Varm drikk
+KALENDER|Den har 24 luker i desember|Har luker
+PEPPERKAKE|Krydret julekake, ofte formet som et hjerte|Krydderkake
+LUTEFISK|Tørrfisk lagt i lut, spises med ertestuing|Lutet torsk
+PINNEKJØTT|Saltet lammeribbe dampet over bjørkepinner|Vestlandsk julemat
+JULENEK|Kornband som settes ut til fuglene|Fuglemat
+KRUMKAKE|Tynn kake stekt i jern og rullet til kremmerhus|Kremmerhus
+SMULTRING|Rund kake med hull, kokt i fett|Ring av deig
+JULEBORD|Stor fest med mye mat i førjulstida|Selskap
+JULAFTEN|Den 24. desember|Den store kvelden
+NYTTÅR|Feires med raketter ved midnatt|Årsskifte
+RAKETT|Skytes opp og smeller på himmelen|Fyrverkeri
+GLITTER|Blank pynt som henges på juletreet|Glitrende pynt
+HJERTE|Flettes av rødt og hvitt papir og henges på treet|Flettet pynt
+KRYBBE|Jesusbarnet lå i den|Fôrhekk
+BETLEHEM|Byen der Jesus ble født|Fødeby
+HYRDE|Passet sauene på marken julenatt|Gjeter
+VISMENN|De tre som kom med gull, røkelse og myrra|Kom fra Østen
+ROMJUL|Dagene mellom jul og nyttår|Mellomdager
+JULEØL|Mørk drikk som brygges til høytiden|Høytidsdrikk
+RISKREM|Dessert av risgrøt og pisket krem|Dessert
+SVOR|Den sprø skorpen på ribba|Skorpe
+NISSELUE|Rød lue med dusk|Toppet lue
+ADVENTSSTAKE|Lysestake med fire lys|Lysholder
+KIMER|Det gjør kirkeklokkene julaften|Ringer
+SNØMANN|Bygges av tre store snøballer|Står i hagen
+KJELKE|Akes på i bakken|Akebrett`,
+mat:`BRØD|Bakes i ovnen og skjæres i skiver|Bakverk
+OST|Gul eller brun, på brødskiva|Pålegg
+MELK|Hvit drikk fra kua|Hvit drikk
+SMØR|Det smøres på brødet|Lages av fløte
+KAFFE|Svart og varm drikk om morgenen|Svart drikk
+EGG|Høna legger det|Har plomme
+EPLE|Rød eller grønn frukt|Kjernefrukt
+VAFLER|Stekes i et jern med hjerter|Hjertebakst
+BOLLE|Rund og søt bakst, gjerne med rosiner|Hvetebakst
+SUKKER|Gjør kaffen søt|Søtning
+GRYTE|Står på komfyren med lokk på|Kokekar
+SKJE|Den bruker du til suppe|Bestikk
+GAFFEL|Ligger til venstre for tallerkenen|Har tinder
+KOPP|Kaffen drikkes av den|Har hank
+FISK|Svømmer i havet|Har gjeller
+POTET|Kokes og spises til middag|Jordeple
+SALT|Drysses på maten for smakens skyld|Krydder fra havet
+TORSK|Vanlig hvit fisk i Norge|Skrei
+KANEL|Brunt krydder på grøten|Krydder
+SUPPE|Varm mat som spises med skje|Spises med skje
+OVN|Der kaka stekes|Stekeskap
+DEIG|Mel, vann og gjær blir til dette|Bakemasse
+MEL|Hvitt pulver som brukes til baking|Malt korn
+LEFSE|Tynn bakst som stekes på takke|Takkebakst
+FÅRIKÅL|Nasjonalretten med sau og kål|Nasjonalrett
+KJØTTKAKER|Runde kaker av kjøttdeig i brun saus|Middag med brun saus
+FISKEBOLLER|Hvite boller i hvit saus, gjerne fra boks|Fiskemat
+RØMMEGRØT|Tykk grøt av rømme, spises med spekemat|Festgrøt
+FLATBRØD|Tynt, sprøtt brød fra gammelt av|Tynt brød
+SYLTETØY|Bær kokt med sukker, på brødskiva|Bærkonserv
+BRUNOST|Søt, brun ost som skjæres med høvel|Geitost
+OSTEHØVEL|Norsk oppfinnelse til å skjære ost med|Skjæreredskap
+KAKAO|Varm sjokoladedrikk|Sjokoladedrikk
+SILD|Liten fisk, gjerne lagt i lake til jul|Fisk i lake
+LAKS|Rosa fisk fra elva og havet|Rosa fisk
+KÅL|Grønnsak med stort hode|Grønnsak
+GULROT|Oransje rotgrønnsak|Rotgrønnsak
+LØK|Får deg til å gråte når du skjærer den|Tåremaker
+ERTER|Små grønne kuler i belg|Belgfrukt
+KREM|Pisket fløte på bløtkaka|Pisket fløte
+BLØTKAKE|Kake med krem og jordbær til bursdagen|Festkake
+FLØTE|Det fete som legger seg øverst på melka|Melkefett
+GJÆR|Får deigen til å heve|Hevemiddel
+KJEVLE|Rulles over deigen|Bakeredskap
+TALLERKEN|Maten legges på den|Asjett
+VISP|Brukes til å piske krem|Pisker
+STEKEPANNE|Her stekes egg og flesk|Panne
+KOMFYR|Har plater og ovn|Kokeapparat
+KNIV|Har egg og skaft|Skarpt redskap
+KARDEMOMME|Krydder i boller og julebakst|Bollekrydder
+PØLSE|Grilles eller kokes og spises i lompe|Lompefyll
+LAPSKAUS|Gryterett med kjøtt, potet og grønnsaker|Gryterett
+MIDDAG|Dagens varme hovedmåltid|Hovedmåltid
+FROKOST|Dagens første måltid|Morgenmat
+SPEKEMAT|Saltet og tørket kjøtt|Tørket kjøtt
+PRIM|Myk og søt smøreost|Smøreost
+SURMELK|Syrnet melk som spises med strøsukker|Syrnet melk`,
+natur:`KATT|Husdyr som maler|Pus
+HUND|Bjeffer og logrer med halen|Vovse
+HEST|Dyr man kan ri på|Ganger
+SAU|Gir oss ull|Får
+GRIS|Rosa dyr som sier nøff|Svin
+HØNE|Legger egg|Fjærkre
+ELG|Stort dyr i skogen med svære horn|Skogens konge
+SOL|Varmer om sommeren|Himmellegeme
+MÅNE|Lyser på himmelen om natten|Nattlys
+HAV|Stort og salt vann|Sjø
+FJELL|Høyt, ofte med snø på toppen|Berg
+SKOG|Mange trær sammen|Holt
+ROSE|Vakker blomst med torner|Tornet blomst
+BJØRK|Tre med hvit stamme|Løvtre
+ELV|Vann som renner mot havet|Vassdrag
+FUGL|Har fjær og vinger|Flyger
+MÅKE|Hvit fugl ved sjøen|Sjøfugl
+REGN|Vann som faller fra skyene|Nedbør
+SOMMER|Den varmeste årstiden|Årstid
+BLÅBÆR|Små blå bær i skogen|Skogsbær
+TULIPAN|Vårblomst i mange farger|Løkblomst
+REV|Rødt dyr med busket hale|Mikkel
+SKY|Hvit og myk på himmelen|Skjuler sola
+EKORN|Lite rødt dyr som samler nøtter|Gnager i treet
+HARE|Får hvit pels om vinteren|Langøre
+BJØRN|Stort dyr som sover hele vinteren|Bamse
+ULV|Grått villdyr som uler|Gråbein
+GAUPE|Norges eneste ville kattedyr|Villkatt
+OTER|Leker i vannet og spiser fisk|Mårdyr
+PINNSVIN|Har pigger og ruller seg sammen|Piggdyr
+SVANE|Stor hvit fugl med lang hals|Hvit fugl
+HEGRE|Grå fugl som står stille i vannet på lange bein|Vadefugl
+SPURV|Liten brun fugl ved fuglebrettet|Småfugl
+SKJÆRE|Svart og hvit fugl som liker blanke ting|Svarthvit fugl
+LØVETANN|Gul blomst som blir til en hvit dott|Ugressblomst
+GRAN|Juletreet er ofte et slikt tre|Bartre
+FURU|Bartre med lange nåler og rødlig stamme|Fure
+EIK|Stort og sterkt løvtre|Treslag
+RYPE|Hvit fugl på fjellet om vinteren|Fjellfugl
+TRANE|Stor grå fugl som danser om våren|Trekkfugl
+GJØK|Fuglen som roper sitt eget navn om våren|Kukkefugl
+FOSS|Der elva faller utfor et stup|Fall
+TJERN|Lite vann i skogen|Lite vann
+MYR|Våt mark der multene vokser|Våtmark
+MULTE|Gult bær på myra|Myrbær
+LYNG|Lilla plante på heia|Heiplante
+MOSE|Grønt og mykt på steinene i skogen|Grønt teppe
+SOPP|Kantarell er en slik|Kantarell
+MAUR|Lite insekt som bygger tue|Krabat i tua
+SOMMERFUGL|Har fargerike vinger og var en larve|Var en larve
+HUMLE|Stor og lodden bie|Brummer
+NORDLYS|Grønt lys som danser på vinterhimmelen|Himmellys
+REGNBUE|Fargebue på himmelen etter regn|Fargebue
+TORDEN|Drønner etter lynet|Brak`,
+hjem:`STOL|Den sitter du på|Sete
+BORD|Her står maten når vi spiser|Møbel
+SENG|Der sover du om natten|Køye
+DØR|Den åpnes når noen kommer på besøk|Inngang
+VINDU|Gjennom det ser du ut|Rute
+LAMPE|Den gir lys i stua|Lyskilde
+KLOKKE|Den viser hva tiden er|Ur
+SOFA|Myk og god å sitte i|Divan
+TEPPE|Varmt å ha over knærne|Pledd
+BREV|Kommer i postkassa|Post
+AVIS|Leses gjerne til frokosten|Blad
+RADIO|Den spiller musikk og nyheter|Kringkaster
+BILDE|Henger på veggen i en ramme|Maleri
+NØKKEL|Den låser opp døra|Låser opp
+SPEIL|Der ser du deg selv|Speilbilde
+PUTE|Myk å legge hodet på|Hodestøtte
+TELEFON|Den ringer|Røret
+STUE|Rommet med sofa og bord|Dagligrom
+KJØKKEN|Rommet der maten lages|Matrom
+HAGE|Der blomstene vokser rundt huset|Have
+GARDIN|Henger foran vinduet|Forheng
+KOMMODE|Møbel med skuffer til klær|Skuffemøbel
+BOKHYLLE|Her står bøkene|Reol
+LENESTOL|God stol med armlener|Godstol
+GYNGESTOL|Stol som vipper fram og tilbake|Vippestol
+PEIS|Det knitrer i den om kvelden|Ildsted
+VED|Kubber som brennes i ovnen|Brensel
+TAPET|Papir med mønster på veggen|Veggpapir
+DUK|Legges på bordet før man dekker på|Bordtøy
+SERVIETT|Tørk deg om munnen med den|Munntørk
+VASE|Blomstene står i den|Blomsterglass
+KAFFETRAKTER|Lager kaffe gjennom et filter|Kaffemaskin
+KJØLESKAP|Holder maten kald|Kjøler
+BADEKAR|Du kan ligge i det med varmt vann|Kar
+HÅNDKLE|Du tørker deg med det etter badet|Frotté
+SÅPE|Lager skum når du vasker hendene|Vaskemiddel
+TRAPP|Går opp til andre etasje|Trinn
+LOFT|Rommet øverst under taket|Rom under taket
+KJELLER|Rommet under huset|Underetasje
+VERANDA|Der sitter du ute med kaffen|Altan
+POSTKASSE|Avisa og brevene havner der|Brevkasse
+DØRKLOKKE|Ringer når noen står utenfor|Ringeklokke
+FJERNSYN|Viser nyhetene om kvelden|TV
+BRILLER|Du ser bedre med dem på nesen|Synshjelp
+TØFLER|Myke sko til innebruk|Innesko
+FOTOALBUM|Bok med gamle bilder|Bildebok`,
+gard:`FJØS|Huset der kyrne står om vinteren|Dyrehus
+LÅVE|Her lagres høyet|Uthus
+KALV|Kuas unge|Ungdyr
+OKSE|Hannen hos kua|Tyr
+GEIT|Gir melk til brunosten|Bukkens make
+BUKK|Hannen hos geita|Hanngeit
+LAM|Sauens unge|Ungsau
+VÆR|Hannen hos sauen|Hannsau
+HANE|Galer om morgenen|Galer
+KYLLING|Liten gul unge av høna|Høneunge
+TRAKTOR|Gårdens kjøretøy med store hjul|Arbeidskjøretøy
+HØY|Tørket gress til dyrene om vinteren|Vinterfôr
+SLÅTT|Når graset kuttes om sommeren|Høyonn
+HESJE|Stativ der høyet henges til tørk|Tørkestativ
+MELKESPANN|Bøtte med lokk til melka|Melkebøtte
+SETER|Gården i fjellet der dyra gikk om sommeren|Støl
+BUDEIE|Jenta som stelte dyra og melket på setra|Seterjente
+GJERDE|Holder dyrene innenfor|Skigard
+GRIND|Port i gjerdet|Port
+ÅKER|Jord der kornet vokser|Jorde
+KORN|Havre, bygg og hvete|Grøde
+HAVRE|Korn som blir til havregryn|Kornslag
+PLOG|Vender jorda før såingen|Redskap
+RIVE|Raker sammen høyet|Rake
+LJÅ|Brukes til å slå gress for hånd|Slåtteredskap
+STABBUR|Lagerhus på stolper|Bur
+BONDE|Han driver gården|Gårdbruker
+HØNSEHUS|Der hønene sover om natten|Hønsegård
+VEDSKJUL|Her ligger veden og tørker|Skjul
+KUBJELLE|Henger på kua og klinger|Dyrebjelle
+TUN|Plassen mellom husene på gården|Gårdsplass
+KJERRE|Vogn med to hjul|Vogn
+MELKE|Det gjør man med kua morgen og kveld|Tømme juret
+JUR|Der melka sitter på kua|Melkeorgan
+HOGGESTABBE|Her kløyves veden med øks|Kløyvekubbe`,
+norge:`BERGEN|Byen med Bryggen og mye regn|Vestlandsby
+OSLO|Norges hovedstad|Hovedstad
+TRONDHEIM|Byen med Nidarosdomen|Nidaros
+STAVANGER|Oljebyen på Vestlandet|Siddisby
+TROMSØ|Byen som kalles Nordens Paris|Ishavsby
+FJORD|Langt innløp fra havet mellom fjellene|Havarm
+GEIRANGER|Kjent fjord med fossen De syv søstre|Turistfjord
+LOFOTEN|Øygruppe i nord med rorbuer og tørrfisk|Øyrike
+NORDKAPP|Klippen helt nord i landet|Nordpynt
+MJØSA|Norges største innsjø|Innsjø
+GLOMMA|Norges lengste elv|Storelv
+FLAGG|Rødt, hvitt og blått på 17. mai|Fane
+KONGEN|Bor på Slottet|Majesteten
+SLOTTET|Kongens bolig i Oslo|Residens
+STORTINGET|Nasjonalforsamlingen i Oslo|Parlament
+GRUNNLOVEN|Ble skrevet i 1814|Konstitusjon
+EIDSVOLL|Stedet der grunnloven ble skrevet|Grunnlovssted
+BUNAD|Folkedrakt som brukes på 17. mai|Folkedrakt
+HURTIGRUTEN|Skipet som går langs kysten fra Bergen til Kirkenes|Kystrute
+STAVKIRKE|Gammel kirke av tre, som den på Heddal|Trekirke
+VIKING|Seilte i langskip for tusen år siden|Norrøn kriger
+HARDANGER|Kjent for fele, bunad og frukt|Fruktbygd
+TELEMARK|Fylket som har gitt navn til en skisving|Skifylke
+FINNMARK|Det nordligste fylket|Nordfylke
+SØRLANDET|Landsdelen med hvite hus og skjærgård|Landsdel
+DOVRE|Fjellet i «enige og tro til … faller»|Fjellstrøk
+GALDHØPIGGEN|Norges høyeste fjell|Høyeste topp
+HOLMENKOLLEN|Kjent hoppbakke i Oslo|Hoppbakke
+NIDAROSDOMEN|Den store katedralen i Trondheim|Domkirke
+SKI|Nordmenn sies å være født med dem på bena|Langrennsutstyr
+KRONE|Norske penger|Mynt
+TØRRFISK|Fisk som henges til tørk på hjell i Lofoten|Stokkfisk
+SAMENE|Urfolket i nord|Urfolk
+JOIK|Samisk sang|Sang fra Sápmi`,
+hage:`SOLSIKKE|Høy gul blomst som snur seg mot sola|Gul kjempe
+FIOL|Liten lilla blomst om våren|Vårblomst
+PÅSKELILJE|Gul blomst som pynter i påsken|Narsiss
+KROKUS|En av de første blomstene om våren|Vårbebuder
+STEMORSBLOMST|Blomst med «fjes» i mange farger|Pensé
+NELLIK|Blomst som også er navnet på et krydder|Krydderblomst
+PEON|Stor rosa blomst i gamle hager|Bonderose
+SYRIN|Busk med lilla, duftende blomster|Duftbusk
+HORTENSIA|Busk med store blå eller rosa blomsterhoder|Prydbusk
+RIPS|Små røde bær i klaser på busk|Bærbusk
+STIKKELSBÆR|Grønne, hårete bær på tornet busk|Bærslag
+JORDBÆR|Røde bær som spises med fløte|Sommerbær
+RABARBRA|Sur stilk som blir til grøt og saft|Sur stilk
+PLOMME|Blå eller gul frukt med stein|Steinfrukt
+PÆRE|Frukt med samme navn som noe i lampen|Frukt
+KIRSEBÆR|Små røde frukter med stein|Morell
+SPADE|Brukes til å grave i jorda|Graveredskap
+VANNKANNE|Blomstene vannes med den|Kanne
+PLEN|Klippes med gressklipper|Gressflate
+UGRESS|Lukes bort fra bedet|Ugras
+BED|Der blomstene plantes|Blomsterfelt
+FRØ|Det sås i jorda om våren|Kim
+POTTE|Potteplanten står i den|Krukke
+DRIVHUS|Glasshus der tomatene vokser|Veksthus
+EPLETRE|Gir frukt om høsten|Frukttre
+HAGESLANGE|Lang gummislange til å vanne med|Vanner
+METEMARK|Lever i jorda og gjør den god|Mark
+SNEGLE|Spiser opp salaten om natten|Skadedyr
+FUGLEKASSE|Lite hus i treet for fugler|Fuglehus
+KOMPOST|Hageavfall som blir til ny jord|Jordforbedring
+BLÅKLOKKE|Blå blomst som ofte kalles Norges nasjonalblomst|Nasjonalblomst
+PELARGONIE|Rød potteplante i vinduskarmen|Geranium`,
+klaer:`GARN|Det strikkes med|Tråd
+STRIKKE|Lage genser med pinner og garn|Binde
+GENSER|Varmt plagg som strikkes|Overdel
+HEKLE|Lage duker med en nål med krok|Håndarbeid
+NÅL|Den har et øye, men ser ingenting|Har øye
+TRÅD|Træs i nåla|Fiber
+SAKS|Klipper stoff og papir|Klipper
+FINGERBØL|Beskytter fingeren når man syr|Syhatt
+SYMASKIN|Den surrer og syr sømmer|Maskin
+KNAPP|Sys i skjorta|Lukke
+GLIDELÅS|Lukker jakka med et dra|Lynlås
+LUSEKOFTE|Svart og hvit strikkejakke fra Setesdal|Setesdalskofte
+VOTTER|Varmer hendene i kulda|Vanter
+LUE|Varmer hodet|Hodeplagg
+SKJERF|Vikles rundt halsen|Halstørkle
+SOKKER|Strikkes til føttene|Hoser
+SKJØRT|Plagg for damer, fra livet og ned|Kjolenedre
+KJOLE|Fint plagg til fest|Antrekk
+FORKLE|Knytes på når man lager mat|Kjøkkenplagg
+MØNSTER|Diagram med ruter som viser hvordan man strikker|Dessin
+PINNER|Man strikker med to av dem|Strikkeredskap
+NØSTE|Ball av garn|Garnball
+MASKE|En løkke i strikketøyet|Løkke
+BRODERE|Sy mønster med fargede tråder|Sy pynt
+KORSSTING|Broderi med mange små kryss|Broderisting
+LAPPETEPPE|Sydd av mange små stoffbiter|Patchwork
+ULL|Kommer fra sauen og varmer selv når den er våt|Saueull
+DRESS|Pent antrekk med jakke og bukse|Habitt
+SKJORTE|Har krage og knapper|Overplagg
+SLIPS|Knytes rundt halsen til dressen|Halsbind
+HATT|Herren løfter den til hilsen|Bowler`,
+fortid:`VASKEBRETT|Klærne ble gnidd mot det i balja|Vaskeredskap
+BALJE|Stort kar til klesvask|Kar
+VEDOVN|Varmet huset før det kom strøm|Ovn
+PARAFINLAMPE|Lampe som ble brukt før det kom strøm|Oljelampe
+SMØRKJERNE|Fløten ble til smør i den|Kjerne
+SKRIVEMASKIN|Den klapret når man skrev brev|Maskin
+GRAMMOFON|Spilte plater med en nål|Platespiller
+SPINNEROKK|Laget garn av ull|Rokk
+VEVSTOL|Her ble tepper og stoff vevd|Vev
+UTEDO|Doen som sto ute i hagen|Avtrede
+TELEGRAM|Kort beskjed sendt med telegrafen|Ilbud
+SPARKSTØTTING|Stol på meier som man sparket seg fram med|Spark
+DAMPSKIP|Båt drevet av dampmaskin|Damper
+TRIKK|Elektrisk vogn på skinner i byen|Sporvogn
+ALMANAKK|Kalender med merkedager og soloppgang|Årbok
+KONFIRMASJON|Feires når man er femten år|Ungdomsfest
+KRITT|Læreren skrev med det på tavla|Tavleskrift
+TAVLE|Svart flate i klasserommet|Skoletavle
+GRIFFEL|Ble brukt til å skrive på steintavle|Skrivestift
+BLEKK|Fylles i fyllepennen|Skrivevæske
+FYLLEPENN|Penn med blekk inni|Penn
+RASJONERING|Da maten ble delt ut på kort under krigen|Kortordning
+KLIPPFISK|Saltet og tørket torsk|Bacalaofisk
+KLESKLYPE|Holder klesvasken fast på snora|Klype
+STOPPE|Reparere hull i sokken|Lappe
+DANSEBANE|Dansegulv ute om sommeren|Dansegulv
+TORGET|Der man handlet fisk og grønnsaker|Markedsplass
+LANDHANDEL|Butikken på bygda som solgte alt|Butikk
+VISERGUTT|Gutt som brakte varer med sykkel|Bud
+SKILLING|Gammel mynt|Kobbermynt`};
 const BANK={};
-for(const t in RAW)BANK[t]=RAW[t].trim().split('\n').map(l=>{const[w,c]=l.split('|');return{w:w.trim(),c:c.trim()}});
-const THEMES=[['jul','Jul'],['mat','Mat og kjøkken'],['natur','Dyr og natur'],['hjem','Hjemme'],['alt','Blandet']];
-const LEVELS=[['lett','Lett'],['mer','Litt vanskeligere']];
+for(const t in RAW)BANK[t]=RAW[t].trim().split('\n').map(l=>{const[w,c,k]=l.split('|');return{w:w.trim(),c:c.trim(),k:(k||c).trim()}});
+const THEMES=[['jul','Jul'],['mat','Mat og kjøkken'],['natur','Dyr og natur'],['hjem','Hjemme'],['gard','På gården'],['norge','Norge rundt'],['hage','Hage og blomster'],['klaer','Klær og håndarbeid'],['fortid','Før i tiden'],['alt','Blandet']];
+const LEVELS=[['lett','Lett'],['mer','Middels'],['vansk','Vanskelig']];
 const KEY='dagensord.v1';
 const $=id=>document.getElementById(id);
 const K=(r,c)=>r+','+c;
@@ -340,7 +615,7 @@ function fits(g,w,r0,c0,d,b,max){
   return x;
 }
 function genCw(){
-  const hard=S.level==='mer',n=hard?12:8,max=hard?13:11;
+  const lv=S.level,hard=lv!=='lett',n={lett:8,mer:12,vansk:14}[lv]||8,max={lett:11,mer:13,vansk:13}[lv]||11;
   const src=pool(S.theme).filter(e=>e.w.length>=3&&e.w.length<max);
   let best=null,bs=-Infinity;
   for(let t=0;t<60;t++){
@@ -355,7 +630,7 @@ function genCw(){
         cell[d]=1;g.set(key,cell);
         b.r0=Math.min(b.r0,rr);b.r1=Math.max(b.r1,rr);b.c0=Math.min(b.c0,cc);b.c1=Math.max(b.c1,cc);
       }
-      pl.push({w:e.w,c:e.c,r,col:c,d});
+      pl.push({w:e.w,c:e.c,k:e.k,r,col:c,d});
     };
     const tryPut=e=>{
       let opts=[],mx=0;
@@ -381,20 +656,21 @@ function genCw(){
     if(sc>bs){bs=sc;best={pl,b}}
   }
   const {pl,b}=best,rows=b.r1-b.r0+1,cols=b.c1-b.c0+1;
-  const words=pl.map(p=>({w:p.w,c:p.c,r:p.r-b.r0,col:p.col-b.c0,d:p.d}));
+  const words=pl.map(p=>({w:p.w,c:p.c,k:lv==='vansk'?p.k:'',r:p.r-b.r0,col:p.col-b.c0,d:p.d}));
   const starts=[...new Set(words.map(w=>K(w.r,w.col)))].map(P).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
   const num={};starts.forEach((s,i)=>num[K(s[0],s[1])]=i+1);
   words.forEach(w=>w.n=num[K(w.r,w.col)]);
   words.sort((x,y)=>(x.d===y.d?0:x.d==='a'?-1:1)||x.n-y.n);
   const given={};
   if(!hard)words.forEach(w=>given[K(w.r,w.col)]=1);
-  const cw={rows,cols,words,given,fill:{},bad:{},sel:{r:words[0].r,c:words[0].col,d:words[0].d},done:0};
+  const cw={rows,cols,words,given,fill:{},bad:{},easy:{},sel:{r:words[0].r,c:words[0].col,d:words[0].d},done:0};
   return cw;
 }
 
 /* ---------- Kryssord: spille ---------- */
 const cellsOf=w=>{const dr=w.d==='d'?1:0,dc=1-dr;return Array.from(w.w,(_,k)=>K(w.r+dr*k,w.col+dc*k))};
 function mapCw(){M=new Map();S.cw.words.forEach((w,i)=>cellsOf(w).forEach((key,k)=>{const o=M.get(key)||{ch:w.w[k]};o[w.d]=i;M.set(key,o)}))}
+const clue=(w,i)=>w.k&&!(S.cw.easy&&S.cw.easy[i])?w.k:w.c;
 const val=k=>S.cw.given[k]?M.get(k).ch:(S.cw.fill[k]||'');
 const wordOk=w=>cellsOf(w).every(k=>val(k)===M.get(k).ch);
 function curWi(){const s=S.cw.sel,o=M.get(K(s.r,s.c));if(!o)return 0;return o[s.d]??(s.d==='a'?o.d:o.a)}
@@ -414,7 +690,7 @@ function drawCw(){
     h+=M.has(k)?`<div class="cell" data-k="${k}">${numAt[k]?`<i>${numAt[k]}</i>`:''}<b></b></div>`:'<div class="blk"></div>';
   }
   g.innerHTML=h;
-  const li=(w,i)=>`<li data-i="${i}"><button type="button"><b>${w.n}</b><span>${esc(w.c)}</span></button></li>`;
+  const li=(w,i)=>`<li data-i="${i}"><button type="button"><b>${w.n}</b><span>${esc(clue(w,i))}</span></button></li>`;
   $('la').innerHTML=cw.words.map((w,i)=>w.d==='a'?li(w,i):'').join('');
   $('ld').innerHTML=cw.words.map((w,i)=>w.d==='d'?li(w,i):'').join('');
   $('cmsg').textContent='';
@@ -430,7 +706,9 @@ function paintCw(){
     el.className='cell'+(okK.has(k)?' ok':'')+(curK.has(k)&&!okK.has(k)?' word':'')+(cw.bad[k]?' bad':'')+(cw.given[k]?' giv':'')+(k===sk?' sel':'');
   }
   $('cdir').textContent=`${cur.n} ${cur.d==='a'?'bortover':'nedover'} – ${cur.w.length} bokstaver`;
-  $('ctext').textContent=cur.c;
+  $('ctext').textContent=clue(cur,wi);
+  $('hintE').hidden=!cur.k||cur.k===cur.c||!!(cw.easy&&cw.easy[wi]);
+  for(const el of document.querySelectorAll('#clues li span'))el.textContent=clue(cw.words[+el.closest('li').dataset.i],+el.closest('li').dataset.i);
   for(const el of document.querySelectorAll('#clues li')){const i=+el.dataset.i;el.classList.toggle('on',i===wi);el.classList.toggle('ok',oks[i])}
 }
 function after(before){
@@ -480,15 +758,15 @@ function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();pa
 
 /* ---------- Ordjakt ---------- */
 function genWs(){
-  const hard=S.level==='mer',n=hard?10:8,cnt=hard?9:6;
-  const dirs=hard?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
+  const lv=S.level,n={lett:8,mer:10,vansk:12}[lv]||8,cnt={lett:6,mer:9,vansk:12}[lv]||6;
+  const dirs=lv==='vansk'?[[0,1],[1,0],[1,1],[-1,1]]:lv==='mer'?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
   const src=shuffle(pool(S.theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=n));
   const G=Array.from({length:n},()=>Array(n).fill('')),words=[];
   for(const w of src){
     if(words.length>=cnt)break;
     if(words.some(x=>x.w.includes(w)||w.includes(x.w)))continue;
     for(let t=0;t<200;t++){
-      const [dr,dc]=dirs[rnd(dirs.length)],r0=rnd(n-dr*(w.length-1)),c0=rnd(n-dc*(w.length-1)),cells=[];
+      const [dr,dc]=dirs[rnd(dirs.length)],r0=dr<0?w.length-1+rnd(n-w.length+1):rnd(n-dr*(w.length-1)),c0=rnd(n-dc*(w.length-1)),cells=[];
       let ok=true;
       for(let k=0;k<w.length;k++){const r=r0+dr*k,c=c0+dc*k;if(G[r][c]&&G[r][c]!==w[k]){ok=false;break}cells.push([r,c])}
       if(!ok)continue;
@@ -586,6 +864,7 @@ $('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)selectCell(c.datase
 $('clues').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;goWord(+li.dataset.i);save();paintCw();if(innerWidth<1000)$('cwtop').scrollIntoView({behavior:'smooth',block:'start'})};
 $('cprev').onclick=()=>stepWord(-1);
 $('cnext').onclick=()=>stepWord(1);
+$('hintE').onclick=()=>{const cw=S.cw;cw.easy=cw.easy||{};cw.easy[curWi()]=1;save();paintCw()};
 $('hintL').onclick=()=>reveal(false);
 $('hintW').onclick=()=>reveal(true);
 $('check').onclick=check;
