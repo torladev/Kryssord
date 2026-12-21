@@ -26,6 +26,8 @@ body{background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible"
 button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 button:focus-visible{outline:4px solid var(--sel);outline-offset:2px}
 header{border-bottom:3px solid var(--line);padding:12px max(3vw,16px);display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.tema{margin:0;background:var(--word);color:var(--ink);border-radius:10px;padding:6px 16px;font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.2}
+.tema[hidden]{display:none}
 header h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,40px);line-height:1.1;letter-spacing:-.01em}
 #date{margin:0 0 0 auto;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,23px)}
 .back{background:var(--paper);border:2px solid var(--line);border-radius:10px;min-height:52px;padding:0 20px;font-weight:700;font-size:21px}
@@ -142,6 +144,7 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
 <header>
   <button id="back" class="back" type="button" hidden>‹ Til start</button>
   <h1 id="ttl">Dagens ord</h1>
+  <p id="tema" class="tema" hidden></p>
   <p id="date"></p>
 </header>
 <main>
@@ -184,7 +187,6 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
     </button>
   </div>
   <div class="set">
-    <div><h2>Tema</h2><div class="chips" id="themes"></div></div>
     <div><h2>Nivå</h2><div class="chips" id="levels"></div>
       <p class="note">Lett: første bokstav er fylt ut. Middels: vanlige hint uten hjelpebokstaver. Vanskelig: korte hint som i kryssordbladene, flere ord og større ordjakt. Trykk «Enklere hint» hvis et hint blir for kort.</p></div>
   </div>
@@ -637,6 +639,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pool=t=>t==='alt'?Object.values(BANK).flat():(BANK[t]||BANK.jul);
 const S={view:'home',theme:'jul',level:'lett',cw:null,ws:null};
 let M=new Map(),drag=null,hintK=null,hintT=0,doneKind='cw';
+/* Temaene skifter automatisk: hver nye oppgave får neste tema i en stokket rekke */
+const ROT=THEMES.map(t=>t[0]).filter(t=>t!=='alt');
+const themeName=t=>(THEMES.find(x=>x[0]===t)||THEMES[0])[1];
+function nextTheme(){
+  if(!Array.isArray(S.order)||!S.order.every(t=>ROT.includes(t))||(S.oi||0)>=S.order.length){
+    const last=S.order&&S.order[S.order.length-1];S.order=shuffle(ROT.slice());
+    if(S.order[0]===last)S.order.push(S.order.shift());
+    S.oi=0;
+  }
+  return S.order[S.oi++];
+}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* ---------- Kryssord: lage ---------- */
@@ -653,9 +666,9 @@ function fits(g,w,r0,c0,d,b,max){
   }
   return x;
 }
-function genCw(){
+function genCw(theme){
   const lv=S.level,hard=lv!=='lett',n={lett:8,mer:12,vansk:14}[lv]||8,max={lett:11,mer:13,vansk:13}[lv]||11;
-  const src=pool(S.theme).filter(e=>e.w.length>=3&&e.w.length<max);
+  const src=pool(theme).filter(e=>e.w.length>=3&&e.w.length<max);
   let best=null,bs=-Infinity;
   for(let t=0;t<60;t++){
     const pick=shuffle(src.slice());
@@ -703,6 +716,7 @@ function genCw(){
   const given={};
   if(!hard)words.forEach(w=>given[K(w.r,w.col)]=1);
   const cw={rows,cols,words,given,fill:{},bad:{},easy:{},sel:{r:words[0].r,c:words[0].col,d:words[0].d},done:0};
+  cw.theme=theme;
   return cw;
 }
 
@@ -796,10 +810,10 @@ function selectCell(k){
 function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();paintCw()}
 
 /* ---------- Ordjakt ---------- */
-function genWs(){
+function genWs(theme){
   const lv=S.level,[cols,rows,cnt]={lett:[9,7,6],mer:[11,8,9],vansk:[13,9,12]}[lv]||[9,7,6];
   const dirs=lv==='vansk'?[[0,1],[1,0],[1,1],[-1,1]]:lv==='mer'?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
-  const src=shuffle(pool(S.theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=cols));
+  const src=shuffle(pool(theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=cols));
   const G=Array.from({length:rows},()=>Array(cols).fill('')),words=[];
   for(const w of src){
     if(words.length>=cnt)break;
@@ -817,7 +831,7 @@ function genWs(){
   const FILL='EEEEEENNNNRRRRTTTSSSAAAAIIILLLKKKOOODDGGMMVVUUPPBBHHFFJØÅY';
   for(const row of G)for(let c=0;c<cols;c++)if(!row[c])row[c]=FILL[rnd(FILL.length)];
   words.sort((a,b)=>a.w.localeCompare(b.w,'nb'));
-  return {grid:G,words,pend:null,cnt:0,done:0};
+  return {grid:G,words,pend:null,cnt:0,done:0,theme};
 }
 function line(a,b){
   const dr=b[0]-a[0],dc=b[1]-a[1];
@@ -873,7 +887,6 @@ function size(){
   }
 }
 function paintHome(){
-  $('themes').innerHTML=THEMES.map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${S.theme===k}">${l}</button>`).join('');
   $('levels').innerHTML=LEVELS.map(([k,l])=>`<button type="button" class="chip" data-l="${k}" aria-pressed="${S.level===k}">${l}</button>`).join('');
   $('cwState').textContent=S.cw&&!S.cw.done&&Object.keys(S.cw.fill).length?'Fortsett der du slapp':'Start';
   $('wsState').textContent=S.ws&&!S.ws.done&&S.ws.cnt?'Fortsett der du slapp':'Start';
@@ -883,8 +896,10 @@ function show(v){
   for(const id of ['home','cw','ws'])$(id).hidden=id!==v;
   $('back').hidden=v==='home';
   $('ttl').textContent=v==='cw'?'Kryssord':v==='ws'?'Ordjakt':'Dagens ord';
-  if(v==='cw'){if(!S.cw)S.cw=genCw();mapCw();drawCw()}
-  if(v==='ws'){if(!S.ws)S.ws=genWs();drawWs()}
+  if(v==='cw'){if(!S.cw)S.cw=genCw(nextTheme());mapCw();drawCw()}
+  if(v==='ws'){if(!S.ws)S.ws=genWs(nextTheme());drawWs()}
+  const g=v==='cw'?S.cw:v==='ws'?S.ws:null;
+  $('tema').hidden=!g;if(g)$('tema').textContent='Tema: '+themeName(g.theme||S.theme);
   if(v==='home')paintHome();
   size();save();scrollTo(0,0);
 }
@@ -899,7 +914,6 @@ function showDone(kind){
 $('goCw').onclick=()=>show('cw');
 $('goWs').onclick=()=>show('ws');
 $('back').onclick=()=>show('home');
-$('themes').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==S.theme){S.theme=b.dataset.t;S.cw=S.ws=null;save();paintHome()}};
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==S.level){S.level=b.dataset.l;S.cw=S.ws=null;save();paintHome()}};
 $('kb').innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div class="kr">${[...r].map(ch=>`<button type="button" data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button type="button" class="wide" data-k="DEL" aria-label="Slett bokstav">Slett</button>':''}</div>`).join('');
 $('kb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.dataset.k==='DEL'?erase():typeCh(b.dataset.k)};
