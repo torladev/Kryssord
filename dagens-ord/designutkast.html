@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designutkast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Bitter:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#8a949e;font-family:'Atkinson Hyperlegible',sans-serif;padding:40px 0;display:flex;flex-direction:column;align-items:center;gap:40px}
+.frame{width:1180px;height:820px;overflow:hidden;position:relative;border-radius:28px}
+button{font:inherit;border:0;background:none;color:inherit}
+
+/* ================= A: Kryssordbladet ================= */
+.A{--paper:#F6F8FB;--ink:#14213D;--rule:#14213D;--blank:#D8DFE8;--word:#BFE0F5;--pencil:#FFD23F;--ok:#1E6B45;
+  background:var(--paper);color:var(--ink);display:grid;grid-template-rows:68px 1fr auto}
+.A header{display:flex;align-items:center;gap:24px;padding:0 32px;border-bottom:3px solid var(--ink)}
+.A header .back{font-size:21px;font-weight:700;padding:10px 18px;border:2px solid var(--ink);border-radius:10px}
+.A header h1{font-family:'Source Serif 4',serif;font-weight:700;font-size:34px;letter-spacing:-.01em}
+.A header .date{margin-left:auto;font-family:'Source Serif 4',serif;font-size:21px;font-style:italic}
+.A main{display:grid;grid-template-columns:auto 1fr;gap:36px;padding:22px 32px 0}
+.A .grid{display:grid;grid-template-columns:repeat(11,46px);border:4px solid var(--rule);align-self:start}
+.A .g{height:46px;border-right:1.5px solid var(--rule);border-bottom:1.5px solid var(--rule);position:relative;display:grid;place-items:center;font-weight:700;font-size:27px;background:#fff}
+.A .g:nth-child(11n){border-right:0}.A .g:nth-last-child(-n+11){border-bottom:0}
+.A .g.x{background:var(--blank)}
+.A .g i{position:absolute;left:3px;top:1px;font-style:normal;font-size:11px;font-weight:700}
+.A .g.word{background:var(--word)}.A .g.sel{background:var(--pencil);box-shadow:inset 0 0 0 3px var(--ink)}
+.A .g.ok{color:var(--ok)}
+.A .side{display:flex;flex-direction:column;gap:18px;min-width:0}
+.A .now{border-left:8px solid var(--pencil);background:#fff;padding:14px 20px;border-radius:0 12px 12px 0;box-shadow:0 0 0 2px var(--ink) inset}
+.A .now small{font-size:19px;font-weight:700}
+.A .now p{font-family:'Source Serif 4',serif;font-size:31px;line-height:1.2;font-weight:600;margin-top:4px}
+.A .lists{display:grid;grid-template-columns:1fr 1fr;gap:22px;font-family:'Source Serif 4',serif}
+.A .lists h2{font-family:'Atkinson Hyperlegible';font-size:19px;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:6px}
+.A .lists li{list-style:none;font-size:18px;line-height:1.3;padding:3px 6px;border-radius:6px;display:flex;gap:8px}
+.A .lists li b{font-family:'Atkinson Hyperlegible';min-width:20px}
+.A .lists li.on{background:var(--word)}.A .lists li.done{text-decoration:line-through;color:#5b6b80}
+.A .tools{display:flex;gap:10px;flex-wrap:wrap}
+.A .tools button{border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-size:18px;font-weight:700;background:#fff}
+.A .kb{padding:14px 32px 20px;display:flex;flex-direction:column;gap:8px;align-items:center;border-top:3px solid var(--ink);margin-top:14px;background:#fff}
+.A .kb div{display:flex;gap:8px}
+.A .kb span{width:80px;height:52px;display:grid;place-items:center;font-size:26px;font-weight:700;border:2px solid var(--ink);border-radius:8px}
+.A .kb span.w{width:150px;font-size:20px}
+
+/* ================= B: Stua ================= */
+.B{--felt:#1F3B33;--felt2:#264A40;--birch:#EBD7AE;--birchEdge:#B89564;--ink:#2B1B0E;--berry:#B3261E;--gold:#F4C04E;--leaf:#2F7D4F;
+  background:radial-gradient(120% 90% at 30% 20%,var(--felt2),var(--felt));color:#fff;display:grid;grid-template-columns:560px minmax(0,1fr);gap:30px;padding:28px 34px}
+.B .left{display:flex;flex-direction:column;gap:20px;padding-bottom:40px}
+.B .top{display:flex;align-items:center;gap:18px}
+.B .back{background:#fff;color:var(--felt);font-weight:800;font-family:'Bitter',serif;font-size:21px;padding:12px 22px;border-radius:40px}
+.B .top h1{font-family:'Bitter',serif;font-weight:800;font-size:32px;color:#fff}
+.B .grid{display:grid;grid-template-columns:repeat(11,46px);gap:4px;margin:auto 0}
+.B .g{height:46px;border-radius:9px;position:relative;display:grid;place-items:center;font-family:'Bitter',serif;font-weight:800;font-size:28px;color:var(--ink);
+  background:var(--birch);box-shadow:inset 0 -5px 0 var(--birchEdge),0 2px 3px rgba(0,0,0,.35)}
+.B .g.x{background:none;box-shadow:none}
+.B .g i{position:absolute;left:5px;top:2px;font-style:normal;font-family:'Atkinson Hyperlegible';font-size:11px;font-weight:700;color:#6a4b26}
+.B .g.word{background:var(--gold);box-shadow:inset 0 -5px 0 #C89325,0 2px 3px rgba(0,0,0,.35)}
+.B .g.sel{outline:5px solid #fff;outline-offset:1px}
+.B .g.ok{background:#CFE6C9;box-shadow:inset 0 -5px 0 #93B98A,0 2px 3px rgba(0,0,0,.35);color:#173d24}
+.B .right{display:flex;flex-direction:column;gap:22px;padding-top:4px}
+.B .note{background:#fff;color:var(--ink);border-radius:6px;padding:22px 26px 24px;margin:12px 8px 6px;transform:rotate(-1deg);box-shadow:0 8px 18px rgba(0,0,0,.35);
+  background-image:repeating-linear-gradient(transparent 0 41px,#cfe0ee 41px 43px);background-position:0 62px;position:relative}
+.B .note::before{content:'';position:absolute;top:-12px;left:50%;width:90px;height:26px;margin-left:-45px;background:rgba(255,255,255,.6);transform:rotate(2deg);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.B .note small{font-family:'Bitter',serif;font-size:19px;font-weight:700;color:var(--berry)}
+.B .note p{font-family:'Bitter',serif;font-size:32px;line-height:43px;font-weight:700;margin-top:8px}
+.B .nav{display:flex;justify-content:space-between;margin-top:14px}
+.B .nav button{font-family:'Bitter',serif;font-weight:700;font-size:19px;padding:8px 16px;border-radius:30px;background:#F1EBDD}
+.B .kb{display:flex;flex-direction:column;gap:7px;align-items:center}
+.B .kb div{display:flex;gap:7px}
+.B .kb span{width:40px;height:58px;border-radius:8px;display:grid;place-items:center;font-family:'Bitter',serif;font-weight:800;font-size:23px;color:var(--ink);background:var(--birch);box-shadow:inset 0 -4px 0 var(--birchEdge)}
+.B .kb span.w{width:96px;font-size:18px}
+.B .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.B .tools button{font-family:'Bitter',serif;font-weight:700;font-size:19px;padding:13px;border-radius:12px;border:2px solid rgba(255,255,255,.7);color:#fff}
+
+/* ================= C: Ett ord om gangen ================= */
+.C{--bg:#FFFFFF;--navy:#102A43;--soft:#EEF2F7;--blue:#1D4ED8;--sun:#FFC300;--ok:#157347;
+  background:var(--bg);color:var(--navy);display:grid;grid-template-columns:1fr 340px}
+.C .main{padding:28px 40px 24px;display:flex;flex-direction:column}
+.C .bar{display:flex;align-items:center;gap:18px}
+.C .back{font-size:21px;font-weight:700;padding:11px 20px;background:var(--soft);border-radius:14px}
+.C .count{font-size:21px;color:#486581}
+.C .clue{font-size:50px;line-height:1.1;font-weight:700;margin-top:34px;max-width:17ch;letter-spacing:-.01em}
+.C .meta{font-size:22px;color:#486581;margin-top:10px}
+.C .answer{display:flex;gap:12px;margin-top:28px}
+.C .answer span{width:92px;height:104px;border:4px solid var(--navy);border-radius:16px;display:grid;place-items:center;font-size:58px;font-weight:700}
+.C .answer span.sel{background:var(--sun);border-width:5px}
+.C .answer span.fixed{background:var(--soft)}
+.C .tools{display:flex;gap:12px;margin-top:22px}
+.C .tools button{font-size:20px;font-weight:700;padding:13px 20px;border-radius:14px;background:var(--soft)}
+.C .kb{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.C .kb div{display:flex;gap:10px}
+.C .kb span{flex:1;height:74px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:27px;font-weight:700}
+.C .kb span.w{flex:2.4;font-size:21px}
+.C aside{background:var(--navy);color:#fff;padding:28px 26px;display:flex;flex-direction:column;gap:16px}
+.C aside h2{font-size:22px}
+.C .mini{display:grid;grid-template-columns:repeat(11,24px);gap:2px}
+.C .mini .g{height:24px;border-radius:4px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:13px;font-weight:700}
+.C .mini .g.x{background:none}
+.C .mini .g.word{background:var(--sun)}
+.C .mini .g.ok{background:#9BE0BA}
+.C aside p{font-size:18px;line-height:1.4;color:#D9E2EC}
+.C .navs{margin-top:auto;display:grid;gap:12px}
+.C .navs button{background:#fff;color:var(--navy);font-size:22px;font-weight:700;padding:18px;border-radius:16px}
+.C .navs button.pri{background:var(--sun)}
+.C .done{display:flex;align-items:center;gap:10px;font-size:19px}
+.C .done b{width:30px;height:30px;border-radius:50%;background:#9BE0BA;color:var(--navy);display:grid;place-items:center;font-size:17px}
+
+.cap{color:#fff;font-size:26px;font-weight:700;width:1180px;margin-bottom:-26px}
+</style>
+</head>
+<body>
+<p class="cap">A – Kryssordbladet</p>
+<section class="frame A" id="A">
+  <header><button class="back">‹ Til start</button><h1>Kryssord</h1><span class="date">mandag 21. desember</span></header>
+  <main>
+    <div class="grid" data-grid></div>
+    <div class="side">
+      <div class="now"><small>7 vannrett, 6 bokstaver</small><p>Årstiden med snø og kulde</p></div>
+      <div class="lists"><div><h2>Vannrett</h2><ol data-list="a"></ol></div><div><h2>Loddrett</h2><ol data-list="d"></ol></div></div>
+      <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button><button>Sjekk</button></div>
+    </div>
+  </main>
+  <div class="kb" data-kb="150"></div>
+</section>
+
+<p class="cap">B – Stua</p>
+<section class="frame B" id="B">
+  <div class="left">
+    <div class="top"><button class="back">‹ Til start</button><h1>Julekryssord</h1></div>
+    <div class="grid" data-grid></div>
+  </div>
+  <div class="right">
+    <div class="note"><small>7 bortover, 6 bokstaver</small><p>Årstiden med snø og kulde</p>
+      <div class="nav"><button>‹ Forrige</button><button>Neste ›</button></div></div>
+    <div class="kb" data-kb></div>
+    <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button><button>Sjekk</button><button>Nytt kryssord</button></div>
+  </div>
+</section>
+
+<p class="cap">C – Ett ord om gangen</p>
+<section class="frame C" id="C">
+  <div class="main">
+    <div class="bar"><button class="back">‹ Til start</button><span class="count">Hint 3 av 12</span></div>
+    <p class="clue">Årstiden med snø og kulde</p>
+    <p class="meta">Seks bokstaver, bortover</p>
+    <div class="answer"><span>V</span><span>I</span><span>N</span><span class="sel"></span><span></span><span></span></div>
+    <div class="tools"><button>Vis en bokstav</button><button>Vis hele ordet</button></div>
+    <div class="kb" data-kb></div>
+  </div>
+  <aside>
+    <h2>Hele kryssordet</h2>
+    <div class="mini" data-grid data-mini></div>
+    <p>Det gule er ordet du holder på med. Trykk på et annet ord for å bytte.</p>
+    <div class="done"><b>✓</b>2 av 12 ord er ferdige</div>
+    <div class="navs"><button class="pri">Neste hint</button><button>Forrige hint</button></div>
+  </aside>
+</section>
+
+<script>
+const CW={"rows":11,"cols":11,"words":[{"w":"BJELLE","c":"Den klinger lyst og fint","r":1,"col":1,"d":"a","n":2},{"w":"KALENDER","c":"Den har 24 luker i desember","r":3,"col":0,"d":"a","n":4},{"w":"VINTER","c":"Årstiden med snø og kulde","r":5,"col":4,"d":"a","n":7},{"w":"RISKREM","c":"Dessert av risgrøt og pisket krem","r":7,"col":4,"d":"a","n":8},{"w":"RIBBE","c":"Julemiddag med sprø svor","r":8,"col":0,"d":"a","n":10},{"w":"KRANS","c":"Pynt av grener som henges på døra","r":10,"col":1,"d":"a","n":11},{"w":"KJELKE","c":"Akes på i bakken","r":0,"col":2,"d":"d","n":1},{"w":"GRØT","c":"Spises med smør, sukker og kanel","r":2,"col":7,"d":"d","n":3},{"w":"HYRDE","c":"Passet sauene på marken julenatt","r":3,"col":9,"d":"d","n":5},{"w":"SVOR","c":"Den sprø skorpen på ribba","r":5,"col":0,"d":"d","n":6},{"w":"REIN","c":"Dyret som trekker nissens slede","r":7,"col":4,"d":"d","n":8},{"w":"SNØ","c":"Hvitt og kaldt, faller fra himmelen","r":7,"col":6,"d":"d","n":9}]};
+const cells=w=>[...w.w].map((ch,k)=>[w.d==='d'?w.r+k:w.r,w.d==='a'?w.col+k:w.col,ch]);
+const ans={},num={},fill={},word=new Set(),ok=new Set();
+CW.words.forEach(w=>{num[w.r+','+w.col]=w.n;cells(w).forEach(([r,c,ch])=>ans[r+','+c]=ch)});
+const done=['KALENDER','SNØ'],cur=CW.words.find(w=>w.w==='VINTER');
+CW.words.filter(w=>done.includes(w.w)).forEach(w=>cells(w).forEach(([r,c,ch])=>{fill[r+','+c]=ch;ok.add(r+','+c)}));
+cells(cur).forEach(([r,c,ch],k)=>{word.add(r+','+c);if(k<3)fill[r+','+c]=ch});
+const sel=cur.r+','+(cur.col+3);
+document.querySelectorAll('[data-grid]').forEach(g=>{
+  const mini=g.hasAttribute('data-mini');let h='';
+  for(let r=0;r<CW.rows;r++)for(let c=0;c<CW.cols;c++){const k=r+','+c;
+    if(!ans[k]){h+='<div class="g x"></div>';continue}
+    const cls=['g',ok.has(k)&&!word.has(k)?'ok':'',word.has(k)?'word':'',!mini&&k===sel?'sel':''].join(' ');
+    h+=`<div class="${cls}">${!mini&&num[k]?`<i>${num[k]}</i>`:''}${fill[k]||''}</div>`}
+  g.innerHTML=h});
+document.querySelectorAll('[data-list]').forEach(o=>o.innerHTML=CW.words.filter(w=>w.d===o.dataset.list).map(w=>`<li class="${w===cur?'on':''} ${done.includes(w.w)?'done':''}"><b>${w.n}</b><span>${w.c}</span></li>`).join(''));
+document.querySelectorAll('[data-kb]').forEach(k=>k.innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div>${[...r].map(ch=>`<span>${ch}</span>`).join('')}${i===2?'<span class="w">Slett</span>':''}</div>`).join(''));
+</script>
+</body>
+</html>
