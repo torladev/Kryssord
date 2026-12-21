@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dagens ord</title>
+<meta name="claude:search" content="A calm word-games page for tablets with two games: a crossword with large squares and an on-screen Norwegian keyboard, and a word search where you tap the first and last letter or drag across the word. Big, high-contrast type, no timers and no scores, with gentle hints that show a letter or a whole word. Similar to newspaper crosswords and word-search puzzle books, with themes like Christmas, food, nature and home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1c22);--ink:light-dark(#12222a,#eef4f6);
+--band:light-dark(#0b5d7a,#0b3a4b);
+--cell:light-dark(#ffffff,#1b313b);--line:light-dark(#12222a,#a9c3cd);
+--soft:light-dark(#e6f0f3,#18303a);--soft2:light-dark(#c4dbe2,#2a4a56);
+--sel:#ffcc29;--word:light-dark(#fff0b3,#4a3f14);
+--ok:light-dark(#d5f0dd,#18462b);--okInk:light-dark(#11602d,#b6efc8);
+--giv:light-dark(#0b5d7a,#8dd2ea);--bad:light-dark(#ffd9bb,#6a3512);
+--muted:light-dark(#43575f,#adc0c7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sel);outline-offset:2px}
+header{background:var(--band);color:#fff;padding:16px max(4vw,16px);display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+header h1{margin:0;font-size:clamp(32px,4.5vw,48px);line-height:1.05}
+#date{margin:0 0 0 auto;font-size:clamp(19px,2.2vw,24px)}
+.back{background:#fff;color:#0b3a4b;border:0;border-radius:14px;min-height:56px;padding:0 22px;font-weight:700;font-size:21px}
+main{padding:24px max(4vw,16px) 48px;max-width:1240px;margin:0 auto}
+h2{font-size:22px;margin:0 0 10px;line-height:1.2}
+
+.hello{font-size:clamp(26px,3.2vw,36px);margin:4px 0 22px;font-weight:700;line-height:1.15}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--soft);border:3px solid transparent;border-radius:26px;padding:24px}
+.card:hover{border-color:var(--band)}
+.card svg{width:100%;height:auto;max-height:250px}
+.card strong{font-size:clamp(30px,3.4vw,40px);line-height:1.05}
+.card span{font-size:20px;color:var(--muted)}
+.card em{align-self:flex-start;font-style:normal;background:var(--band);color:#fff;border-radius:14px;padding:12px 26px;font-weight:700;font-size:22px;margin-top:4px}
+.set{margin-top:32px;display:grid;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:56px;padding:0 22px;border-radius:999px;border:2px solid var(--soft2);background:var(--bg);font-size:20px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:700}
+.note{color:var(--muted);font-size:17px;margin:6px 0 0}
+
+.cwtop{display:flex;align-items:stretch;gap:10px;margin-bottom:18px}
+.nav{flex:none;width:64px;border:0;border-radius:16px;background:var(--soft);font-size:38px;font-weight:700;line-height:1}
+.clue{flex:1;background:var(--word);border-radius:18px;padding:12px 20px;min-height:96px}
+.cdir{font-size:18px;color:var(--muted);font-weight:700}
+.ctext{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:700}
+.cwmain,.wsmain{display:grid;gap:28px}
+@media(min-width:1000px){.cwmain{grid-template-columns:minmax(0,1fr) 330px}.wsmain{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+.grid{display:grid;gap:4px;justify-content:center;margin:0 auto 22px}
+.cell{position:relative;width:var(--cs,48px);height:var(--cs,48px);background:var(--cell);border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.cell i{position:absolute;top:1px;left:4px;font-style:normal;font-size:clamp(12px,calc(var(--cs,48px)*.27),16px);font-weight:700;line-height:1.1}
+.cell b{font-size:calc(var(--cs,48px)*.58);line-height:1}
+.cell.word{background:var(--word)}
+.cell.ok{background:var(--ok);color:var(--okInk)}
+.cell.bad{background:var(--bad)}
+.cell.giv b{color:var(--giv)}
+.cell.sel{background:var(--sel);color:#12222a;border-color:#12222a;box-shadow:0 0 0 3px #12222a}
+.cell.sel b{color:#12222a}
+.blk{width:var(--cs,48px);height:var(--cs,48px)}
+.kb{display:grid;gap:8px;max-width:820px;margin:0 auto}
+.kr{display:flex;gap:6px;justify-content:center}
+.kb button{flex:1 1 0;max-width:68px;min-height:60px;border:0;border-radius:12px;background:var(--soft);font-size:clamp(20px,2.6vw,28px);font-weight:700;padding:0}
+.kb button:active{background:var(--sel);color:#12222a}
+.kb .wide{max-width:170px;flex:2.4 1 0;font-size:20px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.tools.left{justify-content:flex-start}
+.btn{min-height:56px;padding:0 20px;border-radius:14px;border:2px solid var(--soft2);background:var(--bg);font-size:19px;font-weight:700}
+.btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.msg{text-align:center;font-size:21px;min-height:1.6em;margin:14px 0 0;font-weight:700}
+.clues ol{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:4px}
+.clues button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;border:0;border-radius:12px;background:transparent;padding:10px 12px;font-size:19px;line-height:1.3;min-height:48px}
+.clues button b{flex:none;min-width:1.6em}
+.clues .on button{background:var(--word)}
+.clues .ok button{color:var(--okInk)}
+.clues .ok button::after{content:"✓";margin-left:auto;font-weight:700;padding-left:8px}
+
+.lead{font-size:21px;margin:0 0 18px;max-width:60ch}
+.wgrid{display:grid;gap:6px;justify-content:center;touch-action:none;margin:0 auto}
+.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:12px;background:var(--soft);font-weight:700;font-size:calc(var(--ws,52px)*.55);line-height:1;cursor:pointer}
+.wlist{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+.wlist li{font-size:24px;font-weight:700;padding:8px 16px;border-radius:12px;background:var(--soft);letter-spacing:.03em}
+.wlist li.got{text-decoration:line-through;text-decoration-thickness:3px}
+.f0{background:light-dark(#ffd59e,#6e4310)}.f1{background:light-dark(#b9e4c9,#1f5233)}.f2{background:light-dark(#c9d8ff,#28386e)}
+.f3{background:light-dark(#ffc7d6,#6e2238)}.f4{background:light-dark(#e3d0ff,#46306e)}.f5{background:light-dark(#c6ecf2,#1a4f57)}
+.f6{background:light-dark(#ffcfb8,#6a3320)}.f7{background:light-dark(#d9e8a8,#45521a)}.f8{background:light-dark(#f0c8f0,#5c2a5c)}
+.wc.pv{background:var(--sel);color:#12222a}
+.wc.hint{box-shadow:0 0 0 5px var(--sel);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.wc.hint{animation:none}}
+
+.done{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:center;padding:16px;z-index:9}
+.done[hidden]{display:none}
+.dbox{background:var(--bg);border-radius:28px;padding:28px 28px 32px;max-width:520px;width:100%;text-align:center}
+.dbox svg{width:150px;height:150px}
+.dbox h2{font-size:46px;margin:4px 0 6px;line-height:1.05}
+.dbox p{font-size:23px;margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" class="back" type="button" hidden>‹ Til start</button>
+  <h1 id="ttl">Dagens ord</h1>
+  <p id="date"></p>
+</header>
+<main>
+<section id="home">
+  <p class="hello" id="hello">God dag! Hva har du lyst til i dag?</p>
+  <div class="cards">
+    <button class="card" id="goCw" type="button">
+      <svg viewBox="0 0 250 168" aria-hidden="true">
+        <g stroke="var(--line)" stroke-width="2.5" fill="var(--cell)">
+          <rect x="20" y="8" width="28" height="28" rx="4" fill="var(--word)"/><rect x="50" y="8" width="28" height="28" rx="4"/><rect x="80" y="8" width="28" height="28" rx="4"/><rect x="110" y="8" width="28" height="28" rx="4"/>
+          <rect x="20" y="38" width="28" height="28" rx="4" fill="var(--word)"/>
+          <rect x="20" y="68" width="28" height="28" rx="4" fill="var(--word)"/><rect x="50" y="68" width="28" height="28" rx="4"/><rect x="80" y="68" width="28" height="28" rx="4"/><rect x="110" y="68" width="28" height="28" rx="4"/>
+          <rect x="20" y="98" width="28" height="28" rx="4" fill="#ffcc29" stroke="#12222a" stroke-width="4"/><rect x="80" y="98" width="28" height="28" rx="4"/>
+          <rect x="20" y="128" width="28" height="28" rx="4" fill="var(--word)"/><rect x="80" y="128" width="28" height="28" rx="4"/>
+        </g>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="18" text-anchor="middle">
+          <text x="34" y="29">K</text><text x="64" y="29">A</text><text x="94" y="29">T</text><text x="124" y="29">T</text>
+          <text x="34" y="59">A</text><text x="34" y="89">F</text><text x="64" y="89">I</text><text x="94" y="89">S</text><text x="124" y="89">K</text>
+          <text x="94" y="119">O</text>
+        </g>
+        <rect x="152" y="38" width="90" height="62" rx="12" fill="var(--word)"/>
+        <path d="M152 58 l-10 6 10 6z" fill="var(--word)"/>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-size="13" font-weight="700"><text x="162" y="62">Svart drikk</text><text x="162" y="80">om morgenen</text></g>
+      </svg>
+      <strong>Kryssord</strong>
+      <span>Store ruter og enkle hint. Du kan alltid få hjelp med en bokstav.</span>
+      <em id="cwState">Start</em>
+    </button>
+    <button class="card" id="goWs" type="button">
+      <svg viewBox="0 0 250 168" aria-hidden="true">
+        <rect x="20" y="10" width="232" height="150" rx="14" fill="var(--cell)" opacity=".6"/>
+        <rect x="26" y="45" width="140" height="30" rx="15" fill="#ffd59e"/>
+        <rect x="203" y="45" width="30" height="104" rx="15" fill="#b9e4c9"/>
+        <rect x="64" y="80" width="30" height="30" rx="15" fill="#ffcc29"/>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" text-anchor="middle" id="wsArt"></g>
+      </svg>
+      <strong>Ordjakt</strong>
+      <span>Finn de skjulte ordene blant bokstavene. Trykk på første og siste bokstav.</span>
+      <em id="wsState">Start</em>
+    </button>
+  </div>
+  <div class="set">
+    <div><h2>Tema</h2><div class="chips" id="themes"></div></div>
+    <div><h2>Nivå</h2><div class="chips" id="levels"></div>
+      <p class="note">Lett: første bokstav i hvert ord er fylt ut, og ordjakten går bare bortover og nedover.</p></div>
+  </div>
+</section>
+
+<section id="cw" hidden>
+  <div class="cwtop" id="cwtop">
+    <button id="cprev" class="nav" type="button" aria-label="Forrige hint">‹</button>
+    <div class="clue"><div id="cdir" class="cdir"></div><div id="ctext" class="ctext"></div></div>
+    <button id="cnext" class="nav" type="button" aria-label="Neste hint">›</button>
+  </div>
+  <div class="cwmain">
+    <div id="cwleft">
+      <div id="grid" class="grid"></div>
+      <div id="kb" class="kb"></div>
+      <div class="tools">
+        <button class="btn" id="hintL" type="button">Vis en bokstav</button>
+        <button class="btn" id="hintW" type="button">Vis hele ordet</button>
+        <button class="btn" id="check" type="button">Sjekk</button>
+        <button class="btn" id="newCw" type="button">Nytt kryssord</button>
+      </div>
+      <p id="cmsg" class="msg" aria-live="polite"></p>
+    </div>
+    <aside class="clues" id="clues">
+      <h2>Bortover</h2><ol id="la"></ol>
+      <h2>Nedover</h2><ol id="ld"></ol>
+    </aside>
+  </div>
+</section>
+
+<section id="ws" hidden>
+  <p class="lead">Finn ordene i rutene. Trykk på første og siste bokstav i ordet, eller dra med fingeren over det.</p>
+  <div class="wsmain">
+    <div id="wsleft"><div id="wgrid" class="wgrid"></div><p id="wmsg" class="msg" aria-live="polite"></p></div>
+    <aside>
+      <h2 id="wcount">Finn disse ordene</h2>
+      <ul id="wlist" class="wlist"></ul>
+      <div class="tools left">
+        <button class="btn" id="whint" type="button">Hjelp meg</button>
+        <button class="btn" id="newWs" type="button">Ny ordjakt</button>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div id="done" class="done" hidden>
+  <div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <svg viewBox="0 0 150 150" aria-hidden="true">
+      <g stroke="#ffb400" stroke-width="9" stroke-linecap="round">
+        <path d="M75 8v18M75 124v18M8 75h18M124 75h18M27.6 27.6l12.7 12.7M109.7 109.7l12.7 12.7M27.6 122.4l12.7-12.7M109.7 40.3l12.7-12.7"/>
+      </g>
+      <circle cx="75" cy="75" r="38" fill="#ffcc29"/>
+      <path d="M58 82q17 18 34 0" fill="none" stroke="#12222a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="62" cy="68" r="5" fill="#12222a"/><circle cx="88" cy="68" r="5" fill="#12222a"/>
+    </svg>
+    <h2 id="dt">Så flott!</h2>
+    <p id="dp">Du løste hele kryssordet.</p>
+    <div class="row">
+      <button class="btn pri" id="dagain" type="button">Ett til</button>
+      <button class="btn" id="dhome" type="button">Til start</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const RAW={
+jul:`NISSE|Liten kar med rød lue som bor på låven
+JULETRE|Det pyntes og står i stua i desember
+STJERNE|Den sitter på toppen av juletreet
+SNØ|Hvitt og kaldt, faller fra himmelen
+RIBBE|Julemiddag med sprø svor
+GAVE|Den pakkes inn i fint papir
+LYS|Tennes i adventsstaken
+KIRKE|Der mange går på julaften
+GRØT|Spises med smør, sukker og kanel
+MANDEL|Den som finner den i grøten, får premie
+ENGEL|Har vinger og hvit kjole
+SLEDE|Trekkes av reinsdyr
+REIN|Dyret som trekker nissens slede
+ADVENT|Tiden med fire lys før jul
+KRANS|Pynt av grener som henges på døra
+MARSIPAN|Søtt av mandler, ofte formet som en gris
+BJELLE|Den klinger lyst og fint
+JULEKORT|Sendes i posten med en julehilsen
+VINTER|Årstiden med snø og kulde
+KAKER|Sju slag skal det være til jul
+GLØGG|Varm, krydret drikk i desember
+KALENDER|Den har 24 luker i desember`,
+mat:`BRØD|Bakes i ovnen og skjæres i skiver
+OST|Gul eller brun, på brødskiva
+MELK|Hvit drikk fra kua
+SMØR|Det smøres på brødet
+KAFFE|Svart og varm drikk om morgenen
+EGG|Høna legger det
+EPLE|Rød eller grønn frukt
+VAFLER|Stekes i et jern med hjerter
+BOLLE|Rund og søt bakst, gjerne med rosiner
+SUKKER|Gjør kaffen søt
+GRYTE|Står på komfyren med lokk på
+SKJE|Den bruker du til suppe
+GAFFEL|Ligger til venstre for tallerkenen
+KOPP|Kaffen drikkes av den
+FISK|Svømmer i havet
+POTET|Kokes og spises til middag
+SALT|Drysses på maten for smakens skyld
+TORSK|Vanlig hvit fisk i Norge
+KANEL|Brunt krydder på grøten
+SUPPE|Varm mat som spises med skje
+OVN|Der kaka stekes
+DEIG|Mel, vann og gjær blir til dette
+MEL|Hvitt pulver som brukes til baking
+LEFSE|Tynn bakst som stekes på takke`,
+natur:`KATT|Husdyr som maler
+HUND|Bjeffer og logrer med halen
+HEST|Dyr man kan ri på
+SAU|Gir oss ull
+GRIS|Rosa dyr som sier nøff
+HØNE|Legger egg
+ELG|Stort dyr i skogen med svære horn
+SOL|Varmer om sommeren
+MÅNE|Lyser på himmelen om natten
+HAV|Stort og salt vann
+FJELL|Høyt, ofte med snø på toppen
+SKOG|Mange trær sammen
+ROSE|Vakker blomst med torner
+BJØRK|Tre med hvit stamme
+ELV|Vann som renner mot havet
+FUGL|Har fjær og vinger
+MÅKE|Hvit fugl ved sjøen
+REGN|Vann som faller fra skyene
+SOMMER|Den varmeste årstiden
+BLÅBÆR|Små blå bær i skogen
+TULIPAN|Vårblomst i mange farger
+REV|Rødt dyr med busket hale
+SKY|Hvit og myk på himmelen`,
+hjem:`STOL|Den sitter du på
+BORD|Her står maten når vi spiser
+SENG|Der sover du om natten
+DØR|Den åpnes når noen kommer på besøk
+VINDU|Gjennom det ser du ut
+LAMPE|Den gir lys i stua
+KLOKKE|Den viser hva tiden er
+SOFA|Myk og god å sitte i
+TEPPE|Varmt å ha over knærne
+GARN|Det strikkes med
+STRIKKE|Lage genser med pinner og garn
+BREV|Kommer i postkassa
+AVIS|Leses gjerne til frokosten
+RADIO|Den spiller musikk og nyheter
+BILDE|Henger på veggen i en ramme
+NØKKEL|Den låser opp døra
+SPEIL|Der ser du deg selv
+PUTE|Myk å legge hodet på
+GENSER|Varmt plagg som strikkes
+TELEFON|Den ringer
+STUE|Rommet med sofa og bord
+KJØKKEN|Rommet der maten lages
+HAGE|Der blomstene vokser rundt huset`};
+const BANK={};
+for(const t in RAW)BANK[t]=RAW[t].trim().split('\n').map(l=>{const[w,c]=l.split('|');return{w:w.trim(),c:c.trim()}});
+const THEMES=[['jul','Jul'],['mat','Mat og kjøkken'],['natur','Dyr og natur'],['hjem','Hjemme'],['alt','Blandet']];
+const LEVELS=[['lett','Lett'],['mer','Litt vanskeligere']];
+const KEY='dagensord.v1';
+const $=id=>document.getElementById(id);
+const K=(r,c)=>r+','+c;
+const P=k=>k.split(',').map(Number);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pool=t=>t==='alt'?Object.values(BANK).flat():(BANK[t]||BANK.jul);
+const S={view:'home',theme:'jul',level:'lett',cw:null,ws:null};
+let M=new Map(),drag=null,hintK=null,hintT=0,doneKind='cw';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Kryssord: lage ---------- */
+function fits(g,w,r0,c0,d,b,max){
+  const dr=d==='d'?1:0,dc=1-dr,r1=r0+dr*(w.length-1),c1=c0+dc*(w.length-1);
+  if(Math.max(b.r1,r1)-Math.min(b.r0,r0)>=max||Math.max(b.c1,c1)-Math.min(b.c0,c0)>=max)return 0;
+  if(g.has(K(r0-dr,c0-dc))||g.has(K(r1+dr,c1+dc)))return 0;
+  let x=0;
+  for(let k=0;k<w.length;k++){
+    const r=r0+dr*k,c=c0+dc*k,cell=g.get(K(r,c));
+    if(cell){if(cell.ch!==w[k]||cell[d])return 0;x++}
+    else if(g.has(K(r+dc,c+dr))||g.has(K(r-dc,c-dr)))return 0;
+  }
+  return x;
+}
+function genCw(){
+  const hard=S.level==='mer',n=hard?12:8,max=hard?13:11;
+  const src=pool(S.theme).filter(e=>e.w.length>=3&&e.w.length<max);
+  let best=null,bs=-Infinity;
+  for(let t=0;t<60;t++){
+    const pick=shuffle(src.slice());
+    const f=pick.findIndex(e=>e.w.length>=5&&e.w.length<=8);
+    if(f>0)[pick[0],pick[f]]=[pick[f],pick[0]];
+    const g=new Map(),pl=[],b={r0:0,r1:0,c0:0,c1:0};
+    const put=(e,r,c,d)=>{
+      const dr=d==='d'?1:0,dc=1-dr;
+      for(let k=0;k<e.w.length;k++){
+        const rr=r+dr*k,cc=c+dc*k,key=K(rr,cc),cell=g.get(key)||{ch:e.w[k]};
+        cell[d]=1;g.set(key,cell);
+        b.r0=Math.min(b.r0,rr);b.r1=Math.max(b.r1,rr);b.c0=Math.min(b.c0,cc);b.c1=Math.max(b.c1,cc);
+      }
+      pl.push({w:e.w,c:e.c,r,col:c,d});
+    };
+    const tryPut=e=>{
+      let opts=[],mx=0;
+      for(const [key,cell] of g){
+        const [r,c]=P(key);
+        for(let i=0;i<e.w.length;i++){
+          if(e.w[i]!==cell.ch)continue;
+          for(const d of ['a','d']){
+            if(cell[d])continue;
+            const r0=d==='d'?r-i:r,c0=d==='a'?c-i:c,s=fits(g,e.w,r0,c0,d,b,max);
+            if(s>mx){mx=s;opts=[]}
+            if(s&&s===mx)opts.push([r0,c0,d]);
+          }
+        }
+      }
+      if(!opts.length)return false;
+      put(e,...opts[rnd(opts.length)]);return true;
+    };
+    put(pick[0],0,0,'a');
+    let rest=pick.slice(1);
+    for(let pass=0;pass<2;pass++)rest=rest.filter(e=>pl.length>=n||!tryPut(e));
+    const area=(b.r1-b.r0+1)*(b.c1-b.c0+1),sc=Math.min(pl.length,n)*1000-area;
+    if(sc>bs){bs=sc;best={pl,b}}
+  }
+  const {pl,b}=best,rows=b.r1-b.r0+1,cols=b.c1-b.c0+1;
+  const words=pl.map(p=>({w:p.w,c:p.c,r:p.r-b.r0,col:p.col-b.c0,d:p.d}));
+  const starts=[...new Set(words.map(w=>K(w.r,w.col)))].map(P).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  const num={};starts.forEach((s,i)=>num[K(s[0],s[1])]=i+1);
+  words.forEach(w=>w.n=num[K(w.r,w.col)]);
+  words.sort((x,y)=>(x.d===y.d?0:x.d==='a'?-1:1)||x.n-y.n);
+  const given={};
+  if(!hard)words.forEach(w=>given[K(w.r,w.col)]=1);
+  const cw={rows,cols,words,given,fill:{},bad:{},sel:{r:words[0].r,c:words[0].col,d:words[0].d},done:0};
+  return cw;
+}
+
+/* ---------- Kryssord: spille ---------- */
+const cellsOf=w=>{const dr=w.d==='d'?1:0,dc=1-dr;return Array.from(w.w,(_,k)=>K(w.r+dr*k,w.col+dc*k))};
+function mapCw(){M=new Map();S.cw.words.forEach((w,i)=>cellsOf(w).forEach((key,k)=>{const o=M.get(key)||{ch:w.w[k]};o[w.d]=i;M.set(key,o)}))}
+const val=k=>S.cw.given[k]?M.get(k).ch:(S.cw.fill[k]||'');
+const wordOk=w=>cellsOf(w).every(k=>val(k)===M.get(k).ch);
+function curWi(){const s=S.cw.sel,o=M.get(K(s.r,s.c));if(!o)return 0;return o[s.d]??(s.d==='a'?o.d:o.a)}
+function setSel(k,d){const[r,c]=P(k);S.cw.sel={r,c,d}}
+function firstFree(w){const ks=cellsOf(w);return ks.find(k=>!S.cw.given[k]&&val(k)!==M.get(k).ch)||ks.find(k=>!S.cw.given[k])||ks[0]}
+function goWord(i){const w=S.cw.words[i];setSel(firstFree(w),w.d)}
+
+function drawCw(){
+  const cw=S.cw,g=$('grid');
+  if(!M.has(K(cw.sel.r,cw.sel.c)))goWord(0);
+  else if(cw.given[K(cw.sel.r,cw.sel.c)]&&!Object.keys(cw.fill).length)goWord(curWi());
+  g.style.gridTemplateColumns=`repeat(${cw.cols},var(--cs,48px))`;
+  const numAt={};cw.words.forEach(w=>numAt[K(w.r,w.col)]=w.n);
+  let h='';
+  for(let r=0;r<cw.rows;r++)for(let c=0;c<cw.cols;c++){
+    const k=K(r,c);
+    h+=M.has(k)?`<div class="cell" data-k="${k}">${numAt[k]?`<i>${numAt[k]}</i>`:''}<b></b></div>`:'<div class="blk"></div>';
+  }
+  g.innerHTML=h;
+  const li=(w,i)=>`<li data-i="${i}"><button type="button"><b>${w.n}</b><span>${esc(w.c)}</span></button></li>`;
+  $('la').innerHTML=cw.words.map((w,i)=>w.d==='a'?li(w,i):'').join('');
+  $('ld').innerHTML=cw.words.map((w,i)=>w.d==='d'?li(w,i):'').join('');
+  $('cmsg').textContent='';
+  paintCw();
+}
+function paintCw(){
+  const cw=S.cw,wi=curWi(),cur=cw.words[wi],curK=new Set(cellsOf(cur)),okK=new Set(),sk=K(cw.sel.r,cw.sel.c);
+  const oks=cw.words.map(wordOk);
+  cw.words.forEach((w,i)=>{if(oks[i])cellsOf(w).forEach(k=>okK.add(k))});
+  for(const el of $('grid').querySelectorAll('.cell')){
+    const k=el.dataset.k;
+    el.lastChild.textContent=val(k);
+    el.className='cell'+(okK.has(k)?' ok':'')+(curK.has(k)&&!okK.has(k)?' word':'')+(cw.bad[k]?' bad':'')+(cw.given[k]?' giv':'')+(k===sk?' sel':'');
+  }
+  $('cdir').textContent=`${cur.n} ${cur.d==='a'?'bortover':'nedover'} – ${cur.w.length} bokstaver`;
+  $('ctext').textContent=cur.c;
+  for(const el of document.querySelectorAll('#clues li')){const i=+el.dataset.i;el.classList.toggle('on',i===wi);el.classList.toggle('ok',oks[i])}
+}
+function after(before){
+  const cw=S.cw;
+  const fresh=cw.words.filter((w,i)=>!before[i]&&wordOk(w));
+  if(fresh.length)$('cmsg').textContent=`Flott! ${fresh.map(w=>w.w).join(' og ')} er riktig.`;
+  if(!cw.done&&[...M.keys()].every(k=>val(k)===M.get(k).ch)){cw.done=1;setTimeout(()=>showDone('cw'),700)}
+  save();paintCw();
+}
+function typeCh(ch){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w);
+  let i=ks.indexOf(K(cw.sel.r,cw.sel.c));
+  while(i<ks.length&&cw.given[ks[i]])i++;
+  if(i<0||i>=ks.length)return;
+  cw.fill[ks[i]]=ch;delete cw.bad[ks[i]];
+  let j=i+1;while(j<ks.length&&cw.given[ks[j]])j++;
+  setSel(j<ks.length?ks[j]:ks[i],w.d);
+  $('cmsg').textContent='';
+  after(before);
+}
+function erase(){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w),i=ks.indexOf(K(cw.sel.r,cw.sel.c));
+  if(!cw.given[ks[i]]&&cw.fill[ks[i]]){delete cw.fill[ks[i]];delete cw.bad[ks[i]]}
+  else{let j=i-1;while(j>=0&&cw.given[ks[j]])j--;if(j>=0){delete cw.fill[ks[j]];delete cw.bad[ks[j]];setSel(ks[j],w.d)}}
+  after(before);
+}
+function reveal(all){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w),sk=K(cw.sel.r,cw.sel.c);
+  const todo=all?ks:[(!cw.given[sk]&&val(sk)!==M.get(sk).ch)?sk:ks.find(k=>val(k)!==M.get(k).ch)].filter(Boolean);
+  todo.forEach(k=>{if(!cw.given[k]){cw.fill[k]=M.get(k).ch;delete cw.bad[k]}});
+  if(!all&&todo[0]){const i=ks.indexOf(todo[0]);let j=i+1;while(j<ks.length&&(cw.given[ks[j]]||val(ks[j])===M.get(ks[j]).ch))j++;setSel(j<ks.length?ks[j]:todo[0],w.d)}
+  after(before);
+}
+function check(){
+  const cw=S.cw;let n=0;
+  for(const [k,o] of M)if(!cw.given[k]&&cw.fill[k]&&cw.fill[k]!==o.ch){cw.bad[k]=1;n++}
+  $('cmsg').textContent=n?'Noen ruter er markert med oransje. Prøv en gang til, eller trykk «Vis en bokstav».':'Alt du har skrevet stemmer!';
+  save();paintCw();
+}
+function selectCell(k){
+  const cw=S.cw,o=M.get(k),s=cw.sel;
+  if(k===K(s.r,s.c)&&o.a!=null&&o.d!=null)setSel(k,s.d==='a'?'d':'a');
+  else setSel(k,o[s.d]!=null?s.d:(o.a!=null?'a':'d'));
+  save();paintCw();
+}
+function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();paintCw()}
+
+/* ---------- Ordjakt ---------- */
+function genWs(){
+  const hard=S.level==='mer',n=hard?10:8,cnt=hard?9:6;
+  const dirs=hard?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
+  const src=shuffle(pool(S.theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=n));
+  const G=Array.from({length:n},()=>Array(n).fill('')),words=[];
+  for(const w of src){
+    if(words.length>=cnt)break;
+    if(words.some(x=>x.w.includes(w)||w.includes(x.w)))continue;
+    for(let t=0;t<200;t++){
+      const [dr,dc]=dirs[rnd(dirs.length)],r0=rnd(n-dr*(w.length-1)),c0=rnd(n-dc*(w.length-1)),cells=[];
+      let ok=true;
+      for(let k=0;k<w.length;k++){const r=r0+dr*k,c=c0+dc*k;if(G[r][c]&&G[r][c]!==w[k]){ok=false;break}cells.push([r,c])}
+      if(!ok)continue;
+      cells.forEach(([r,c],k)=>G[r][c]=w[k]);words.push({w,cells,f:0});break;
+    }
+  }
+  const FILL='EEEEEENNNNRRRRTTTSSSAAAAIIILLLKKKOOODDGGMMVVUUPPBBHHFFJØÅY';
+  for(const row of G)for(let c=0;c<n;c++)if(!row[c])row[c]=FILL[rnd(FILL.length)];
+  words.sort((a,b)=>a.w.localeCompare(b.w,'nb'));
+  return {n,grid:G,words,pend:null,cnt:0,done:0};
+}
+function line(a,b){
+  const dr=b[0]-a[0],dc=b[1]-a[1];
+  if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return null;
+  const L=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc);
+  return Array.from({length:L+1},(_,k)=>[a[0]+sr*k,a[1]+sc*k]);
+}
+function drawWs(){
+  const ws=S.ws,g=$('wgrid');
+  g.style.gridTemplateColumns=`repeat(${ws.n},var(--ws,52px))`;
+  g.innerHTML=ws.grid.map((row,r)=>row.map((ch,c)=>`<div class="wc" data-k="${K(r,c)}">${esc(ch)}</div>`).join('')).join('');
+  $('wmsg').textContent='';
+  paintWs();
+}
+function paintWs(){
+  const ws=S.ws,col={},pv=new Set();
+  ws.words.forEach((w,i)=>{if(w.f)w.cells.forEach(([r,c])=>{const k=K(r,c);if(!col[k]||col[k][0]<w.f)col[k]=[w.f,i%9]})});
+  if(drag)(line(drag.s,drag.e)||[drag.s]).forEach(p=>pv.add(K(p[0],p[1])));
+  if(ws.pend)pv.add(K(ws.pend[0],ws.pend[1]));
+  for(const el of $('wgrid').children){const k=el.dataset.k;el.className='wc'+(col[k]?' f'+col[k][1]:'')+(pv.has(k)?' pv':'')+(hintK===k?' hint':'')}
+  $('wlist').innerHTML=ws.words.map((w,i)=>`<li class="${w.f?'got f'+(i%9):''}">${esc(w.w)}</li>`).join('');
+  const got=ws.words.filter(w=>w.f).length;
+  $('wcount').textContent=got?`Du har funnet ${got} av ${ws.words.length} ord`:'Finn disse ordene';
+}
+function tryLine(a,b){
+  const ws=S.ws,cells=line(a,b);
+  if(!cells){$('wmsg').textContent='Ordene går rett bortover eller rett nedover. Prøv igjen.';return}
+  const s=cells.map(([r,c])=>ws.grid[r][c]).join(''),rs=[...s].reverse().join('');
+  const w=ws.words.find(x=>!x.f&&(x.w===s||x.w===rs));
+  if(w){
+    w.f=++ws.cnt;w.cells=cells;
+    if(hintK&&cells.some(([r,c])=>K(r,c)===hintK))hintK=null;
+    $('wmsg').textContent=`Du fant ${w.w}!`;
+    if(!ws.done&&ws.words.every(x=>x.f)){ws.done=1;setTimeout(()=>showDone('ws'),700)}
+  }else $('wmsg').textContent='Det ordet står ikke på lista. Prøv igjen.';
+}
+const rcOf=el=>P(el.dataset.k);
+
+/* ---------- Visning ---------- */
+function size(){
+  const H=innerHeight,root=document.documentElement.style;
+  if(S.view==='cw'&&S.cw){
+    const W=$('cwleft').clientWidth,{rows,cols}=S.cw;
+    const cs=Math.floor(Math.max(28,Math.min(68,(W-(cols-1)*4)/cols,(H*.52-(rows-1)*4)/rows)));
+    root.setProperty('--cs',cs+'px');
+  }
+  if(S.view==='ws'&&S.ws){
+    const W=$('wsleft').clientWidth,n=S.ws.n;
+    const z=Math.floor(Math.max(30,Math.min(80,(W-(n-1)*6)/n,(H*.62-(n-1)*6)/n)));
+    root.setProperty('--ws',z+'px');
+  }
+}
+function paintHome(){
+  $('themes').innerHTML=THEMES.map(([k,l])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${S.theme===k}">${l}</button>`).join('');
+  $('levels').innerHTML=LEVELS.map(([k,l])=>`<button type="button" class="chip" data-l="${k}" aria-pressed="${S.level===k}">${l}</button>`).join('');
+  $('cwState').textContent=S.cw&&!S.cw.done&&Object.keys(S.cw.fill).length?'Fortsett der du slapp':'Start';
+  $('wsState').textContent=S.ws&&!S.ws.done&&S.ws.cnt?'Fortsett der du slapp':'Start';
+}
+function show(v){
+  S.view=v;
+  for(const id of ['home','cw','ws'])$(id).hidden=id!==v;
+  $('back').hidden=v==='home';
+  $('ttl').textContent=v==='cw'?'Kryssord':v==='ws'?'Ordjakt':'Dagens ord';
+  if(v==='cw'){if(!S.cw)S.cw=genCw();mapCw();drawCw()}
+  if(v==='ws'){if(!S.ws)S.ws=genWs();drawWs()}
+  if(v==='home')paintHome();
+  size();save();scrollTo(0,0);
+}
+function showDone(kind){
+  doneKind=kind;
+  $('dp').textContent=kind==='cw'?'Du løste hele kryssordet.':'Du fant alle ordene.';
+  $('dagain').textContent=kind==='cw'?'Ett kryssord til':'En ordjakt til';
+  $('done').hidden=false;$('dagain').focus();
+}
+
+/* ---------- Hendelser ---------- */
+$('goCw').onclick=()=>show('cw');
+$('goWs').onclick=()=>show('ws');
+$('back').onclick=()=>show('home');
+$('themes').onclick=e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!==S.theme){S.theme=b.dataset.t;S.cw=S.ws=null;save();paintHome()}};
+$('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b&&b.dataset.l!==S.level){S.level=b.dataset.l;S.cw=S.ws=null;save();paintHome()}};
+$('kb').innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div class="kr">${[...r].map(ch=>`<button type="button" data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button type="button" class="wide" data-k="DEL" aria-label="Slett bokstav">Slett</button>':''}</div>`).join('');
+$('kb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.dataset.k==='DEL'?erase():typeCh(b.dataset.k)};
+$('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)selectCell(c.dataset.k)};
+$('clues').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;goWord(+li.dataset.i);save();paintCw();if(innerWidth<1000)$('cwtop').scrollIntoView({behavior:'smooth',block:'start'})};
+$('cprev').onclick=()=>stepWord(-1);
+$('cnext').onclick=()=>stepWord(1);
+$('hintL').onclick=()=>reveal(false);
+$('hintW').onclick=()=>reveal(true);
+$('check').onclick=check;
+$('newCw').onclick=()=>{S.cw=null;show('cw')};
+$('newWs').onclick=()=>{S.ws=null;hintK=null;show('ws')};
+$('dagain').onclick=()=>{$('done').hidden=true;S[doneKind]=null;hintK=null;show(doneKind)};
+$('dhome').onclick=()=>{$('done').hidden=true;show('home')};
+$('whint').onclick=()=>{
+  const left=S.ws.words.filter(w=>!w.f);if(!left.length)return;
+  const w=left[rnd(left.length)];hintK=K(w.cells[0][0],w.cells[0][1]);
+  $('wmsg').textContent=`Se etter ${w.w}. Det begynner på bokstaven som blinker.`;
+  clearTimeout(hintT);hintT=setTimeout(()=>{hintK=null;paintWs()},7000);paintWs();
+};
+const wg=$('wgrid');
+wg.addEventListener('pointerdown',e=>{const el=e.target.closest('.wc');if(!el)return;e.preventDefault();drag={s:rcOf(el),e:rcOf(el)};paintWs()});
+wg.addEventListener('pointermove',e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.wc');if(el){const p=rcOf(el);if(p+''!==drag.e+''){drag.e=p;paintWs()}}});
+addEventListener('pointerup',()=>{
+  if(!drag||!S.ws)return;
+  const d=drag,ws=S.ws;drag=null;
+  if(d.s+''!==d.e+''){ws.pend=null;tryLine(d.s,d.e)}
+  else if(ws.pend&&ws.pend+''!==d.s+''){const p=ws.pend;ws.pend=null;tryLine(p,d.s)}
+  else ws.pend=ws.pend?null:d.s;
+  save();paintWs();
+});
+addEventListener('pointercancel',()=>{if(drag){drag=null;paintWs()}});
+addEventListener('keydown',e=>{
+  if(S.view!=='cw'||!$('done').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key,s=S.cw.sel;
+  if(/^[a-zæøå]$/i.test(k)){typeCh(k.toUpperCase());e.preventDefault()}
+  else if(k==='Backspace'){erase();e.preventDefault()}
+  else if(k==='Tab'){stepWord(e.shiftKey?-1:1);e.preventDefault()}
+  else{
+    const D={ArrowRight:[0,1,'a'],ArrowLeft:[0,-1,'a'],ArrowDown:[1,0,'d'],ArrowUp:[-1,0,'d']}[k];
+    if(!D)return;e.preventDefault();
+    const nk=K(s.r+D[0],s.c+D[1]);
+    if(M.has(nk)){const o=M.get(nk);setSel(nk,o[D[2]]!=null?D[2]:(o.a!=null?'a':'d'))}
+    else if(M.get(K(s.r,s.c))[D[2]]!=null)s.d=D[2];
+    save();paintCw();
+  }
+});
+const ro=new ResizeObserver(size);ro.observe(document.body);
+
+/* ---------- Oppstart ---------- */
+const now=new Date(),h=now.getHours();
+const ds=now.toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
+$('date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+$('hello').textContent=(h<10?'God morgen!':h<17?'God dag!':'God kveld!')+' Hva har du lyst til i dag?';
+{
+  const art=['BRØDEL','KATTMS','EHUNDO','PSNØRL','GRANIV'];
+  $('wsArt').innerHTML=art.map((row,r)=>[...row].map((ch,c)=>`<text x="${41+c*35}" y="${37+r*28}">${ch}</text>`).join('')).join('');
+}
+const start=d=>{
+  let o=d&&d.theme?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o)Object.assign(S,o);
+  if(!THEMES.some(t=>t[0]===S.theme))S.theme='jul';
+  try{show(S.view||'home')}catch(e){S.cw=S.ws=null;show('home')}
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
