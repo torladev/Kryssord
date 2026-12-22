@@ -87,7 +87,7 @@ h2{font-size:21px;margin:0 0 10px;line-height:1.2}
 .kb button:active{background:var(--sel);color:#14213d}
 .kb .wide{max-width:170px;flex:2.4 1 0;font-size:21px}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
-.more{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.more{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
 .icons{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
 .icons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:80px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.15}
 .icons button[hidden]{display:none}
@@ -213,7 +213,7 @@ main:has(#ws:not([hidden])){padding-bottom:14px}
         <div><h2>Vannrett</h2><ol id="la"></ol></div>
         <div><h2>Loddrett</h2><ol id="ld"></ol></div>
       </div>
-      <div class="more"><button class="btn" id="newCw" type="button">Nytt kryssord</button></div>
+      <div class="more"><button class="btn" id="showW" type="button">Vis ordet</button><button class="btn" id="newCw" type="button">Nytt kryssord</button></div>
     </div>
   </div>
 </section>
@@ -936,6 +936,12 @@ $('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)selectCell(c.datase
 $('clues').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;goWord(+li.dataset.i);save();paintCw();if(innerWidth<1000)$('cwtop').scrollIntoView({behavior:'smooth',block:'start'})};
 $('cprev').onclick=()=>stepWord(-1);
 $('cnext').onclick=()=>stepWord(1);
+$('showW').onclick=()=>{
+  reveal(true);
+  /* Hopp videre til neste ord som ikke er løst ennå */
+  const ws=S.cw.words,i=curWi(),L=ws.length;
+  for(let j=1;j<L;j++){const n=(i+j)%L;if(!wordOk(ws[n])){goWord(n);save();paintCw();break}}
+};
 $('newCw').onclick=()=>{S.cw=null;show('cw')};
 $('newWs').onclick=()=>{S.ws=null;hintK=null;show('ws')};
 $('dagain').onclick=()=>{$('done').hidden=true;S[doneKind]=null;hintK=null;show(doneKind)};
