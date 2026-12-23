@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norsk ord</title>
+<meta name="claude:search" content="A calm word-games page for tablets with two games: a crossword with large squares and an on-screen Norwegian keyboard, and a word search where you tap the first and last letter or drag across the word. Big, high-contrast type, no timers and no scores, with gentle hints that show a letter or a whole word. Similar to newspaper crosswords and word-search puzzle books, with themes like Christmas, food, nature and home.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Playfair+Display:wght@700;800&family=Atkinson+Hyperlegible+Next:wght@800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fb,#0f1a2b);--paper:light-dark(#ffffff,#1c2b45);--ink:light-dark(#14213d,#e8eef6);
+--line:light-dark(#14213d,#9fb3cc);--blank:light-dark(#d8dfe8,#070d18);
+--soft:light-dark(#e6ebf2,#1f2d45);--soft2:light-dark(#14213d,#9fb3cc);
+--sel:#ffd23f;--word:light-dark(#bfe0f5,#1f4a6b);
+--ok:light-dark(#ffffff,#16233a);--okInk:light-dark(#1e6b45,#8fe0b0);
+--giv:light-dark(#1d4e89,#9cc8ff);--bad:light-dark(#ffd2b3,#6a3512);
+--muted:light-dark(#4a5a72,#b3c1d4);
+--blk1:light-dark(#14213d,#03060c);--blk2:light-dark(#3b4a68,#101a2c);
+/* Rutene er lyse i både lyst og mørkt tema, så kontrasten mot de mørke feltene er alltid høy */
+--cellBg:light-dark(#ffffff,#eef2f7);--cellInk:#14213d;--cellOk:#1e6b45;--cellGiv:#1d4e89;--cellWord:#ffc8d8;--cellBad:#ffa860;
+--gridLine:light-dark(#14213d,#0b1220);--gridEdge:light-dark(#14213d,#eef2f7);
+--cell:var(--paper);--serif:"Source Serif 4",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.5 "Atkinson Hyperlegible",system-ui,-apple-system,sans-serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sel);outline-offset:2px}
+header{border-bottom:3px solid var(--line);padding:12px max(3vw,16px);display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+.tema{margin:0;background:var(--word);color:var(--ink);border-radius:10px;padding:6px 16px;font-size:clamp(19px,2vw,23px);font-weight:700;line-height:1.2}
+.tema[hidden]{display:none}
+.lvbtn{margin-left:auto;min-height:48px;padding:0 16px;border:2px solid var(--line);border-radius:10px;background:var(--paper);font-size:19px;font-weight:700}
+.lvbtn[hidden]{display:none}
+.lvbtn:not([hidden])+#date{margin-left:0}
+header h1{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(30px,3.6vw,40px);line-height:1.1;letter-spacing:-.01em}
+#date{margin:0 0 0 auto;font-family:var(--serif);font-style:italic;font-size:clamp(19px,2vw,23px)}
+.back{background:var(--paper);border:2px solid var(--line);border-radius:10px;min-height:52px;padding:0 20px;font-weight:700;font-size:21px}
+main{padding:22px max(3vw,16px) 40px;max-width:1240px;margin:0 auto}
+h2{font-size:21px;margin:0 0 10px;line-height:1.2}
+
+.hello{font-family:var(--serif);font-size:clamp(28px,3.4vw,38px);margin:4px 0 22px;font-weight:600;line-height:1.15}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.card{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--paper);border:3px solid var(--line);border-radius:14px;padding:24px}
+.card svg{width:100%;height:auto;max-height:250px}
+.card strong{font-family:var(--serif);font-size:clamp(32px,3.6vw,42px);line-height:1.05}
+.card span{font-size:20px;color:var(--muted)}
+.card em{align-self:flex-start;font-style:normal;background:var(--sel);color:#14213d;border:2px solid #14213d;border-radius:10px;padding:10px 26px;font-weight:700;font-size:22px;margin-top:4px}
+.set{margin-top:32px;display:grid;gap:22px}
+.set h2{border-bottom:2px solid var(--line);padding-bottom:4px;max-width:900px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{min-height:54px;padding:0 20px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-size:20px}
+.chip[aria-pressed=true]{background:var(--sel);color:#14213d;border-color:#14213d;font-weight:700;box-shadow:inset 0 0 0 1px #14213d}
+.note{color:var(--muted);font-size:17px;margin:8px 0 0;max-width:70ch}
+
+/* Kryssord: rutenett til venstre, hint til høyre, tastatur under rutene */
+.cwmain{display:flex;flex-direction:column;gap:16px}
+.col{display:contents}
+.now{order:1}#cwleft{order:2}.kbwrap{order:3}.icons{order:4}#cmsg{order:5}.clues{order:6}.more{order:7}
+@media(min-width:1000px){
+  .cwmain{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:16px}
+  .col+.col{height:calc(100dvh - 124px);min-height:520px}
+  .col+.col .clues{flex:1;min-height:0;overflow-y:auto;align-content:start;overscroll-behavior:contain;padding-right:4px}
+}
+.now{display:flex;align-items:stretch;background:var(--paper);border:2px solid var(--line);border-left:10px solid var(--sel);border-radius:0 12px 12px 0}
+.nav{flex:none;width:44px;border:0;background:none;font-size:38px;font-weight:700;line-height:1}
+.nav:active{background:var(--soft)}
+.clue{flex:1;padding:12px 6px;min-height:96px}
+.cdir{font-size:18px;font-weight:700}
+.ctext{font-family:var(--serif);font-size:clamp(25px,2.8vw,31px);line-height:1.2;font-weight:600;margin-top:2px}
+.grid{display:grid;gap:1.5px;justify-content:center;margin:0 auto;background:var(--gridLine);border:4px solid var(--gridEdge);width:max-content}
+.cell{position:relative;width:var(--cs,46px);height:var(--cs,46px);background:var(--cellBg);color:var(--cellInk);display:grid;place-items:center;cursor:pointer}
+.cell i{position:absolute;top:1px;left:3px;font-style:normal;font-size:clamp(11px,calc(var(--cs,46px)*.25),15px);font-weight:700;line-height:1.1}
+.cell b{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--cs,46px)*.64);line-height:1}
+.cell.ok{color:var(--cellOk)}
+.cell.word{background:var(--cellWord)}
+.cell.bad{background:var(--cellBad)}
+.cell.giv b{color:var(--cellGiv)}
+.cell.sel{background:var(--sel);color:#14213d;box-shadow:inset 0 0 0 3px #14213d}
+.cell.sel b{color:#14213d}
+.blk{width:var(--cs,46px);height:var(--cs,46px);background:repeating-linear-gradient(135deg,var(--blk1) 0 3px,var(--blk2) 3px 9px)}
+.kb{display:grid;gap:8px;max-width:820px;margin:0 auto}
+.kr{display:flex;gap:6px;justify-content:center}
+.kb button{flex:1 1 0;max-width:72px;min-height:66px;font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--paper);font-size:clamp(22px,2.6vw,29px);font-weight:800;padding:0}
+.kb button:active{background:var(--sel);color:#14213d}
+.kb .wide{max-width:170px;flex:2.4 1 0;font-size:21px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.more{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.icons{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.icons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:80px;border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 4px 6px;font-size:16px;font-weight:700;line-height:1.15}
+.icons button[hidden]{display:none}
+.icons button:active{background:var(--sel);color:#14213d}
+.icons svg{height:40px;width:auto}
+.icons text{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800}
+.btn{min-height:54px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--paper);font-size:19px;font-weight:700}
+.btn.pri{background:var(--sel);color:#14213d;border-color:#14213d}
+.msg{font-size:21px;min-height:1.5em;margin:0;font-weight:700}
+
+#cmsg:empty{display:none}
+main:has(#cw:not([hidden])){padding-bottom:14px}
+.clues{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:4px 22px}
+.clues h2{border-bottom:2px solid var(--line);padding-bottom:4px;margin:0 0 6px}
+.clues ol{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:2px}
+.clues button{width:100%;display:flex;gap:8px;align-items:baseline;text-align:left;border:0;border-radius:6px;background:transparent;padding:2px 8px;font-family:var(--serif);font-size:18px;line-height:1.25;min-height:0}
+.clues button b{flex:none;min-width:1.4em;font-family:"Atkinson Hyperlegible",sans-serif}
+.clues .on button{background:var(--cellWord);color:#14213d}
+.clues .ok button span{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.clues .ok button::after{content:"✓";margin-left:auto;font-weight:700;padding-left:8px;color:var(--okInk)}
+
+.lead{font-size:19px;margin:0;color:var(--muted);line-height:1.35}
+.wsmain{display:grid;gap:28px}
+@media(min-width:1000px){
+  .wsmain{grid-template-columns:minmax(0,1fr) 360px;gap:26px;align-items:start}
+  .wside{height:calc(100dvh - 124px);min-height:480px}
+  .wside .wlist{flex:1;min-height:0;overflow-y:auto;align-content:flex-start}
+}
+.wside{display:flex;flex-direction:column;gap:14px}
+.wside h2{margin:0}
+.wside .more{margin-top:auto}
+.wside #wmsg:empty{display:none}
+.wside .icons button{flex-direction:row;gap:12px;min-height:64px;font-size:18px}
+main:has(#ws:not([hidden])){padding-bottom:14px}
+.wsmain aside h2{border-bottom:2px solid var(--line);padding-bottom:4px}
+.wgrid{display:grid;gap:5px;justify-content:center;touch-action:none;margin:0 auto}
+.wc{width:var(--ws,52px);height:var(--ws,52px);display:grid;place-items:center;border-radius:8px;background:var(--cellBg);color:var(--cellInk);border:1.5px solid light-dark(#d8dfe8,#eef2f7);font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-weight:800;font-size:calc(var(--ws,52px)*.6);line-height:1;cursor:pointer}
+.wlist{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.wlist li{font-family:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",sans-serif;font-size:25px;font-weight:800;padding:2px 2px;letter-spacing:.03em}
+.wlist li.got{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}
+.f0{background:#ffd59e}.f1{background:#b9e4c9}.f2{background:#c9d8ff}
+.f3{background:#ffc7d6}.f4{background:#e3d0ff}.f5{background:#c6ecf2}
+.f6{background:#ffcfb8}.f7{background:#d9e8a8}.f8{background:#f0c8f0}
+.wlist li.got{color:#4a5a72;padding:2px 8px;border-radius:6px}
+.wc[class*=" f"]{border-color:transparent}
+.wc.pv{background:var(--sel);color:#14213d;border-color:#14213d}
+.wc.hint{box-shadow:0 0 0 5px var(--sel);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.wc.hint{animation:none}}
+
+.done{position:fixed;inset:0;background:rgb(20 33 61/.55);display:grid;place-items:center;padding:16px;z-index:9}
+.done[hidden]{display:none}
+.dbox{background:var(--bg);border:3px solid var(--line);border-radius:16px;padding:28px 28px 32px;max-width:520px;width:100%;text-align:center}
+.dbox svg{width:150px;height:150px}
+.dbox h2{font-family:var(--serif);font-size:46px;margin:4px 0 6px;line-height:1.05}
+.dbox p{font-size:23px;margin:0 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* ---------- Irsk pub: stout-svart, kremhvitt skum, gull og kløvergrønt ---------- */
+:root{color-scheme:dark;
+--bg:#15100c;--paper:#221913;--ink:#f3e8d0;--line:#cdb48a;--blank:#0b0806;--soft:#2c2119;--soft2:#cdb48a;
+--sel:#e2b24a;--word:#28402a;--ok:#221913;--okInk:#a6dc8f;--giv:#e2b24a;--bad:#6a3512;--muted:#bba985;
+--blk1:#0a0705;--blk2:#2b1e15;--cell:#f6eedb;
+--cellBg:#f6eedb;--cellInk:#1d140e;--cellOk:#2d6a2a;--cellGiv:#8a5512;--cellWord:#cfe6bd;--cellBad:#f09a4e;
+--gridLine:#1d140e;--gridEdge:#cdb48a;
+--serif:"Playfair Display","Source Serif 4",Georgia,serif}
+:root[data-theme]{color-scheme:dark}
+body{background:radial-gradient(120% 80% at 50% -10%,#2a1d14 0%,var(--bg) 60%) fixed}
+header{border-bottom:4px double var(--sel)}
+.hello{color:var(--sel)}
+.card{border-color:var(--line);background:linear-gradient(180deg,#261c15,#1d1510)}
+.card em,.btn.pri{border-color:#1d140e}
+.wc{border-color:#f6eedb}
+.tema{border:1px solid #3d5c3d}
+/* Illustrasjonene på forsiden: mørke bokstaver på de lyse rutene */
+.card svg{--ink:#1d140e;--word:#cfe6bd}
+</style>
+</head>
+<body>
+<header>
+  <button id="back" class="back" type="button" hidden>‹ Til start</button>
+  <h1 id="ttl">Norsk ord</h1>
+  <p id="tema" class="tema" hidden></p>
+  <button id="lvBtn" class="lvbtn" type="button" hidden></button>
+  <p id="date"></p>
+</header>
+<main>
+<section id="home">
+  <p class="hello" id="hello">Hei! Klar for litt norsk i dag?</p>
+  <div class="cards">
+    <button class="card" id="goCw" type="button">
+      <svg viewBox="0 0 250 168" aria-hidden="true">
+        <g stroke="var(--line)" stroke-width="2.5" fill="var(--cell)">
+          <rect x="20" y="8" width="28" height="28" rx="4" fill="var(--word)"/><rect x="50" y="8" width="28" height="28" rx="4"/><rect x="80" y="8" width="28" height="28" rx="4"/><rect x="110" y="8" width="28" height="28" rx="4"/>
+          <rect x="20" y="38" width="28" height="28" rx="4" fill="var(--word)"/>
+          <rect x="20" y="68" width="28" height="28" rx="4" fill="var(--word)"/><rect x="50" y="68" width="28" height="28" rx="4"/><rect x="80" y="68" width="28" height="28" rx="4"/><rect x="110" y="68" width="28" height="28" rx="4"/>
+          <rect x="20" y="98" width="28" height="28" rx="4" fill="#ffcc29" stroke="#12222a" stroke-width="4"/><rect x="80" y="98" width="28" height="28" rx="4"/>
+          <rect x="20" y="128" width="28" height="28" rx="4" fill="var(--word)"/><rect x="80" y="128" width="28" height="28" rx="4"/>
+        </g>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="18" text-anchor="middle">
+          <text x="34" y="29">K</text><text x="64" y="29">A</text><text x="94" y="29">T</text><text x="124" y="29">T</text>
+          <text x="34" y="59">A</text><text x="34" y="89">F</text><text x="64" y="89">I</text><text x="94" y="89">S</text><text x="124" y="89">K</text>
+          <text x="94" y="119">O</text>
+        </g>
+        <rect x="152" y="38" width="90" height="62" rx="12" fill="var(--word)"/>
+        <path d="M152 58 l-10 6 10 6z" fill="var(--word)"/>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-size="13" font-weight="700"><text x="162" y="62">Svart drikk</text><text x="162" y="80">om morgenen</text></g>
+      </svg>
+      <strong>Kryssord</strong>
+      <span>Løs kryssord med enkle hint på norsk. Trykk «Vis ordet» hvis du står fast.</span>
+      <em id="cwState">Start</em>
+    </button>
+    <button class="card" id="goWs" type="button">
+      <svg viewBox="0 0 250 168" aria-hidden="true">
+        <rect x="20" y="10" width="232" height="150" rx="14" fill="var(--cell)" opacity=".6"/>
+        <rect x="26" y="45" width="140" height="30" rx="15" fill="#ffd59e"/>
+        <rect x="203" y="45" width="30" height="104" rx="15" fill="#b9e4c9"/>
+        <rect x="64" y="80" width="30" height="30" rx="15" fill="#ffcc29"/>
+        <g fill="var(--ink)" font-family="Atkinson Hyperlegible,sans-serif" font-weight="700" font-size="20" text-anchor="middle" id="wsArt"></g>
+      </svg>
+      <strong>Ordjakt</strong>
+      <span>Finn de skjulte ordene blant bokstavene. Trykk på første og siste bokstav.</span>
+      <em id="wsState">Start</em>
+    </button>
+  </div>
+</section>
+
+<section id="cw" hidden>
+  <div class="cwmain">
+    <div class="col">
+      <div id="cwleft"><div id="grid" class="grid"></div></div>
+      <div class="kbwrap"><div id="kb" class="kb"></div></div>
+    </div>
+    <div class="col">
+      <div class="now" id="cwtop">
+        <button id="cprev" class="nav" type="button" aria-label="Forrige hint">‹</button>
+        <div class="clue"><div id="cdir" class="cdir"></div><div id="ctext" class="ctext"></div></div>
+        <button id="cnext" class="nav" type="button" aria-label="Neste hint">›</button>
+      </div>
+      <p id="cmsg" class="msg" aria-live="polite"></p>
+      <div class="clues" id="clues">
+        <div><h2>Vannrett</h2><ol id="la"></ol></div>
+        <div><h2>Loddrett</h2><ol id="ld"></ol></div>
+      </div>
+      <div class="more"><button class="btn" id="showW" type="button">Vis ordet</button><button class="btn" id="newCw" type="button">Nytt kryssord</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="ws" hidden>
+  <div class="wsmain">
+    <div id="wsleft"><div id="wgrid" class="wgrid"></div></div>
+    <aside class="wside">
+      <p class="lead">Trykk på første og siste bokstav i ordet, eller dra med fingeren over det.</p>
+      <h2 id="wcount">Finn disse ordene</h2>
+      <ul id="wlist" class="wlist"></ul>
+      <div class="icons">
+        <button id="whint" type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="11" fill="var(--word)" stroke="currentColor" stroke-width="3.5"/><path d="M25 25l9 9" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg><span>Hjelp meg å finne et ord</span></button>
+      </div>
+      <p id="wmsg" class="msg" aria-live="polite"></p>
+      <div class="more"><button class="btn" id="newWs" type="button">Ny ordjakt</button></div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<div id="done" class="done" hidden>
+  <div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dt">
+    <svg viewBox="0 0 150 150" aria-hidden="true">
+      <g stroke="#ffb400" stroke-width="9" stroke-linecap="round">
+        <path d="M75 8v18M75 124v18M8 75h18M124 75h18M27.6 27.6l12.7 12.7M109.7 109.7l12.7 12.7M27.6 122.4l12.7-12.7M109.7 40.3l12.7-12.7"/>
+      </g>
+      <circle cx="75" cy="75" r="38" fill="#ffcc29"/>
+      <path d="M58 82q17 18 34 0" fill="none" stroke="#12222a" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="62" cy="68" r="5" fill="#12222a"/><circle cx="88" cy="68" r="5" fill="#12222a"/>
+    </svg>
+    <h2 id="dt">Så flott!</h2>
+    <p id="dp">Du løste hele kryssordet.</p>
+    <div class="row">
+      <button class="btn pri" id="dagain" type="button">Ett til</button>
+      <button class="btn" id="dhome" type="button">Til start</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const RAW={
+jul:`NISSE|Liten kar med rød lue som bor på låven|Fjøsvokter
+JULETRE|Det pyntes og står i stua i desember|Gran i stua
+STJERNE|Den sitter på toppen av juletreet|Lyser i toppen
+SNØ|Hvitt og kaldt, faller fra himmelen|Vinterdekke
+RIBBE|Julemiddag med sprø svor|Svinesteik
+GAVE|Den pakkes inn i fint papir|Presang
+LYS|Tennes i adventsstaken|Stearin
+KIRKE|Der mange går på julaften|Gudshus
+GRØT|Spises med smør, sukker og kanel|Risrett
+MANDEL|Den som finner den i grøten, får premie|Gjemt i grøten
+ENGEL|Har vinger og hvit kjole|Himmelsk vesen
+SLEDE|Trekkes av reinsdyr|Har meier
+REIN|Dyret som trekker nissens slede|Hjortedyr
+ADVENT|Tiden med fire lys før jul|Førjulstid
+KRANS|Pynt av grener som henges på døra|Dørpynt
+MARSIPAN|Søtt av mandler, ofte formet som en gris|Mandelmasse
+BJELLE|Den klinger lyst og fint|Klinger
+JULEKORT|Sendes i posten med en julehilsen|Hilsen i posten
+VINTER|Årstiden med snø og kulde|Kald årstid
+KAKER|Sju slag skal det være til jul|Bakst
+GLØGG|Varm, krydret drikk i desember|Varm drikk
+KALENDER|Den har 24 luker i desember|Har luker
+PEPPERKAKE|Krydret julekake, ofte formet som et hjerte|Krydderkake
+LUTEFISK|Tørrfisk lagt i lut, spises med ertestuing|Lutet torsk
+PINNEKJØTT|Saltet lammeribbe dampet over bjørkepinner|Vestlandsk julemat
+JULENEK|Kornband som settes ut til fuglene|Fuglemat
+KRUMKAKE|Tynn kake stekt i jern og rullet til kremmerhus|Kremmerhus
+SMULTRING|Rund kake med hull, kokt i fett|Ring av deig
+JULEBORD|Stor fest med mye mat i førjulstida|Selskap
+JULAFTEN|Den 24. desember|Den store kvelden
+NYTTÅR|Feires med raketter ved midnatt|Årsskifte
+RAKETT|Skytes opp og smeller på himmelen|Fyrverkeri
+GLITTER|Blank pynt som henges på juletreet|Glitrende pynt
+HJERTE|Flettes av rødt og hvitt papir og henges på treet|Flettet pynt
+KRYBBE|Jesusbarnet lå i den|Fôrhekk
+BETLEHEM|Byen der Jesus ble født|Fødeby
+HYRDE|Passet sauene på marken julenatt|Gjeter
+VISMENN|De tre som kom med gull, røkelse og myrra|Kom fra Østen
+ROMJUL|Dagene mellom jul og nyttår|Mellomdager
+JULEØL|Mørk drikk som brygges til høytiden|Høytidsdrikk
+RISKREM|Dessert av risgrøt og pisket krem|Dessert
+SVOR|Den sprø skorpen på ribba|Skorpe
+NISSELUE|Rød lue med dusk|Toppet lue
+ADVENTSSTAKE|Lysestake med fire lys|Lysholder
+KIMER|Det gjør kirkeklokkene julaften|Ringer
+SNØMANN|Bygges av tre store snøballer|Står i hagen
+KJELKE|Akes på i bakken|Akebrett`,
+mat:`BRØD|Bakes i ovnen og skjæres i skiver|Bakverk
+OST|Gul eller brun, på brødskiva|Pålegg
+MELK|Hvit drikk fra kua|Hvit drikk
+SMØR|Det smøres på brødet|Lages av fløte
+KAFFE|Svart og varm drikk om morgenen|Svart drikk
+EGG|Høna legger det|Har plomme
+EPLE|Rød eller grønn frukt|Kjernefrukt
+VAFLER|Stekes i et jern med hjerter|Hjertebakst
+BOLLE|Rund og søt bakst, gjerne med rosiner|Hvetebakst
+SUKKER|Gjør kaffen søt|Søtning
+GRYTE|Står på komfyren med lokk på|Kokekar
+SKJE|Den bruker du til suppe|Bestikk
+GAFFEL|Ligger til venstre for tallerkenen|Har tinder
+KOPP|Kaffen drikkes av den|Har hank
+FISK|Svømmer i havet|Har gjeller
+POTET|Kokes og spises til middag|Jordeple
+SALT|Drysses på maten for smakens skyld|Krydder fra havet
+TORSK|Vanlig hvit fisk i Norge|Skrei
+KANEL|Brunt krydder på grøten|Krydder
+SUPPE|Varm mat som spises med skje|Spises med skje
+OVN|Der kaka stekes|Stekeskap
+DEIG|Mel, vann og gjær blir til dette|Bakemasse
+MEL|Hvitt pulver som brukes til baking|Malt korn
+LEFSE|Tynn bakst som stekes på takke|Takkebakst
+FÅRIKÅL|Nasjonalretten med sau og kål|Nasjonalrett
+KJØTTKAKER|Runde kaker av kjøttdeig i brun saus|Middag med brun saus
+FISKEBOLLER|Hvite boller i hvit saus, gjerne fra boks|Fiskemat
+RØMMEGRØT|Tykk grøt av rømme, spises med spekemat|Festgrøt
+FLATBRØD|Tynt, sprøtt brød fra gammelt av|Tynt brød
+SYLTETØY|Bær kokt med sukker, på brødskiva|Bærkonserv
+BRUNOST|Søt, brun ost som skjæres med høvel|Geitost
+OSTEHØVEL|Norsk oppfinnelse til å skjære ost med|Skjæreredskap
+KAKAO|Varm sjokoladedrikk|Sjokoladedrikk
+SILD|Liten fisk, gjerne lagt i lake til jul|Fisk i lake
+LAKS|Rosa fisk fra elva og havet|Rosa fisk
+KÅL|Grønnsak med stort hode|Grønnsak
+GULROT|Oransje rotgrønnsak|Rotgrønnsak
+LØK|Får deg til å gråte når du skjærer den|Tåremaker
+ERTER|Små grønne kuler i belg|Belgfrukt
+KREM|Pisket fløte på bløtkaka|Pisket fløte
+BLØTKAKE|Kake med krem og jordbær til bursdagen|Festkake
+FLØTE|Det fete som legger seg øverst på melka|Melkefett
+GJÆR|Får deigen til å heve|Hevemiddel
+KJEVLE|Rulles over deigen|Bakeredskap
+TALLERKEN|Maten legges på den|Asjett
+VISP|Brukes til å piske krem|Pisker
+STEKEPANNE|Her stekes egg og flesk|Panne
+KOMFYR|Har plater og ovn|Kokeapparat
+KNIV|Har egg og skaft|Skarpt redskap
+KARDEMOMME|Krydder i boller og julebakst|Bollekrydder
+PØLSE|Grilles eller kokes og spises i lompe|Lompefyll
+LAPSKAUS|Gryterett med kjøtt, potet og grønnsaker|Gryterett
+MIDDAG|Dagens varme hovedmåltid|Hovedmåltid
+FROKOST|Dagens første måltid|Morgenmat
+SPEKEMAT|Saltet og tørket kjøtt|Tørket kjøtt
+PRIM|Myk og søt smøreost|Smøreost
+SURMELK|Syrnet melk som spises med strøsukker|Syrnet melk`,
+natur:`KATT|Husdyr som maler|Pus
+HUND|Bjeffer og logrer med halen|Vovse
+HEST|Dyr man kan ri på|Ganger
+SAU|Gir oss ull|Får
+GRIS|Rosa dyr som sier nøff|Svin
+HØNE|Legger egg|Fjærkre
+ELG|Stort dyr i skogen med svære horn|Skogens konge
+SOL|Varmer om sommeren|Himmellegeme
+MÅNE|Lyser på himmelen om natten|Nattlys
+HAV|Stort og salt vann|Sjø
+FJELL|Høyt, ofte med snø på toppen|Berg
+SKOG|Mange trær sammen|Holt
+ROSE|Vakker blomst med torner|Tornet blomst
+BJØRK|Tre med hvit stamme|Løvtre
+ELV|Vann som renner mot havet|Vassdrag
+FUGL|Har fjær og vinger|Flyger
+MÅKE|Hvit fugl ved sjøen|Sjøfugl
+REGN|Vann som faller fra skyene|Nedbør
+SOMMER|Den varmeste årstiden|Årstid
+BLÅBÆR|Små blå bær i skogen|Skogsbær
+TULIPAN|Vårblomst i mange farger|Løkblomst
+REV|Rødt dyr med busket hale|Mikkel
+SKY|Hvit og myk på himmelen|Skjuler sola
+EKORN|Lite rødt dyr som samler nøtter|Gnager i treet
+HARE|Får hvit pels om vinteren|Langøre
+BJØRN|Stort dyr som sover hele vinteren|Bamse
+ULV|Grått villdyr som uler|Gråbein
+GAUPE|Norges eneste ville kattedyr|Villkatt
+OTER|Leker i vannet og spiser fisk|Mårdyr
+PINNSVIN|Har pigger og ruller seg sammen|Piggdyr
+SVANE|Stor hvit fugl med lang hals|Hvit fugl
+HEGRE|Grå fugl som står stille i vannet på lange bein|Vadefugl
+SPURV|Liten brun fugl ved fuglebrettet|Småfugl
+SKJÆRE|Svart og hvit fugl som liker blanke ting|Svarthvit fugl
+LØVETANN|Gul blomst som blir til en hvit dott|Ugressblomst
+GRAN|Juletreet er ofte et slikt tre|Bartre
+FURU|Bartre med lange nåler og rødlig stamme|Fure
+EIK|Stort og sterkt løvtre|Treslag
+RYPE|Hvit fugl på fjellet om vinteren|Fjellfugl
+TRANE|Stor grå fugl som danser om våren|Trekkfugl
+GJØK|Fuglen som roper sitt eget navn om våren|Kukkefugl
+FOSS|Der elva faller utfor et stup|Fall
+TJERN|Lite vann i skogen|Lite vann
+MYR|Våt mark der multene vokser|Våtmark
+MULTE|Gult bær på myra|Myrbær
+LYNG|Lilla plante på heia|Heiplante
+MOSE|Grønt og mykt på steinene i skogen|Grønt teppe
+SOPP|Kantarell er en slik|Kantarell
+MAUR|Lite insekt som bygger tue|Krabat i tua
+SOMMERFUGL|Har fargerike vinger og var en larve|Var en larve
+HUMLE|Stor og lodden bie|Brummer
+NORDLYS|Grønt lys som danser på vinterhimmelen|Himmellys
+REGNBUE|Fargebue på himmelen etter regn|Fargebue
+TORDEN|Drønner etter lynet|Brak`,
+hjem:`STOL|Den sitter du på|Sete
+BORD|Her står maten når vi spiser|Møbel
+SENG|Der sover du om natten|Køye
+DØR|Den åpnes når noen kommer på besøk|Inngang
+VINDU|Gjennom det ser du ut|Rute
+LAMPE|Den gir lys i stua|Lyskilde
+KLOKKE|Den viser hva tiden er|Ur
+SOFA|Myk og god å sitte i|Divan
+TEPPE|Varmt å ha over knærne|Pledd
+BREV|Kommer i postkassa|Post
+AVIS|Leses gjerne til frokosten|Blad
+RADIO|Den spiller musikk og nyheter|Kringkaster
+BILDE|Henger på veggen i en ramme|Maleri
+NØKKEL|Den låser opp døra|Låser opp
+SPEIL|Der ser du deg selv|Speilbilde
+PUTE|Myk å legge hodet på|Hodestøtte
+TELEFON|Den ringer|Røret
+STUE|Rommet med sofa og bord|Dagligrom
+KJØKKEN|Rommet der maten lages|Matrom
+HAGE|Der blomstene vokser rundt huset|Have
+GARDIN|Henger foran vinduet|Forheng
+KOMMODE|Møbel med skuffer til klær|Skuffemøbel
+BOKHYLLE|Her står bøkene|Reol
+LENESTOL|God stol med armlener|Godstol
+GYNGESTOL|Stol som vipper fram og tilbake|Vippestol
+PEIS|Det knitrer i den om kvelden|Ildsted
+VED|Kubber som brennes i ovnen|Brensel
+TAPET|Papir med mønster på veggen|Veggpapir
+DUK|Legges på bordet før man dekker på|Bordtøy
+SERVIETT|Tørk deg om munnen med den|Munntørk
+VASE|Blomstene står i den|Blomsterglass
+KAFFETRAKTER|Lager kaffe gjennom et filter|Kaffemaskin
+KJØLESKAP|Holder maten kald|Kjøler
+BADEKAR|Du kan ligge i det med varmt vann|Kar
+HÅNDKLE|Du tørker deg med det etter badet|Frotté
+SÅPE|Lager skum når du vasker hendene|Vaskemiddel
+TRAPP|Går opp til andre etasje|Trinn
+LOFT|Rommet øverst under taket|Rom under taket
+KJELLER|Rommet under huset|Underetasje
+VERANDA|Der sitter du ute med kaffen|Altan
+POSTKASSE|Avisa og brevene havner der|Brevkasse
+DØRKLOKKE|Ringer når noen står utenfor|Ringeklokke
+FJERNSYN|Viser nyhetene om kvelden|TV
+BRILLER|Du ser bedre med dem på nesen|Synshjelp
+TØFLER|Myke sko til innebruk|Innesko
+FOTOALBUM|Bok med gamle bilder|Bildebok`,
+gard:`FJØS|Huset der kyrne står om vinteren|Dyrehus
+LÅVE|Her lagres høyet|Uthus
+KALV|Kuas unge|Ungdyr
+OKSE|Hannen hos kua|Tyr
+GEIT|Gir melk til brunosten|Bukkens make
+BUKK|Hannen hos geita|Hanngeit
+LAM|Sauens unge|Ungsau
+VÆR|Hannen hos sauen|Hannsau
+HANE|Galer om morgenen|Galer
+KYLLING|Liten gul unge av høna|Høneunge
+TRAKTOR|Gårdens kjøretøy med store hjul|Arbeidskjøretøy
+HØY|Tørket gress til dyrene om vinteren|Vinterfôr
+SLÅTT|Når graset kuttes om sommeren|Høyonn
+HESJE|Stativ der høyet henges til tørk|Tørkestativ
+MELKESPANN|Bøtte med lokk til melka|Melkebøtte
+SETER|Gården i fjellet der dyra gikk om sommeren|Støl
+BUDEIE|Jenta som stelte dyra og melket på setra|Seterjente
+GJERDE|Holder dyrene innenfor|Skigard
+GRIND|Port i gjerdet|Port
+ÅKER|Jord der kornet vokser|Jorde
+KORN|Havre, bygg og hvete|Grøde
+HAVRE|Korn som blir til havregryn|Kornslag
+PLOG|Vender jorda før såingen|Redskap
+RIVE|Raker sammen høyet|Rake
+LJÅ|Brukes til å slå gress for hånd|Slåtteredskap
+STABBUR|Lagerhus på stolper|Bur
+BONDE|Han driver gården|Gårdbruker
+HØNSEHUS|Der hønene sover om natten|Hønsegård
+VEDSKJUL|Her ligger veden og tørker|Skjul
+KUBJELLE|Henger på kua og klinger|Dyrebjelle
+TUN|Plassen mellom husene på gården|Gårdsplass
+KJERRE|Vogn med to hjul|Vogn
+MELKE|Det gjør man med kua morgen og kveld|Tømme juret
+JUR|Der melka sitter på kua|Melkeorgan
+HOGGESTABBE|Her kløyves veden med øks|Kløyvekubbe`,
+norge:`BERGEN|Byen med Bryggen og mye regn|Vestlandsby
+OSLO|Norges hovedstad|Hovedstad
+TRONDHEIM|Byen med Nidarosdomen|Nidaros
+STAVANGER|Oljebyen på Vestlandet|Siddisby
+TROMSØ|Byen som kalles Nordens Paris|Ishavsby
+FJORD|Langt innløp fra havet mellom fjellene|Havarm
+GEIRANGER|Kjent fjord med fossen De syv søstre|Turistfjord
+LOFOTEN|Øygruppe i nord med rorbuer og tørrfisk|Øyrike
+NORDKAPP|Klippen helt nord i landet|Nordpynt
+MJØSA|Norges største innsjø|Innsjø
+GLOMMA|Norges lengste elv|Storelv
+FLAGG|Rødt, hvitt og blått på 17. mai|Fane
+KONGEN|Bor på Slottet|Majesteten
+SLOTTET|Kongens bolig i Oslo|Residens
+STORTINGET|Nasjonalforsamlingen i Oslo|Parlament
+GRUNNLOVEN|Ble skrevet i 1814|Konstitusjon
+EIDSVOLL|Stedet der grunnloven ble skrevet|Grunnlovssted
+BUNAD|Folkedrakt som brukes på 17. mai|Folkedrakt
+HURTIGRUTEN|Skipet som går langs kysten fra Bergen til Kirkenes|Kystrute
+STAVKIRKE|Gammel kirke av tre, som den på Heddal|Trekirke
+VIKING|Seilte i langskip for tusen år siden|Norrøn kriger
+HARDANGER|Kjent for fele, bunad og frukt|Fruktbygd
+TELEMARK|Fylket som har gitt navn til en skisving|Skifylke
+FINNMARK|Det nordligste fylket|Nordfylke
+SØRLANDET|Landsdelen med hvite hus og skjærgård|Landsdel
+DOVRE|Fjellet i «enige og tro til … faller»|Fjellstrøk
+GALDHØPIGGEN|Norges høyeste fjell|Høyeste topp
+HOLMENKOLLEN|Kjent hoppbakke i Oslo|Hoppbakke
+NIDAROSDOMEN|Den store katedralen i Trondheim|Domkirke
+SKI|Nordmenn sies å være født med dem på bena|Langrennsutstyr
+KRONE|Norske penger|Mynt
+TØRRFISK|Fisk som henges til tørk på hjell i Lofoten|Stokkfisk
+SAMENE|Urfolket i nord|Urfolk
+JOIK|Samisk sang|Sang fra Sápmi`,
+hage:`SOLSIKKE|Høy gul blomst som snur seg mot sola|Gul kjempe
+FIOL|Liten lilla blomst om våren|Vårblomst
+PÅSKELILJE|Gul blomst som pynter i påsken|Narsiss
+KROKUS|En av de første blomstene om våren|Vårbebuder
+STEMORSBLOMST|Blomst med «fjes» i mange farger|Pensé
+NELLIK|Blomst som også er navnet på et krydder|Krydderblomst
+PEON|Stor rosa blomst i gamle hager|Bonderose
+SYRIN|Busk med lilla, duftende blomster|Duftbusk
+HORTENSIA|Busk med store blå eller rosa blomsterhoder|Prydbusk
+RIPS|Små røde bær i klaser på busk|Bærbusk
+STIKKELSBÆR|Grønne, hårete bær på tornet busk|Bærslag
+JORDBÆR|Røde bær som spises med fløte|Sommerbær
+RABARBRA|Sur stilk som blir til grøt og saft|Sur stilk
+PLOMME|Blå eller gul frukt med stein|Steinfrukt
+PÆRE|Frukt med samme navn som noe i lampen|Frukt
+KIRSEBÆR|Små røde frukter med stein|Morell
+SPADE|Brukes til å grave i jorda|Graveredskap
+VANNKANNE|Blomstene vannes med den|Kanne
+PLEN|Klippes med gressklipper|Gressflate
+UGRESS|Lukes bort fra bedet|Ugras
+BED|Der blomstene plantes|Blomsterfelt
+FRØ|Det sås i jorda om våren|Kim
+POTTE|Potteplanten står i den|Krukke
+DRIVHUS|Glasshus der tomatene vokser|Veksthus
+EPLETRE|Gir frukt om høsten|Frukttre
+HAGESLANGE|Lang gummislange til å vanne med|Vanner
+METEMARK|Lever i jorda og gjør den god|Mark
+SNEGLE|Spiser opp salaten om natten|Skadedyr
+FUGLEKASSE|Lite hus i treet for fugler|Fuglehus
+KOMPOST|Hageavfall som blir til ny jord|Jordforbedring
+BLÅKLOKKE|Blå blomst som ofte kalles Norges nasjonalblomst|Nasjonalblomst
+PELARGONIE|Rød potteplante i vinduskarmen|Geranium`,
+klaer:`GARN|Det strikkes med|Tråd
+STRIKKE|Lage genser med pinner og garn|Binde
+GENSER|Varmt plagg som strikkes|Overdel
+HEKLE|Lage duker med en nål med krok|Håndarbeid
+NÅL|Den har et øye, men ser ingenting|Har øye
+TRÅD|Træs i nåla|Fiber
+SAKS|Klipper stoff og papir|Klipper
+FINGERBØL|Beskytter fingeren når man syr|Syhatt
+SYMASKIN|Den surrer og syr sømmer|Maskin
+KNAPP|Sys i skjorta|Lukke
+GLIDELÅS|Lukker jakka med et dra|Lynlås
+LUSEKOFTE|Svart og hvit strikkejakke fra Setesdal|Setesdalskofte
+VOTTER|Varmer hendene i kulda|Vanter
+LUE|Varmer hodet|Hodeplagg
+SKJERF|Vikles rundt halsen|Halstørkle
+SOKKER|Strikkes til føttene|Hoser
+SKJØRT|Plagg for damer, fra livet og ned|Kjolenedre
+KJOLE|Fint plagg til fest|Antrekk
+FORKLE|Knytes på når man lager mat|Kjøkkenplagg
+MØNSTER|Diagram med ruter som viser hvordan man strikker|Dessin
+PINNER|Man strikker med to av dem|Strikkeredskap
+NØSTE|Ball av garn|Garnball
+MASKE|En løkke i strikketøyet|Løkke
+BRODERE|Sy mønster med fargede tråder|Sy pynt
+KORSSTING|Broderi med mange små kryss|Broderisting
+LAPPETEPPE|Sydd av mange små stoffbiter|Patchwork
+ULL|Kommer fra sauen og varmer selv når den er våt|Saueull
+DRESS|Pent antrekk med jakke og bukse|Habitt
+SKJORTE|Har krage og knapper|Overplagg
+SLIPS|Knytes rundt halsen til dressen|Halsbind
+HATT|Herren løfter den til hilsen|Bowler`,
+fortid:`VASKEBRETT|Klærne ble gnidd mot det i balja|Vaskeredskap
+BALJE|Stort kar til klesvask|Kar
+VEDOVN|Varmet huset før det kom strøm|Ovn
+PARAFINLAMPE|Lampe som ble brukt før det kom strøm|Oljelampe
+SMØRKJERNE|Fløten ble til smør i den|Kjerne
+SKRIVEMASKIN|Den klapret når man skrev brev|Maskin
+GRAMMOFON|Spilte plater med en nål|Platespiller
+SPINNEROKK|Laget garn av ull|Rokk
+VEVSTOL|Her ble tepper og stoff vevd|Vev
+UTEDO|Doen som sto ute i hagen|Avtrede
+TELEGRAM|Kort beskjed sendt med telegrafen|Ilbud
+SPARKSTØTTING|Stol på meier som man sparket seg fram med|Spark
+DAMPSKIP|Båt drevet av dampmaskin|Damper
+TRIKK|Elektrisk vogn på skinner i byen|Sporvogn
+ALMANAKK|Kalender med merkedager og soloppgang|Årbok
+KONFIRMASJON|Feires når man er femten år|Ungdomsfest
+KRITT|Læreren skrev med det på tavla|Tavleskrift
+TAVLE|Svart flate i klasserommet|Skoletavle
+GRIFFEL|Ble brukt til å skrive på steintavle|Skrivestift
+BLEKK|Fylles i fyllepennen|Skrivevæske
+FYLLEPENN|Penn med blekk inni|Penn
+RASJONERING|Da maten ble delt ut på kort under krigen|Kortordning
+KLIPPFISK|Saltet og tørket torsk|Bacalaofisk
+KLESKLYPE|Holder klesvasken fast på snora|Klype
+STOPPE|Reparere hull i sokken|Lappe
+DANSEBANE|Dansegulv ute om sommeren|Dansegulv
+TORGET|Der man handlet fisk og grønnsaker|Markedsplass
+LANDHANDEL|Butikken på bygda som solgte alt|Butikk
+VISERGUTT|Gutt som brakte varer med sykkel|Bud
+SKILLING|Gammel mynt|Kobbermynt`,
+jobb:`KONTOR|Et rom der man jobber ved en pult|Arbeidsrom
+SJEF|Personen som bestemmer på jobben|Leder
+KOLLEGA|En du jobber sammen med|Medarbeider
+MØTE|Når mange snakker sammen om jobb|Samling
+LØNN|Penger du får for jobben|Betaling
+DATAMASKIN|Du skriver e-post på den|PC
+SKRIVER|Maskinen som lager kopier på papir|Printer
+PULT|Bordet du jobber ved|Skrivebord
+JOBB|Det du gjør for å tjene penger|Arbeid
+LUNSJ|Måltid midt på dagen|Dagmåltid
+INTERVJU|Samtale før du får en ny jobb|Jobbsamtale
+SØKNAD|Brev du sender for å få en jobb|Jobbønske
+KUNDE|Person som kjøper noe av firmaet|Kjøper
+FIRMA|Et annet ord for bedrift|Bedrift
+PAUSE|Kort hvile fra arbeidet|Hvil
+FRIDAG|Dag uten jobb|Fri
+KAFFEPAUSE|Kort pause med noe varmt å drikke|Avbrekk
+OPPGAVE|Noe du må gjøre|Gjøremål
+PROSJEKT|Stort arbeid med en plan og en frist|Tiltak
+ARBEIDSTID|Timene du er på jobb|Timer
+VAKT|Du har nattevakt på sykehuset|Skift
+UTDANNING|Det du lærer på skole og universitet|Studier
+STUDENT|Person som studerer|Elev
+LÆRER|Underviser på skolen|Pedagog
+SYKEPLEIER|Jobber på sykehus og hjelper pasienter|Pleier
+SNEKKER|Bygger hus av tre|Tømrer
+KOKK|Lager mat på en restaurant|Kjøkkensjef
+BARTENDER|Lager drinker og tapper øl i baren|Tapper øl`,
+by:`BUSS|Stort kjøretøy med mange passasjerer|Rutebil
+TOG|Går på skinner mellom byer|Jernbane
+BIL|Har fire hjul og ratt|Kjøretøy
+SYKKEL|Har to hjul og pedaler|Tohjuling
+FLY|Tar deg gjennom luften til et annet land|Luftfartøy
+FLYPLASS|Der flyene tar av og lander|Lufthavn
+BILLETT|Du kjøper den før du reiser|Reisebevis
+STASJON|Der toget stopper|Togstopp
+GATE|Vei i byen med hus på begge sider|Vei
+KRYSS|Der to veier møtes|Veikryss
+LYSKRYSS|Kryss med rødt, gult og grønt lys|Trafikklys
+BUTIKK|Der du handler|Forretning
+APOTEK|Der du kjøper medisin|Medisinutsalg
+SYKEHUS|Der syke mennesker får hjelp|Hospital
+BIBLIOTEK|Der du låner bøker|Boksamling
+KAFE|Der du drikker kaffe ute|Kaffebar
+RESTAURANT|Der du spiser middag ute|Spisested
+HOTELL|Der du sover når du er på reise|Overnatting
+PARK|Grønt område i byen|Grøntområde
+BRO|Går over en elv|Bru
+TAXI|Bil du betaler for å kjøre med|Drosje
+TUNNEL|Vei gjennom et fjell|Underjordisk vei
+FORTAU|Der du går ved siden av gaten|Gangvei
+KART|Viser deg veien|Bykart
+SENTRUM|Midten av byen|Bykjerne
+NABO|Bor ved siden av deg|Sidemann
+LEILIGHET|Bolig i en blokk|Bolig
+HEIS|Tar deg opp og ned i et høyt hus|Løfter
+PARKERING|Der du setter fra deg bilen|Bilplass`,
+fritid:`FOTBALL|To lag spiller med ball og to mål|Sport
+MÅL|Ballen skal inn i dette|Scoring
+LAG|En gruppe som spiller sammen|Team
+KAMP|Når to lag spiller mot hverandre|Match
+SVØMME|Å bevege seg i vannet|Crawle
+LØPE|Å gå veldig fort|Springe
+TUR|Å gå i skogen eller på fjellet|Vandring
+TELT|Du sover i det på tur|Campinghus
+KINO|Der du ser film på stor skjerm|Filmsal
+FILM|Du ser den på kino eller TV|Spillefilm
+MUSIKK|Det du hører på radioen|Toner
+KONSERT|Når et band spiller for publikum|Opptreden
+GITAR|Instrument med seks strenger|Strengeinstrument
+BOK|Du leser den|Roman
+SPILL|Noe du spiller for moro skyld|Lek
+FEST|Kveld med musikk, mat og venner|Selskap
+VENN|Person du liker å være sammen med|Kompis
+HOBBY|Noe du liker å gjøre på fritiden|Interesse
+TRENING|Det du gjør for å bli sterk og sprek|Mosjon
+SKITUR|Tur på ski om vinteren|Langrenn
+FISKE|Å prøve å få fisk på kroken|Fangst
+TEGNE|Å lage bilder med blyant|Skissere
+DANSE|Å bevege seg til musikk|Svinge
+STRAND|Sand ved havet|Badeplass
+HYTTE|Lite hus på fjellet eller ved sjøen|Fritidshus
+GRILL|Du lager mat på den ute om sommeren|Barbecue
+PUB|Der man drikker øl med venner|Kro
+QUIZ|Konkurranse med spørsmål, gjerne på puben|Spørrelek`,
+kropp:`HODE|Den øverste delen av kroppen|Topp
+ØYE|Du ser med det|Syn
+ØRE|Du hører med det|Lytter
+NESE|Du lukter med den|Snute
+MUNN|Du spiser og snakker med den|Kjeft
+TANN|Hvit og hard i munnen|Jeksel
+HÅND|Har fem fingre|Neve
+FINGER|Du har ti av dem|Pekefinger
+ARM|Mellom skulderen og hånden|Lem
+BEIN|Du går på to av dem|Lår og legg
+FOT|Har fem tær|Tærne sitter her
+KNE|Leddet midt på beinet|Ledd
+RYGG|Baksiden av kroppen|Bakside
+MAGE|Maten havner der|Buk
+HÅR|Vokser på hodet|Lokker
+LEGE|Hjelper deg når du er syk|Doktor
+SYK|Når du ikke er frisk|Dårlig
+FEBER|Høy temperatur når du er syk|Temperatur
+FORKJØLET|Når du snufser og nyser|Snufsete
+HOSTE|Lyden fra halsen når du er syk|Kremte
+MEDISIN|Tabletter som gjør deg frisk|Legemiddel
+TANNLEGE|Hjelper deg med tennene|Tanndoktor
+SØVN|Du trenger den om natten|Hvile
+TRØTT|Når du trenger å sove|Søvnig
+SULTEN|Når du har lyst til å spise|Tom i magen
+TØRST|Når du har lyst til å drikke|Uttørket
+SKULDER|Mellom halsen og armen|Aksel
+HALS|Mellom hodet og kroppen|Strupe`,
+folk:`GLAD|Når du smiler og er fornøyd|Blid
+TRIST|Når du har lyst til å gråte|Lei seg
+SINT|Når du er veldig irritert|Arg
+REDD|Når du er skremt|Engstelig
+STOLT|Følelsen når du har klart noe stort|Kry
+NERVØS|Følelsen før en eksamen|Urolig
+FORELSKET|Når du har sommerfugler i magen|Betatt
+KJÆRLIGHET|Sterk følelse for en person|Elskov
+SAVNE|Å tenke på noen som er langt borte|Lengte
+SMILE|Å vise glede med munnen|Glise
+GRÅTE|Når tårer renner fra øynene|Hulke
+LATTER|Lyden når noe er morsomt|Humring
+KLEM|Når du holder armene rundt noen|Omfavnelse
+VENNSKAP|Det å være venner|Kameratskap
+FAMILIE|Mor, far, søsken og barn|Slekt
+MOR|Hun er mammaen din|Mamma
+FAR|Han er pappaen din|Pappa
+BROR|Gutt med de samme foreldrene som deg|Søskengutt
+SØSTER|Jente med de samme foreldrene som deg|Søskenjente
+BESTEMOR|Mammaen til mamma eller pappa|Mormor
+KJÆRESTE|Personen du er sammen med|Partner
+BARN|Små mennesker|Unger
+SNILL|God og hyggelig mot andre|Vennlig
+MORSOM|Får deg til å le|Gøyal
+SLITEN|Veldig trøtt etter mye arbeid|Utmattet
+OVERRASKET|Når noe skjer som du ikke ventet|Forbløffet
+TAKKNEMLIG|Når du vil si tusen takk|Erkjentlig`,
+tid:`MANDAG|Den første dagen i uka|Ukestart
+TIRSDAG|Dagen etter mandag|Ukedag
+ONSDAG|Midt i uka|Midtuke
+TORSDAG|Dagen før fredag|Dag fire
+FREDAG|Den siste arbeidsdagen i uka|Helgestart
+LØRDAG|Den første dagen i helgen|Helgedag
+SØNDAG|Den siste dagen i uka|Ukeslutt
+HELG|Lørdag og søndag|Weekend
+MORGEN|Tidlig på dagen|Daggry
+KVELD|Etter middag, før natt|Aften
+NATT|Når det er mørkt og du sover|Mørketid
+UKE|Sju dager|Sjudager
+MÅNED|Rundt tretti dager|Tretti dager
+JANUAR|Den første måneden i året|Nyttårsmåned
+MAI|Måneden med nasjonaldagen|Vårmåned
+JULI|Sommerferiemåneden i Norge|Fellesferie
+OKTOBER|Den tiende måneden|Høstmåned
+DESEMBER|Den siste måneden i året|Julemåned
+TIME|Seksti minutter|Klokketime
+MINUTT|Seksti sekunder|Kort stund
+SEKUND|Veldig kort tid|Øyeblikk
+BURSDAG|Dagen du ble født, med kake og gaver|Fødselsdag
+HØST|Årstiden med gule blader|Løvfall
+VÅR|Årstiden når snøen smelter|Vårtid
+TIDLIG|Før vanlig tid|I god tid
+SENT|Etter vanlig tid|Forsinket
+ALDRI|Ikke en eneste gang|Ingen gang
+ALLTID|Hver eneste gang|Bestandig`,
+pub:`STOUT|Mørkt øl med kremhvitt skum på toppen|Mørkt øl
+PILS|Lyst øl som er vanlig i Norge|Lyst øl
+SKUM|Det hvite på toppen av ølet|Fråde
+GLASS|Du drikker øl av det|Beger
+HALVLITER|Et stort glass øl i Norge|Stor øl
+SKÅL|Det man sier når man løfter glassene|Hilsen
+RUNDE|Når én person kjøper drikke til alle|Spandering
+BAR|Disken der du bestiller drikke|Skjenk
+KRAN|Ølet kommer ut av den|Tappekran
+TAPPE|Å fylle et glass fra kranen|Fylle
+BESTILLE|Å si hva du vil ha|Be om
+REGNING|Papiret som viser hva du skal betale|Nota
+TIPS|Litt ekstra penger til bartenderen|Driks
+FATØL|Øl som tappes fra et fat|Fat
+MALT|Korn som brukes når man lager øl|Byggmalt
+BRYGGERI|Der ølet lages|Ølfabrikk
+MØRK|En stout er en ... øltype|Dunkel
+BITTER|Smaken når ølet har mye humle|Besk
+KREMET|Skummet på en stout er mykt og ...|Fløtete
+IRSK|Fra Irland|Irlandsk
+IRLAND|Øya vest for Storbritannia|Den grønne øya
+DUBLIN|Hovedstaden i Irland|Irsk by
+KLØVER|Grønn plante med tre blader, et symbol for Irland|Shamrock
+LIVEMUSIKK|Et band som spiller på puben|Spillejobb
+FELE|Instrument som ofte spilles på irske puber|Fiolin
+DARTS|Spill der du kaster små piler mot en skive|Pilkast
+SKJENKE|Å servere øl og vin|Servere
+ALKOHOLFRI|Uten alkohol|Lett
+VERT|Han som eier eller driver puben|Pubeier
+STAMGJEST|En som kommer til den samme puben hver uke|Fast gjest`,
+reise:`REISE|Å dra til et annet sted|Ferd
+FERIE|Fri fra jobben i flere uker|Sommerfri
+KOFFERT|Du pakker klærne i den|Bag
+PASS|Du viser det på flyplassen|Reisedokument
+GRENSE|Linjen mellom to land|Landegrense
+UTLANDET|Et annet land enn ditt eget|Fremmed land
+TURIST|En som besøker et sted på ferie|Besøkende
+SEVERDIGHET|Noe turister vil se|Attraksjon
+FERGE|Båt som tar biler over fjorden|Ferje
+BÅT|Flyter på vannet|Fartøy
+CAMPING|Ferie i telt eller campingvogn|Teltliv
+VALUTA|Penger fra et annet land|Utenlandske penger
+PAKKE|Å legge ting i kofferten|Stue ned
+SOLKREM|Smøres på huden mot sola|Solfaktor
+SOLBRILLER|Briller mot sterk sol|Skygger
+FJELLTUR|Tur til toppen av et fjell|Topptur
+POSTKORT|Kort med bilde som du sender hjem|Feriehilsen
+SUVENIR|Liten ting du kjøper som minne|Minne
+GUIDE|Viser turister rundt|Omviser
+RESEPSJON|Der du sjekker inn på hotellet|Mottak
+ROM|Du sover i et ... på hotellet|Værelse
+AVGANG|Når toget eller flyet går|Start
+ANKOMST|Når du kommer fram|Framkomst
+FORSINKET|Når toget kommer for sent|Sen
+RUTE|Veien du tar fra ett sted til et annet|Trasé`,
+sprak:`SPRÅK|Norsk, engelsk og irsk er slike|Tungemål
+ORD|Bokstaver som sammen betyr noe|Glose
+SETNING|Ord som sammen sier noe|Frase
+BOKSTAV|A, B og C er slike|Tegn
+ALFABET|Alle bokstavene fra A til Å|ABC
+GRAMMATIKK|Reglene for hvordan et språk virker|Språklære
+VERB|Ord som forteller hva man gjør|Gjøreord
+UTTALE|Hvordan et ord høres ut|Lyd
+ORDBOK|Bok som forklarer hva ord betyr|Leksikon
+LEKSE|Skolearbeid du gjør hjemme|Hjemmearbeid
+KURS|Undervisning i noen uker|Opplæring
+KLASSE|Elevene som går sammen på skolen|Gruppe
+BLYANT|Du skriver med den og kan viske ut|Stift
+VISKELÆR|Fjerner det du har skrevet med blyant|Viskegummi
+NOTATBOK|Bok du skriver notater i|Kladdebok
+SPØRSMÅL|Noe du spør om|Det man spør
+SVAR|Det du sier når noen spør|Respons
+EKSAMEN|Stor prøve på slutten av et kurs|Avsluttende prøve
+PRØVE|Test på skolen|Test
+FEIL|Det motsatte av riktig|Gal
+RIKTIG|Det motsatte av feil|Korrekt
+SNAKKE|Å bruke munnen til å si ord|Prate
+LYTTE|Å høre godt etter|Høre
+LESE|Å se på ordene i en bok|Bla i bok
+SKRIVE|Å lage ord med penn|Notere
+FORSTÅ|Å skjønne noe|Begripe
+LÆRE|Å bli flinkere til noe|Tilegne seg
+NORSK|Språket i Norge|Bokmål
+DIALEKT|Måten folk snakker på i et område|Målføre`,
+tekno:`MOBIL|Telefonen du har i lomma|Smarttelefon
+INTERNETT|Nettet som kobler sammen datamaskiner|Nettet
+NETTSIDE|En side på internett|Hjemmeside
+PASSORD|Hemmelig ord for å logge inn|Kode
+SKJERM|Den viser bilder og tekst|Display
+TASTATUR|Du skriver bokstaver på det|Taster
+MUS|Liten ting du klikker med på PC-en|Peker
+LADER|Gir mobilen strøm|Strømkabel
+BATTERI|Når det er tomt, må du lade|Strømlager
+MELDING|Kort tekst du sender på mobilen|SMS
+KAMERA|Tar bilder|Fotoapparat
+APP|Lite program på mobilen|Program
+VIDEO|Film du ser på mobilen|Klipp
+SØKE|Å lete etter noe på nettet|Lete
+NETTBRETT|Stor skjerm uten tastatur, som en iPad|Brett
+HØYTTALER|Musikken kommer ut av den|Lydboks
+HODETELEFONER|Du har dem på ørene for å høre musikk|Øreklokker
+STRØM|Elektrisitet|Kraft
+WIFI|Trådløst nett hjemme|Trådløst
+KABEL|En ledning|Ledning
+SLETTE|Å fjerne noe|Fjerne
+LAGRE|Å ta vare på en fil|Spare
+FIL|Et dokument på datamaskinen|Dokument
+MAPPE|Her samler du filer|Arkiv
+SPILLKONSOLL|Maskin for å spille spill på TV|Konsoll`,
+handel:`PENGER|Du betaler med dem|Kontanter
+LOMMEBOK|Du har kortene og pengene i den|Pung
+BANKKORT|Du betaler med det i butikken|Betalingskort
+BANK|Der du har pengene dine|Sparebank
+PRIS|Hva noe koster|Kostnad
+BILLIG|Koster lite|Rimelig
+DYR|Koster mye|Kostbar
+SALG|Når alt er billigere i butikken|Utsalg
+KASSE|Der du betaler i butikken|Betalingsdisk
+KVITTERING|Papir som viser hva du har kjøpt|Bong
+HANDLEKURV|Du bærer varene i den i butikken|Kurv
+HANDLELISTE|Lapp med det du skal kjøpe|Liste
+POSE|Du bærer varene hjem i den|Bærepose
+TILBUD|Lav pris i en kort tid|Kampanje
+RABATT|Penger du slipper å betale|Avslag
+SPARE|Å legge penger til side|Legge av
+LÅN|Penger du må betale tilbake|Kreditt
+HUSLEIE|Penger du betaler for å bo|Leie
+SKATT|Penger du betaler til staten|Avgift
+MATBUTIKK|Der du kjøper mat|Dagligvare
+STØRRELSE|Small, medium eller large|Nummer
+PRØVEROM|Der du prøver klær i butikken|Garderobe
+BYTTE|Å levere noe tilbake og få noe annet|Veksle
+KJØPE|Å betale for noe|Handle
+SELGE|Å gi noe bort for penger|Omsette`};
+const BANK={};
+for(const t in RAW)BANK[t]=RAW[t].trim().split('\n').map(l=>{const[w,c,k]=l.split('|');return{w:w.trim(),c:c.trim(),k:(k||c).trim()}});
+const THEMES=[['jul','Jul'],['mat','Mat og kjøkken'],['natur','Dyr og natur'],['hjem','Hjemme'],['gard','På gården'],['norge','Norge rundt'],['hage','Hage og blomster'],['klaer','Klær og håndarbeid'],['fortid','Før i tiden'],['pub','På puben'],['jobb','Jobb og kontor'],['by','Byen og transport'],['reise','Reise og ferie'],['fritid','Fritid og sport'],['kropp','Kropp og helse'],['folk','Følelser og familie'],['tid','Tid og datoer'],['sprak','Skole og språk'],['tekno','Mobil og internett'],['handel','Handel og penger'],['alt','Blandet']];
+const LEVELS=[['lett','Lett'],['mer','Middels'],['vansk','Vanskelig']];
+const KEY='norskord.v1';
+const $=id=>document.getElementById(id);
+const K=(r,c)=>r+','+c;
+const P=k=>k.split(',').map(Number);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pool=t=>t==='alt'?Object.values(BANK).flat():(BANK[t]||BANK.jul);
+const S={view:'home',theme:'jul',level:'lett',lvCw:'lett',lvWs:'lett',cw:null,ws:null};
+let M=new Map(),drag=null,hintK=null,hintT=0,doneKind='cw';
+/* Temaene skifter automatisk: hver nye oppgave får neste tema i en stokket rekke */
+const ROT=THEMES.map(t=>t[0]).filter(t=>t!=='alt');
+const themeName=t=>(THEMES.find(x=>x[0]===t)||THEMES[0])[1];
+function nextTheme(){
+  if(!Array.isArray(S.order)||!S.order.every(t=>ROT.includes(t))||(S.oi||0)>=S.order.length){
+    const last=S.order&&S.order[S.order.length-1];S.order=shuffle(ROT.slice());
+    if(S.order[0]===last)S.order.push(S.order.shift());
+    S.oi=0;
+  }
+  return S.order[S.oi++];
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Kryssord: lage ---------- */
+const MAXR=9;
+function fits(g,w,r0,c0,d,b,max){
+  const dr=d==='d'?1:0,dc=1-dr,r1=r0+dr*(w.length-1),c1=c0+dc*(w.length-1);
+  if(Math.max(b.r1,r1)-Math.min(b.r0,r0)>=MAXR||Math.max(b.c1,c1)-Math.min(b.c0,c0)>=max)return 0;
+  if(g.has(K(r0-dr,c0-dc))||g.has(K(r1+dr,c1+dc)))return 0;
+  let x=0;
+  for(let k=0;k<w.length;k++){
+    const r=r0+dr*k,c=c0+dc*k,cell=g.get(K(r,c));
+    if(cell){if(cell.ch!==w[k]||cell[d])return 0;x++}
+    else if(g.has(K(r+dc,c+dr))||g.has(K(r-dc,c-dr)))return 0;
+  }
+  return x;
+}
+function genCw(theme){
+  const lv=S.lvCw,hard=lv!=='lett',n={lett:8,mer:12,vansk:14}[lv]||8,max={lett:11,mer:13,vansk:13}[lv]||11;
+  const src=pool(theme).filter(e=>e.w.length>=3&&e.w.length<max);
+  let best=null,bs=-Infinity;
+  for(let t=0;t<60;t++){
+    const pick=shuffle(src.slice());
+    const f=pick.findIndex(e=>e.w.length>=5&&e.w.length<=8);
+    if(f>0)[pick[0],pick[f]]=[pick[f],pick[0]];
+    const g=new Map(),pl=[],b={r0:0,r1:0,c0:0,c1:0};
+    const put=(e,r,c,d)=>{
+      const dr=d==='d'?1:0,dc=1-dr;
+      for(let k=0;k<e.w.length;k++){
+        const rr=r+dr*k,cc=c+dc*k,key=K(rr,cc),cell=g.get(key)||{ch:e.w[k]};
+        cell[d]=1;g.set(key,cell);
+        b.r0=Math.min(b.r0,rr);b.r1=Math.max(b.r1,rr);b.c0=Math.min(b.c0,cc);b.c1=Math.max(b.c1,cc);
+      }
+      pl.push({w:e.w,c:e.c,k:e.k,r,col:c,d});
+    };
+    const tryPut=e=>{
+      let opts=[],mx=0;
+      for(const [key,cell] of g){
+        const [r,c]=P(key);
+        for(let i=0;i<e.w.length;i++){
+          if(e.w[i]!==cell.ch)continue;
+          for(const d of ['a','d']){
+            if(cell[d])continue;
+            const r0=d==='d'?r-i:r,c0=d==='a'?c-i:c,s=fits(g,e.w,r0,c0,d,b,max);
+            if(s>mx){mx=s;opts=[]}
+            if(s&&s===mx)opts.push([r0,c0,d]);
+          }
+        }
+      }
+      if(!opts.length)return false;
+      put(e,...opts[rnd(opts.length)]);return true;
+    };
+    put(pick[0],0,0,'a');
+    let rest=pick.slice(1);
+    for(let pass=0;pass<2;pass++)rest=rest.filter(e=>pl.length>=n||!tryPut(e));
+    const area=(b.r1-b.r0+1)*(b.c1-b.c0+1),sc=Math.min(pl.length,n)*1000-area;
+    if(sc>bs){bs=sc;best={pl,b}}
+  }
+  const {pl,b}=best,rows=b.r1-b.r0+1,cols=b.c1-b.c0+1;
+  const words=pl.map(p=>({w:p.w,c:p.c,k:lv==='vansk'?p.k:'',r:p.r-b.r0,col:p.col-b.c0,d:p.d}));
+  const starts=[...new Set(words.map(w=>K(w.r,w.col)))].map(P).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+  const num={};starts.forEach((s,i)=>num[K(s[0],s[1])]=i+1);
+  words.forEach(w=>w.n=num[K(w.r,w.col)]);
+  words.sort((x,y)=>(x.d===y.d?0:x.d==='a'?-1:1)||x.n-y.n);
+  const given={};
+  if(lv!=='vansk')words.forEach(w=>given[K(w.r,w.col)]=1);
+  const cw={rows,cols,words,given,fill:{},bad:{},easy:{},sel:{r:words[0].r,c:words[0].col,d:words[0].d},done:0};
+  cw.theme=theme;
+  return cw;
+}
+
+/* ---------- Kryssord: spille ---------- */
+const cellsOf=w=>{const dr=w.d==='d'?1:0,dc=1-dr;return Array.from(w.w,(_,k)=>K(w.r+dr*k,w.col+dc*k))};
+function mapCw(){M=new Map();S.cw.words.forEach((w,i)=>cellsOf(w).forEach((key,k)=>{const o=M.get(key)||{ch:w.w[k]};o[w.d]=i;M.set(key,o)}))}
+const clue=(w,i)=>w.k&&!(S.cw.easy&&S.cw.easy[i])?w.k:w.c;
+const val=k=>S.cw.given[k]?M.get(k).ch:(S.cw.fill[k]||'');
+const wordOk=w=>cellsOf(w).every(k=>val(k)===M.get(k).ch);
+function curWi(){const s=S.cw.sel,o=M.get(K(s.r,s.c));if(!o)return 0;return o[s.d]??(s.d==='a'?o.d:o.a)}
+function setSel(k,d){const[r,c]=P(k);S.cw.sel={r,c,d}}
+function firstFree(w){const ks=cellsOf(w);return ks.find(k=>!S.cw.given[k]&&val(k)!==M.get(k).ch)||ks.find(k=>!S.cw.given[k])||ks[0]}
+function goWord(i){const w=S.cw.words[i];setSel(firstFree(w),w.d)}
+
+function drawCw(){
+  const cw=S.cw,g=$('grid');
+  if(!M.has(K(cw.sel.r,cw.sel.c)))goWord(0);
+  else if(cw.given[K(cw.sel.r,cw.sel.c)]&&!Object.keys(cw.fill).length)goWord(curWi());
+  g.style.gridTemplateColumns=`repeat(${cw.cols},var(--cs,48px))`;
+  const numAt={};cw.words.forEach(w=>numAt[K(w.r,w.col)]=w.n);
+  let h='';
+  for(let r=0;r<cw.rows;r++)for(let c=0;c<cw.cols;c++){
+    const k=K(r,c);
+    h+=M.has(k)?`<div class="cell" data-k="${k}">${numAt[k]?`<i>${numAt[k]}</i>`:''}<b></b></div>`:'<div class="blk"></div>';
+  }
+  g.innerHTML=h;
+  const li=(w,i)=>`<li data-i="${i}"><button type="button"><b>${w.n}</b><span>${esc(clue(w,i))}</span></button></li>`;
+  $('la').innerHTML=cw.words.map((w,i)=>w.d==='a'?li(w,i):'').join('');
+  $('ld').innerHTML=cw.words.map((w,i)=>w.d==='d'?li(w,i):'').join('');
+  $('cmsg').textContent='';
+  paintCw();
+}
+function paintCw(){
+  const cw=S.cw,wi=curWi(),cur=cw.words[wi],curK=new Set(cellsOf(cur)),okK=new Set(),sk=K(cw.sel.r,cw.sel.c);
+  const oks=cw.words.map(wordOk);
+  cw.words.forEach((w,i)=>{if(oks[i])cellsOf(w).forEach(k=>okK.add(k))});
+  for(const el of $('grid').querySelectorAll('.cell')){
+    const k=el.dataset.k;
+    el.lastChild.textContent=val(k);
+    el.className='cell'+(okK.has(k)?' ok':'')+(curK.has(k)&&!okK.has(k)?' word':'')+(cw.bad[k]?' bad':'')+(cw.given[k]?' giv':'')+(k===sk?' sel':'');
+  }
+  $('cdir').textContent=`${cur.n} ${cur.d==='a'?'vannrett':'loddrett'}, ${cur.w.length} bokstaver`;
+  $('ctext').textContent=clue(cur,wi);
+  for(const el of document.querySelectorAll('#clues li span'))el.textContent=clue(cw.words[+el.closest('li').dataset.i],+el.closest('li').dataset.i);
+  for(const el of document.querySelectorAll('#clues li')){const i=+el.dataset.i;el.classList.toggle('on',i===wi);el.classList.toggle('ok',oks[i])}
+}
+function after(before){
+  const cw=S.cw;
+  const fresh=cw.words.filter((w,i)=>!before[i]&&wordOk(w));
+  if(fresh.length)$('cmsg').textContent=`Flott! ${fresh.map(w=>w.w).join(' og ')} er riktig.`;
+  else{
+    /* Når et ord er fylt helt ut men ikke stemmer, markeres de feile rutene mildt i oransje */
+    const w=cw.words[curWi()],ks=cellsOf(w);
+    if(ks.every(k=>val(k))&&!wordOk(w)){ks.forEach(k=>{if(!cw.given[k]&&val(k)!==M.get(k).ch)cw.bad[k]=1});$('cmsg').textContent='Noe stemmer ikke helt. Prøv en annen bokstav i den oransje ruten.'}
+  }
+  if(!cw.done&&[...M.keys()].every(k=>val(k)===M.get(k).ch)){cw.done=1;setTimeout(()=>showDone('cw'),700)}
+  save();paintCw();
+}
+function typeCh(ch){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w);
+  let i=ks.indexOf(K(cw.sel.r,cw.sel.c));
+  while(i<ks.length&&cw.given[ks[i]])i++;
+  if(i<0||i>=ks.length)return;
+  cw.fill[ks[i]]=ch;delete cw.bad[ks[i]];
+  let j=i+1;while(j<ks.length&&cw.given[ks[j]])j++;
+  setSel(j<ks.length?ks[j]:ks[i],w.d);
+  $('cmsg').textContent='';
+  after(before);
+}
+function erase(){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w),i=ks.indexOf(K(cw.sel.r,cw.sel.c));
+  if(!cw.given[ks[i]]&&cw.fill[ks[i]]){delete cw.fill[ks[i]];delete cw.bad[ks[i]]}
+  else{let j=i-1;while(j>=0&&cw.given[ks[j]])j--;if(j>=0){delete cw.fill[ks[j]];delete cw.bad[ks[j]];setSel(ks[j],w.d)}}
+  after(before);
+}
+function reveal(all){
+  const cw=S.cw,before=cw.words.map(wordOk),w=cw.words[curWi()],ks=cellsOf(w),sk=K(cw.sel.r,cw.sel.c);
+  const todo=all?ks:[(!cw.given[sk]&&val(sk)!==M.get(sk).ch)?sk:ks.find(k=>val(k)!==M.get(k).ch)].filter(Boolean);
+  todo.forEach(k=>{if(!cw.given[k]){cw.fill[k]=M.get(k).ch;delete cw.bad[k]}});
+  if(!all&&todo[0]){const i=ks.indexOf(todo[0]);let j=i+1;while(j<ks.length&&(cw.given[ks[j]]||val(ks[j])===M.get(ks[j]).ch))j++;setSel(j<ks.length?ks[j]:todo[0],w.d)}
+  after(before);
+}
+function check(){
+  const cw=S.cw;let n=0;
+  for(const [k,o] of M)if(!cw.given[k]&&cw.fill[k]&&cw.fill[k]!==o.ch){cw.bad[k]=1;n++}
+  $('cmsg').textContent=n?'Ruter med oransje stemmer ikke helt. Prøv igjen, eller trykk «En bokstav».':'Alt du har skrevet stemmer!';
+  save();paintCw();
+}
+function selectCell(k){
+  const cw=S.cw,o=M.get(k),s=cw.sel;
+  if(k===K(s.r,s.c)&&o.a!=null&&o.d!=null)setSel(k,s.d==='a'?'d':'a');
+  else setSel(k,o[s.d]!=null?s.d:(o.a!=null?'a':'d'));
+  save();paintCw();
+}
+function stepWord(n){const L=S.cw.words.length;goWord((curWi()+n+L)%L);save();paintCw()}
+
+/* ---------- Ordjakt ---------- */
+function genWs(theme){
+  const lv=S.lvWs,[cols,rows,cnt]={lett:[9,7,6],mer:[11,8,9],vansk:[13,9,12]}[lv]||[9,7,6];
+  const dirs=lv==='vansk'?[[0,1],[1,0],[1,1],[-1,1]]:lv==='mer'?[[0,1],[1,0],[1,1]]:[[0,1],[1,0]];
+  const src=shuffle(pool(theme).map(e=>e.w).filter(w=>w.length>=3&&w.length<=cols));
+  const G=Array.from({length:rows},()=>Array(cols).fill('')),words=[];
+  for(const w of src){
+    if(words.length>=cnt)break;
+    if(words.some(x=>x.w.includes(w)||w.includes(x.w)))continue;
+    const ok=dirs.filter(([dr])=>!dr||w.length<=rows);
+    for(let t=0;t<300;t++){
+      const [dr,dc]=ok[rnd(ok.length)],L=w.length;
+      const r0=dr<0?L-1+rnd(rows-L+1):rnd(rows-dr*(L-1)),c0=rnd(cols-dc*(L-1)),cells=[];
+      let fit=true;
+      for(let k=0;k<L;k++){const r=r0+dr*k,c=c0+dc*k;if(G[r][c]&&G[r][c]!==w[k]){fit=false;break}cells.push([r,c])}
+      if(!fit)continue;
+      cells.forEach(([r,c],k)=>G[r][c]=w[k]);words.push({w,cells,f:0});break;
+    }
+  }
+  const FILL='EEEEEENNNNRRRRTTTSSSAAAAIIILLLKKKOOODDGGMMVVUUPPBBHHFFJØÅY';
+  for(const row of G)for(let c=0;c<cols;c++)if(!row[c])row[c]=FILL[rnd(FILL.length)];
+  words.sort((a,b)=>a.w.localeCompare(b.w,'nb'));
+  return {grid:G,words,pend:null,cnt:0,done:0,theme};
+}
+function line(a,b){
+  const dr=b[0]-a[0],dc=b[1]-a[1];
+  if(dr&&dc&&Math.abs(dr)!==Math.abs(dc))return null;
+  const L=Math.max(Math.abs(dr),Math.abs(dc)),sr=Math.sign(dr),sc=Math.sign(dc);
+  return Array.from({length:L+1},(_,k)=>[a[0]+sr*k,a[1]+sc*k]);
+}
+function drawWs(){
+  const ws=S.ws,g=$('wgrid');
+  g.style.gridTemplateColumns=`repeat(${ws.grid[0].length},var(--ws,52px))`;
+  g.innerHTML=ws.grid.map((row,r)=>row.map((ch,c)=>`<div class="wc" data-k="${K(r,c)}">${esc(ch)}</div>`).join('')).join('');
+  $('wmsg').textContent='';
+  paintWs();
+}
+function paintWs(){
+  const ws=S.ws,col={},pv=new Set();
+  ws.words.forEach((w,i)=>{if(w.f)w.cells.forEach(([r,c])=>{const k=K(r,c);if(!col[k]||col[k][0]<w.f)col[k]=[w.f,i%9]})});
+  if(drag)(line(drag.s,drag.e)||[drag.s]).forEach(p=>pv.add(K(p[0],p[1])));
+  if(ws.pend)pv.add(K(ws.pend[0],ws.pend[1]));
+  for(const el of $('wgrid').children){const k=el.dataset.k;el.className='wc'+(col[k]?' f'+col[k][1]:'')+(pv.has(k)?' pv':'')+(hintK===k?' hint':'')}
+  $('wlist').innerHTML=ws.words.map((w,i)=>`<li class="${w.f?'got f'+(i%9):''}">${esc(w.w)}</li>`).join('');
+  const got=ws.words.filter(w=>w.f).length;
+  $('wcount').textContent=got?`Du har funnet ${got} av ${ws.words.length} ord`:'Finn disse ordene';
+}
+function tryLine(a,b){
+  const ws=S.ws,cells=line(a,b);
+  if(!cells){$('wmsg').textContent='Ordene står på en rett linje. Prøv igjen.';return}
+  const s=cells.map(([r,c])=>ws.grid[r][c]).join(''),rs=[...s].reverse().join('');
+  const w=ws.words.find(x=>!x.f&&(x.w===s||x.w===rs));
+  if(w){
+    w.f=++ws.cnt;w.cells=cells;
+    if(hintK&&cells.some(([r,c])=>K(r,c)===hintK))hintK=null;
+    $('wmsg').textContent=`Du fant ${w.w}!`;
+    if(!ws.done&&ws.words.every(x=>x.f)){ws.done=1;setTimeout(()=>showDone('ws'),700)}
+  }else $('wmsg').textContent='Det ordet står ikke på lista. Prøv igjen.';
+}
+const rcOf=el=>P(el.dataset.k);
+
+/* ---------- Visning ---------- */
+function size(){
+  const H=innerHeight,root=document.documentElement.style;
+  if(S.view==='cw'&&S.cw){
+    const {rows,cols}=S.cw,mw=$('cw').clientWidth,W=(innerWidth>=1000?mw-386:mw)-8;
+    const top=$('cwleft').getBoundingClientRect().top+scrollY,kbH=$('kb').offsetHeight;
+    const cs=Math.floor(Math.max(Math.min(32,(W-cols*1.5)/cols),Math.min(66,(W-cols*1.5)/cols,(H-top-kbH-40-rows*1.5)/rows)));
+    root.setProperty('--cs',cs+'px');
+  }
+  if(S.view==='ws'&&S.ws){
+    const rows=S.ws.grid.length,cols=S.ws.grid[0].length,mw=$('ws').clientWidth,W=(innerWidth>=1000?mw-386:mw)-8;
+    const top=$('wsleft').getBoundingClientRect().top+scrollY;
+    const z=Math.floor(Math.max(Math.min(34,(W-(cols-1)*5)/cols),Math.min(84,(W-(cols-1)*5)/cols,(H-top-30-(rows-1)*5)/rows)));
+    root.setProperty('--ws',z+'px');
+  }
+}
+function paintHome(){
+  $('cwState').textContent=S.cw&&!S.cw.done&&Object.keys(S.cw.fill).length?'Fortsett der du slapp':'Start';
+  $('wsState').textContent=S.ws&&!S.ws.done&&S.ws.cnt?'Fortsett der du slapp':'Start';
+}
+function show(v){
+  S.view=v;
+  for(const id of ['home','cw','ws'])$(id).hidden=id!==v;
+  $('back').hidden=v==='home';
+  $('ttl').textContent=v==='cw'?'Kryssord':v==='ws'?'Ordjakt':'Norsk ord';
+  if(v==='cw'){if(!S.cw)S.cw=genCw(nextTheme());mapCw();drawCw()}
+  if(v==='ws'){if(!S.ws)S.ws=genWs(nextTheme());drawWs()}
+  const g=v==='cw'?S.cw:v==='ws'?S.ws:null;
+  $('tema').hidden=!g;if(g)$('tema').textContent='Tema: '+themeName(g.theme||S.theme);
+  if(v==='home')paintHome();
+  paintLvl();
+  size();save();scrollTo(0,0);
+}
+function showDone(kind){
+  doneKind=kind;
+  $('dp').textContent=kind==='cw'?'Du løste hele kryssordet.':'Du fant alle ordene.';
+  $('dagain').textContent=kind==='cw'?'Ett kryssord til':'En ordjakt til';
+  $('done').hidden=false;$('dagain').focus();
+}
+
+/* ---------- Hendelser ---------- */
+$('goCw').onclick=()=>show('cw');
+$('goWs').onclick=()=>show('ws');
+$('back').onclick=()=>show('home');
+/* Nivå: én knapp i toppen som bytter Lett → Middels → Vanskelig for spillet som er åpent.
+   Er hun midt i en oppgave, gjelder det nye nivået fra neste oppgave. */
+function paintLvl(){
+  const g=S.view,key=g==='cw'?'lvCw':'lvWs',b=$('lvBtn');
+  b.hidden=g!=='cw'&&g!=='ws';if(b.hidden)return;
+  b.textContent='Nivå: '+LEVELS.find(x=>x[0]===S[key])[1];
+}
+$('lvBtn').onclick=()=>{
+  const g=S.view,key=g==='cw'?'lvCw':'lvWs',i=LEVELS.findIndex(x=>x[0]===S[key]);
+  S[key]=LEVELS[(i+1)%LEVELS.length][0];paintLvl();
+  const cur=S[g],busy=cur&&!cur.done&&(g==='cw'?Object.keys(cur.fill).length:cur.cnt);
+  if(busy){$(g==='cw'?'cmsg':'wmsg').textContent=`Neste ${g==='cw'?'kryssord':'ordjakt'} blir ${LEVELS.find(x=>x[0]===S[key])[1].toLowerCase()}.`;save()}
+  else{S[g]=null;hintK=null;show(g)}
+};
+$('kb').innerHTML=['QWERTYUIOPÅ','ASDFGHJKLØÆ','ZXCVBNM'].map((r,i)=>`<div class="kr">${[...r].map(ch=>`<button type="button" data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button type="button" class="wide" data-k="DEL" aria-label="Slett bokstav">Slett</button>':''}</div>`).join('');
+$('kb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;b.dataset.k==='DEL'?erase():typeCh(b.dataset.k)};
+$('grid').onclick=e=>{const c=e.target.closest('.cell');if(c)selectCell(c.dataset.k)};
+$('clues').onclick=e=>{const li=e.target.closest('li[data-i]');if(!li)return;goWord(+li.dataset.i);save();paintCw();if(innerWidth<1000)$('cwtop').scrollIntoView({behavior:'smooth',block:'start'})};
+$('cprev').onclick=()=>stepWord(-1);
+$('cnext').onclick=()=>stepWord(1);
+$('showW').onclick=()=>{
+  reveal(true);
+  /* Hopp videre til neste ord som ikke er løst ennå */
+  const ws=S.cw.words,i=curWi(),L=ws.length;
+  for(let j=1;j<L;j++){const n=(i+j)%L;if(!wordOk(ws[n])){goWord(n);save();paintCw();break}}
+};
+$('newCw').onclick=()=>{S.cw=null;show('cw')};
+$('newWs').onclick=()=>{S.ws=null;hintK=null;show('ws')};
+$('dagain').onclick=()=>{$('done').hidden=true;S[doneKind]=null;hintK=null;show(doneKind)};
+$('dhome').onclick=()=>{$('done').hidden=true;show('home')};
+$('whint').onclick=()=>{
+  const left=S.ws.words.filter(w=>!w.f);if(!left.length)return;
+  const w=left[rnd(left.length)];hintK=K(w.cells[0][0],w.cells[0][1]);
+  $('wmsg').textContent=`Se etter ${w.w}. Det begynner på bokstaven som blinker.`;
+  clearTimeout(hintT);hintT=setTimeout(()=>{hintK=null;paintWs()},7000);paintWs();
+};
+const wg=$('wgrid');
+wg.addEventListener('pointerdown',e=>{const el=e.target.closest('.wc');if(!el)return;e.preventDefault();drag={s:rcOf(el),e:rcOf(el)};paintWs()});
+wg.addEventListener('pointermove',e=>{if(!drag)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest('.wc');if(el){const p=rcOf(el);if(p+''!==drag.e+''){drag.e=p;paintWs()}}});
+addEventListener('pointerup',()=>{
+  if(!drag||!S.ws)return;
+  const d=drag,ws=S.ws;drag=null;
+  if(d.s+''!==d.e+''){ws.pend=null;tryLine(d.s,d.e)}
+  else if(ws.pend&&ws.pend+''!==d.s+''){const p=ws.pend;ws.pend=null;tryLine(p,d.s)}
+  else ws.pend=ws.pend?null:d.s;
+  save();paintWs();
+});
+addEventListener('pointercancel',()=>{if(drag){drag=null;paintWs()}});
+addEventListener('keydown',e=>{
+  if(S.view!=='cw'||!$('done').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key,s=S.cw.sel;
+  if(/^[a-zæøå]$/i.test(k)){typeCh(k.toUpperCase());e.preventDefault()}
+  else if(k==='Backspace'){erase();e.preventDefault()}
+  else if(k==='Tab'){stepWord(e.shiftKey?-1:1);e.preventDefault()}
+  else{
+    const D={ArrowRight:[0,1,'a'],ArrowLeft:[0,-1,'a'],ArrowDown:[1,0,'d'],ArrowUp:[-1,0,'d']}[k];
+    if(!D)return;e.preventDefault();
+    const nk=K(s.r+D[0],s.c+D[1]);
+    if(M.has(nk)){const o=M.get(nk);setSel(nk,o[D[2]]!=null?D[2]:(o.a!=null?'a':'d'))}
+    else if(M.get(K(s.r,s.c))[D[2]]!=null)s.d=D[2];
+    save();paintCw();
+  }
+});
+const ro=new ResizeObserver(size);ro.observe(document.body);
+
+/* ---------- Oppstart ---------- */
+const now=new Date(),h=now.getHours();
+const ds=now.toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
+$('date').textContent=ds.charAt(0).toUpperCase()+ds.slice(1);
+$('hello').textContent=(h<10?'God morgen!':h<17?'God dag!':'God kveld!')+' Klar for litt norsk i dag?';
+{
+  const art=['BRØDEL','KATTMS','EHUNDO','PSNØRL','GRANIV'];
+  $('wsArt').innerHTML=art.map((row,r)=>[...row].map((ch,c)=>`<text x="${41+c*35}" y="${37+r*28}">${ch}</text>`).join('')).join('');
+}
+const start=d=>{
+  let o=d&&d.theme?d:null;
+  if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o)Object.assign(S,o);
+  if(!THEMES.some(t=>t[0]===S.theme))S.theme='jul';
+  const ok=l=>LEVELS.some(x=>x[0]===l);
+  if(!ok(S.lvCw))S.lvCw=ok(S.level)?S.level:'lett';
+  if(!ok(S.lvWs))S.lvWs=ok(S.level)?S.level:'lett';
+  try{show(S.view||'home')}catch(e){S.cw=S.ws=null;show('home')}
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

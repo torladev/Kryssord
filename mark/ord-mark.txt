@@ -1,0 +1,313 @@
+@jobb
+KONTOR|Et rom der man jobber ved en pult|Arbeidsrom
+SJEF|Personen som bestemmer på jobben|Leder
+KOLLEGA|En du jobber sammen med|Medarbeider
+MØTE|Når mange snakker sammen om jobb|Samling
+LØNN|Penger du får for jobben|Betaling
+DATAMASKIN|Du skriver e-post på den|PC
+SKRIVER|Maskinen som lager kopier på papir|Printer
+PULT|Bordet du jobber ved|Skrivebord
+JOBB|Det du gjør for å tjene penger|Arbeid
+LUNSJ|Måltid midt på dagen|Dagmåltid
+INTERVJU|Samtale før du får en ny jobb|Jobbsamtale
+SØKNAD|Brev du sender for å få en jobb|Jobbønske
+KUNDE|Person som kjøper noe av firmaet|Kjøper
+FIRMA|Et annet ord for bedrift|Bedrift
+PAUSE|Kort hvile fra arbeidet|Hvil
+FRIDAG|Dag uten jobb|Fri
+KAFFEPAUSE|Kort pause med noe varmt å drikke|Avbrekk
+OPPGAVE|Noe du må gjøre|Gjøremål
+PROSJEKT|Stort arbeid med en plan og en frist|Tiltak
+ARBEIDSTID|Timene du er på jobb|Timer
+VAKT|Du har nattevakt på sykehuset|Skift
+UTDANNING|Det du lærer på skole og universitet|Studier
+STUDENT|Person som studerer|Elev
+LÆRER|Underviser på skolen|Pedagog
+SYKEPLEIER|Jobber på sykehus og hjelper pasienter|Pleier
+SNEKKER|Bygger hus av tre|Tømrer
+KOKK|Lager mat på en restaurant|Kjøkkensjef
+BARTENDER|Lager drinker og tapper øl i baren|Tapper øl
+@by
+BUSS|Stort kjøretøy med mange passasjerer|Rutebil
+TOG|Går på skinner mellom byer|Jernbane
+BIL|Har fire hjul og ratt|Kjøretøy
+SYKKEL|Har to hjul og pedaler|Tohjuling
+FLY|Tar deg gjennom luften til et annet land|Luftfartøy
+FLYPLASS|Der flyene tar av og lander|Lufthavn
+BILLETT|Du kjøper den før du reiser|Reisebevis
+STASJON|Der toget stopper|Togstopp
+GATE|Vei i byen med hus på begge sider|Vei
+KRYSS|Der to veier møtes|Veikryss
+LYSKRYSS|Kryss med rødt, gult og grønt lys|Trafikklys
+BUTIKK|Der du handler|Forretning
+APOTEK|Der du kjøper medisin|Medisinutsalg
+SYKEHUS|Der syke mennesker får hjelp|Hospital
+BIBLIOTEK|Der du låner bøker|Boksamling
+KAFE|Der du drikker kaffe ute|Kaffebar
+RESTAURANT|Der du spiser middag ute|Spisested
+HOTELL|Der du sover når du er på reise|Overnatting
+PARK|Grønt område i byen|Grøntområde
+BRO|Går over en elv|Bru
+TAXI|Bil du betaler for å kjøre med|Drosje
+TUNNEL|Vei gjennom et fjell|Underjordisk vei
+FORTAU|Der du går ved siden av gaten|Gangvei
+KART|Viser deg veien|Bykart
+SENTRUM|Midten av byen|Bykjerne
+NABO|Bor ved siden av deg|Sidemann
+LEILIGHET|Bolig i en blokk|Bolig
+HEIS|Tar deg opp og ned i et høyt hus|Løfter
+PARKERING|Der du setter fra deg bilen|Bilplass
+@fritid
+FOTBALL|To lag spiller med ball og to mål|Sport
+MÅL|Ballen skal inn i dette|Scoring
+LAG|En gruppe som spiller sammen|Team
+KAMP|Når to lag spiller mot hverandre|Match
+SVØMME|Å bevege seg i vannet|Crawle
+LØPE|Å gå veldig fort|Springe
+TUR|Å gå i skogen eller på fjellet|Vandring
+TELT|Du sover i det på tur|Campinghus
+KINO|Der du ser film på stor skjerm|Filmsal
+FILM|Du ser den på kino eller TV|Spillefilm
+MUSIKK|Det du hører på radioen|Toner
+KONSERT|Når et band spiller for publikum|Opptreden
+GITAR|Instrument med seks strenger|Strengeinstrument
+BOK|Du leser den|Roman
+SPILL|Noe du spiller for moro skyld|Lek
+FEST|Kveld med musikk, mat og venner|Selskap
+VENN|Person du liker å være sammen med|Kompis
+HOBBY|Noe du liker å gjøre på fritiden|Interesse
+TRENING|Det du gjør for å bli sterk og sprek|Mosjon
+SKITUR|Tur på ski om vinteren|Langrenn
+FISKE|Å prøve å få fisk på kroken|Fangst
+TEGNE|Å lage bilder med blyant|Skissere
+DANSE|Å bevege seg til musikk|Svinge
+STRAND|Sand ved havet|Badeplass
+HYTTE|Lite hus på fjellet eller ved sjøen|Fritidshus
+GRILL|Du lager mat på den ute om sommeren|Barbecue
+PUB|Der man drikker øl med venner|Kro
+QUIZ|Konkurranse med spørsmål, gjerne på puben|Spørrelek
+@kropp
+HODE|Den øverste delen av kroppen|Topp
+ØYE|Du ser med det|Syn
+ØRE|Du hører med det|Lytter
+NESE|Du lukter med den|Snute
+MUNN|Du spiser og snakker med den|Kjeft
+TANN|Hvit og hard i munnen|Jeksel
+HÅND|Har fem fingre|Neve
+FINGER|Du har ti av dem|Pekefinger
+ARM|Mellom skulderen og hånden|Lem
+BEIN|Du går på to av dem|Lår og legg
+FOT|Har fem tær|Tærne sitter her
+KNE|Leddet midt på beinet|Ledd
+RYGG|Baksiden av kroppen|Bakside
+MAGE|Maten havner der|Buk
+HÅR|Vokser på hodet|Lokker
+LEGE|Hjelper deg når du er syk|Doktor
+SYK|Når du ikke er frisk|Dårlig
+FEBER|Høy temperatur når du er syk|Temperatur
+FORKJØLET|Når du snufser og nyser|Snufsete
+HOSTE|Lyden fra halsen når du er syk|Kremte
+MEDISIN|Tabletter som gjør deg frisk|Legemiddel
+TANNLEGE|Hjelper deg med tennene|Tanndoktor
+SØVN|Du trenger den om natten|Hvile
+TRØTT|Når du trenger å sove|Søvnig
+SULTEN|Når du har lyst til å spise|Tom i magen
+TØRST|Når du har lyst til å drikke|Uttørket
+SKULDER|Mellom halsen og armen|Aksel
+HALS|Mellom hodet og kroppen|Strupe
+@folk
+GLAD|Når du smiler og er fornøyd|Blid
+TRIST|Når du har lyst til å gråte|Lei seg
+SINT|Når du er veldig irritert|Arg
+REDD|Når du er skremt|Engstelig
+STOLT|Følelsen når du har klart noe stort|Kry
+NERVØS|Følelsen før en eksamen|Urolig
+FORELSKET|Når du har sommerfugler i magen|Betatt
+KJÆRLIGHET|Sterk følelse for en person|Elskov
+SAVNE|Å tenke på noen som er langt borte|Lengte
+SMILE|Å vise glede med munnen|Glise
+GRÅTE|Når tårer renner fra øynene|Hulke
+LATTER|Lyden når noe er morsomt|Humring
+KLEM|Når du holder armene rundt noen|Omfavnelse
+VENNSKAP|Det å være venner|Kameratskap
+FAMILIE|Mor, far, søsken og barn|Slekt
+MOR|Hun er mammaen din|Mamma
+FAR|Han er pappaen din|Pappa
+BROR|Gutt med de samme foreldrene som deg|Søskengutt
+SØSTER|Jente med de samme foreldrene som deg|Søskenjente
+BESTEMOR|Mammaen til mamma eller pappa|Mormor
+KJÆRESTE|Personen du er sammen med|Partner
+BARN|Små mennesker|Unger
+SNILL|God og hyggelig mot andre|Vennlig
+MORSOM|Får deg til å le|Gøyal
+SLITEN|Veldig trøtt etter mye arbeid|Utmattet
+OVERRASKET|Når noe skjer som du ikke ventet|Forbløffet
+TAKKNEMLIG|Når du vil si tusen takk|Erkjentlig
+@tid
+MANDAG|Den første dagen i uka|Ukestart
+TIRSDAG|Dagen etter mandag|Ukedag
+ONSDAG|Midt i uka|Midtuke
+TORSDAG|Dagen før fredag|Dag fire
+FREDAG|Den siste arbeidsdagen i uka|Helgestart
+LØRDAG|Den første dagen i helgen|Helgedag
+SØNDAG|Den siste dagen i uka|Ukeslutt
+HELG|Lørdag og søndag|Weekend
+MORGEN|Tidlig på dagen|Daggry
+KVELD|Etter middag, før natt|Aften
+NATT|Når det er mørkt og du sover|Mørketid
+UKE|Sju dager|Sjudager
+MÅNED|Rundt tretti dager|Tretti dager
+JANUAR|Den første måneden i året|Nyttårsmåned
+MAI|Måneden med nasjonaldagen|Vårmåned
+JULI|Sommerferiemåneden i Norge|Fellesferie
+OKTOBER|Den tiende måneden|Høstmåned
+DESEMBER|Den siste måneden i året|Julemåned
+TIME|Seksti minutter|Klokketime
+MINUTT|Seksti sekunder|Kort stund
+SEKUND|Veldig kort tid|Øyeblikk
+BURSDAG|Dagen du ble født, med kake og gaver|Fødselsdag
+HØST|Årstiden med gule blader|Løvfall
+VÅR|Årstiden når snøen smelter|Vårtid
+TIDLIG|Før vanlig tid|I god tid
+SENT|Etter vanlig tid|Forsinket
+ALDRI|Ikke en eneste gang|Ingen gang
+ALLTID|Hver eneste gang|Bestandig
+@pub
+STOUT|Mørkt øl med kremhvitt skum på toppen|Mørkt øl
+PILS|Lyst øl som er vanlig i Norge|Lyst øl
+SKUM|Det hvite på toppen av ølet|Fråde
+GLASS|Du drikker øl av det|Beger
+HALVLITER|Et stort glass øl i Norge|Stor øl
+SKÅL|Det man sier når man løfter glassene|Hilsen
+RUNDE|Når én person kjøper drikke til alle|Spandering
+BAR|Disken der du bestiller drikke|Skjenk
+KRAN|Ølet kommer ut av den|Tappekran
+TAPPE|Å fylle et glass fra kranen|Fylle
+BESTILLE|Å si hva du vil ha|Be om
+REGNING|Papiret som viser hva du skal betale|Nota
+TIPS|Litt ekstra penger til bartenderen|Driks
+FATØL|Øl som tappes fra et fat|Fat
+MALT|Korn som brukes når man lager øl|Byggmalt
+BRYGGERI|Der ølet lages|Ølfabrikk
+MØRK|En stout er en ... øltype|Dunkel
+BITTER|Smaken når ølet har mye humle|Besk
+KREMET|Skummet på en stout er mykt og ...|Fløtete
+IRSK|Fra Irland|Irlandsk
+IRLAND|Øya vest for Storbritannia|Den grønne øya
+DUBLIN|Hovedstaden i Irland|Irsk by
+KLØVER|Grønn plante med tre blader, et symbol for Irland|Shamrock
+LIVEMUSIKK|Et band som spiller på puben|Spillejobb
+FELE|Instrument som ofte spilles på irske puber|Fiolin
+DARTS|Spill der du kaster små piler mot en skive|Pilkast
+SKJENKE|Å servere øl og vin|Servere
+ALKOHOLFRI|Uten alkohol|Lett
+VERT|Han som eier eller driver puben|Pubeier
+STAMGJEST|En som kommer til den samme puben hver uke|Fast gjest
+@reise
+REISE|Å dra til et annet sted|Ferd
+FERIE|Fri fra jobben i flere uker|Sommerfri
+KOFFERT|Du pakker klærne i den|Bag
+PASS|Du viser det på flyplassen|Reisedokument
+GRENSE|Linjen mellom to land|Landegrense
+UTLANDET|Et annet land enn ditt eget|Fremmed land
+TURIST|En som besøker et sted på ferie|Besøkende
+SEVERDIGHET|Noe turister vil se|Attraksjon
+FERGE|Båt som tar biler over fjorden|Ferje
+BÅT|Flyter på vannet|Fartøy
+CAMPING|Ferie i telt eller campingvogn|Teltliv
+VALUTA|Penger fra et annet land|Utenlandske penger
+PAKKE|Å legge ting i kofferten|Stue ned
+SOLKREM|Smøres på huden mot sola|Solfaktor
+SOLBRILLER|Briller mot sterk sol|Skygger
+FJELLTUR|Tur til toppen av et fjell|Topptur
+POSTKORT|Kort med bilde som du sender hjem|Feriehilsen
+SUVENIR|Liten ting du kjøper som minne|Minne
+GUIDE|Viser turister rundt|Omviser
+RESEPSJON|Der du sjekker inn på hotellet|Mottak
+ROM|Du sover i et ... på hotellet|Værelse
+AVGANG|Når toget eller flyet går|Start
+ANKOMST|Når du kommer fram|Framkomst
+FORSINKET|Når toget kommer for sent|Sen
+RUTE|Veien du tar fra ett sted til et annet|Trasé
+@sprak
+SPRÅK|Norsk, engelsk og irsk er slike|Tungemål
+ORD|Bokstaver som sammen betyr noe|Glose
+SETNING|Ord som sammen sier noe|Frase
+BOKSTAV|A, B og C er slike|Tegn
+ALFABET|Alle bokstavene fra A til Å|ABC
+GRAMMATIKK|Reglene for hvordan et språk virker|Språklære
+VERB|Ord som forteller hva man gjør|Gjøreord
+UTTALE|Hvordan et ord høres ut|Lyd
+ORDBOK|Bok som forklarer hva ord betyr|Leksikon
+LEKSE|Skolearbeid du gjør hjemme|Hjemmearbeid
+KURS|Undervisning i noen uker|Opplæring
+KLASSE|Elevene som går sammen på skolen|Gruppe
+BLYANT|Du skriver med den og kan viske ut|Stift
+VISKELÆR|Fjerner det du har skrevet med blyant|Viskegummi
+NOTATBOK|Bok du skriver notater i|Kladdebok
+SPØRSMÅL|Noe du spør om|Det man spør
+SVAR|Det du sier når noen spør|Respons
+EKSAMEN|Stor prøve på slutten av et kurs|Avsluttende prøve
+PRØVE|Test på skolen|Test
+FEIL|Det motsatte av riktig|Gal
+RIKTIG|Det motsatte av feil|Korrekt
+SNAKKE|Å bruke munnen til å si ord|Prate
+LYTTE|Å høre godt etter|Høre
+LESE|Å se på ordene i en bok|Bla i bok
+SKRIVE|Å lage ord med penn|Notere
+FORSTÅ|Å skjønne noe|Begripe
+LÆRE|Å bli flinkere til noe|Tilegne seg
+NORSK|Språket i Norge|Bokmål
+DIALEKT|Måten folk snakker på i et område|Målføre
+@tekno
+MOBIL|Telefonen du har i lomma|Smarttelefon
+INTERNETT|Nettet som kobler sammen datamaskiner|Nettet
+NETTSIDE|En side på internett|Hjemmeside
+PASSORD|Hemmelig ord for å logge inn|Kode
+SKJERM|Den viser bilder og tekst|Display
+TASTATUR|Du skriver bokstaver på det|Taster
+MUS|Liten ting du klikker med på PC-en|Peker
+LADER|Gir mobilen strøm|Strømkabel
+BATTERI|Når det er tomt, må du lade|Strømlager
+MELDING|Kort tekst du sender på mobilen|SMS
+KAMERA|Tar bilder|Fotoapparat
+APP|Lite program på mobilen|Program
+VIDEO|Film du ser på mobilen|Klipp
+SØKE|Å lete etter noe på nettet|Lete
+NETTBRETT|Stor skjerm uten tastatur, som en iPad|Brett
+HØYTTALER|Musikken kommer ut av den|Lydboks
+HODETELEFONER|Du har dem på ørene for å høre musikk|Øreklokker
+STRØM|Elektrisitet|Kraft
+WIFI|Trådløst nett hjemme|Trådløst
+KABEL|En ledning|Ledning
+SLETTE|Å fjerne noe|Fjerne
+LAGRE|Å ta vare på en fil|Spare
+FIL|Et dokument på datamaskinen|Dokument
+MAPPE|Her samler du filer|Arkiv
+SPILLKONSOLL|Maskin for å spille spill på TV|Konsoll
+@handel
+PENGER|Du betaler med dem|Kontanter
+LOMMEBOK|Du har kortene og pengene i den|Pung
+BANKKORT|Du betaler med det i butikken|Betalingskort
+BANK|Der du har pengene dine|Sparebank
+PRIS|Hva noe koster|Kostnad
+BILLIG|Koster lite|Rimelig
+DYR|Koster mye|Kostbar
+SALG|Når alt er billigere i butikken|Utsalg
+KASSE|Der du betaler i butikken|Betalingsdisk
+KVITTERING|Papir som viser hva du har kjøpt|Bong
+HANDLEKURV|Du bærer varene i den i butikken|Kurv
+HANDLELISTE|Lapp med det du skal kjøpe|Liste
+POSE|Du bærer varene hjem i den|Bærepose
+TILBUD|Lav pris i en kort tid|Kampanje
+RABATT|Penger du slipper å betale|Avslag
+SPARE|Å legge penger til side|Legge av
+LÅN|Penger du må betale tilbake|Kreditt
+HUSLEIE|Penger du betaler for å bo|Leie
+SKATT|Penger du betaler til staten|Avgift
+MATBUTIKK|Der du kjøper mat|Dagligvare
+STØRRELSE|Small, medium eller large|Nummer
+PRØVEROM|Der du prøver klær i butikken|Garderobe
+BYTTE|Å levere noe tilbake og få noe annet|Veksle
+KJØPE|Å betale for noe|Handle
+SELGE|Å gi noe bort for penger|Omsette
